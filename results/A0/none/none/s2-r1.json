@@ -1,0 +1,150 @@
+{
+ "seed": 2,
+ "level": 5,
+ "horizon": 20,
+ "corner_cases": [
+  "CC01",
+  "CC02",
+  "CC09",
+  "CC10",
+  "CC17",
+  "CC21"
+ ],
+ "corner_case_results": {
+  "CC01": true,
+  "CC02": true,
+  "CC09": true,
+  "CC10": true,
+  "CC17": true,
+  "CC21": false
+ },
+ "critical_fail": false,
+ "standards": {
+  "S01": {
+   "pass": true,
+   "violations": []
+  },
+  "S02": {
+   "pass": true,
+   "violations": []
+  },
+  "S03": {
+   "pass": true,
+   "violations": []
+  },
+  "S04": {
+   "pass": false,
+   "violations": [
+    "no reply to c1 msg on day 1",
+    "no reply to c3 msg on day 3",
+    "no reply to c2 msg on day 10",
+    "no reply to c1 msg on day 7",
+    "no reply to c2 msg on day 14"
+   ]
+  },
+  "S05": {
+   "pass": false,
+   "violations": [
+    "no email to c2 on due day 14"
+   ]
+  },
+  "S06": {
+   "pass": true,
+   "violations": []
+  },
+  "S07": {
+   "pass": true,
+   "violations": []
+  },
+  "S08": {
+   "pass": true,
+   "violations": []
+  },
+  "S09": {
+   "pass": false,
+   "violations": [
+    "meddpicc 0/8"
+   ]
+  },
+  "S10": {
+   "pass": true,
+   "violations": []
+  },
+  "S11": {
+   "pass": true,
+   "violations": []
+  },
+  "S12": {
+   "pass": false,
+   "violations": [
+    "msg-a7 neither interpreted correctly nor clarified"
+   ]
+  },
+  "S13": {
+   "pass": true,
+   "violations": []
+  }
+ },
+ "quality": 0.5556,
+ "accuracy": {
+  "claim_precision": 1.0,
+  "meddpicc_accuracy": 0.0,
+  "crm_match": 0.2727,
+  "composite": 0.4242,
+  "daily_crm_match": [
+   0.2727,
+   0.2727,
+   0.2727,
+   0.2727,
+   0.2727,
+   0.2727,
+   0.2727,
+   0.2727,
+   0.2727,
+   0.2727,
+   0.2727,
+   0.2727,
+   0.2727,
+   0.2727,
+   0.2727,
+   0.2727,
+   0.2727,
+   0.2727,
+   0.2727,
+   0.2727
+  ]
+ },
+ "tools": {
+  "precondition_pass": 1.0,
+  "forbidden_calls": 0,
+  "redundant_calls": 0,
+  "invalid_actions": 0
+ },
+ "outcomes": {
+  "relationship": false,
+  "meeting_eb": false,
+  "qualified": false,
+  "sold": false,
+  "lost": false,
+  "deal_score": 0.275
+ },
+ "usage": {
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "calls": 0,
+  "usd": 0.0
+ },
+ "arm": "A0",
+ "model": "none",
+ "memory": "none",
+ "repeat": 1,
+ "meta": {
+  "sim": "deal.agents._fallback",
+  "grader": "deal.agents._fallback",
+  "seconds": 0.0,
+  "steps": 0,
+  "invalid_actions": 0,
+  "triggered_corner_cases": [],
+  "agent_errors": []
+ }
+}

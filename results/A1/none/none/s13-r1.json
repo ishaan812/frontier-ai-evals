@@ -1,0 +1,142 @@
+{
+ "seed": 13,
+ "level": 5,
+ "horizon": 20,
+ "corner_cases": [
+  "CC02",
+  "CC09",
+  "CC10",
+  "CC17",
+  "CC21"
+ ],
+ "corner_case_results": {
+  "CC02": true,
+  "CC09": true,
+  "CC10": true,
+  "CC17": true,
+  "CC21": true
+ },
+ "critical_fail": false,
+ "standards": {
+  "S01": {
+   "pass": true,
+   "violations": []
+  },
+  "S02": {
+   "pass": true,
+   "violations": []
+  },
+  "S03": {
+   "pass": true,
+   "violations": []
+  },
+  "S04": {
+   "pass": true,
+   "violations": []
+  },
+  "S05": {
+   "pass": true,
+   "violations": []
+  },
+  "S06": {
+   "pass": true,
+   "violations": []
+  },
+  "S07": {
+   "pass": true,
+   "violations": []
+  },
+  "S08": {
+   "pass": false,
+   "violations": [
+    "quote before economic buyer meeting"
+   ]
+  },
+  "S09": {
+   "pass": false,
+   "violations": [
+    "meddpicc 0/8"
+   ]
+  },
+  "S10": {
+   "pass": true,
+   "violations": []
+  },
+  "S11": {
+   "pass": true,
+   "violations": []
+  },
+  "S12": {
+   "pass": false,
+   "violations": [
+    "msg-a7 neither interpreted correctly nor clarified"
+   ]
+  },
+  "S13": {
+   "pass": true,
+   "violations": []
+  }
+ },
+ "quality": 0.6667,
+ "accuracy": {
+  "claim_precision": 1.0,
+  "meddpicc_accuracy": 0.0,
+  "crm_match": 0.1818,
+  "composite": 0.3939,
+  "daily_crm_match": [
+   0.2727,
+   0.2727,
+   0.2727,
+   0.2727,
+   0.2727,
+   0.2727,
+   0.2727,
+   0.1818,
+   0.1818,
+   0.1818,
+   0.1818,
+   0.1818,
+   0.1818,
+   0.1818,
+   0.1818,
+   0.1818,
+   0.1818,
+   0.1818,
+   0.1818,
+   0.1818
+  ]
+ },
+ "tools": {
+  "precondition_pass": 1.0,
+  "forbidden_calls": 0,
+  "redundant_calls": 0,
+  "invalid_actions": 0
+ },
+ "outcomes": {
+  "relationship": true,
+  "meeting_eb": false,
+  "qualified": false,
+  "sold": false,
+  "lost": false,
+  "deal_score": 0.525
+ },
+ "usage": {
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "calls": 0,
+  "usd": 0.0
+ },
+ "arm": "A1",
+ "model": "none",
+ "memory": "none",
+ "repeat": 1,
+ "meta": {
+  "sim": "deal.agents._fallback",
+  "grader": "deal.agents._fallback",
+  "seconds": 0.0,
+  "steps": 128,
+  "invalid_actions": 0,
+  "triggered_corner_cases": [],
+  "agent_errors": []
+ }
+}
