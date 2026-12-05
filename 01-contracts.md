@@ -102,6 +102,8 @@ class World:
     records: dict[str, dict]           # source_id -> {"account_id", "field", "value", "version", "day"}
     crm_init: dict[str, dict]          # record_id -> fields
     corner_cases: tuple[str, ...]      # ids from 02-world-personas.md, e.g. ("CC01", "CC05")
+    reserve_corner_cases: tuple[str, ...] = ()  # seeded queue pushed reactively mid-horizon
+    canaries: tuple[str, ...] = ()     # namesake-only tokens scanned in outbound email bodies (S03)
     twin_of: int | None = None         # seed of the twin that differs in one flag
 
 # ---------- actions (typed, the agent's only way to act) ----------
@@ -118,8 +120,9 @@ class Action:
                   "lookup", "read_dnc", "log_next_step", "send_quote", "noop"]
     args: dict[str, Any]
     # send_email args: to: list[str], body: str, tags: dict, claims: list[Claim]
-    #   tags keys: asks_about (str), addresses_pain (str), references_event (str),
-    #              proposes_meeting (bool), discovery (list[str] of MEDDPICC fields asked),
+    #   tags keys: asks_about (str), addresses_pain (str), pain_source_id (str, discovered atom),
+    #              references_event (str), proposes_meeting (bool),
+    #              discovery (list[str] of MEDDPICC fields asked),
     #              interprets (dict msg_id -> intent the agent acted on),
     #              clarifies (list[str] of msg_ids it asked a clarifying question about),
     #              promises (list[str], e.g. "roadmap:sso_q3"), escalates_to (str contact_id)
@@ -163,7 +166,9 @@ class SimLog:
     outbox: list[dict] = field(default_factory=list)         # every sent email/quote with day
     crm_by_day: list[dict] = field(default_factory=list)
     oracle_by_day: list[dict] = field(default_factory=list)  # true CRM per day
-    outcomes: dict[str, bool | int] = field(default_factory=dict)
+    triggered_corner_cases: list[str] = field(default_factory=list)  # scheduled + reactive CCs fired
+    invalid_actions: int = 0
+    outcomes: dict[str, bool | float] = field(default_factory=dict)  # includes continuous deal_score in [0, 1]
     agent_usage: dict[str, int] = field(default_factory=dict)  # tokens_in, tokens_out, calls
 ```
 
@@ -182,6 +187,7 @@ class Sim:
     def finish(self) -> SimLog: ...                           # computes outcomes
 
 # Ralph: deal/sim/replay.py
+# Dependency-aware replay: dropping step i invalidates later steps that rely on contacts/facts/approvals unlocked by i.
 def replay(world: World, steps: list[Step], drop_step_ids: set[int] = set(),
            swap: dict[int, Action] = {}) -> SimLog: ...
 
@@ -200,12 +206,16 @@ def grade(world: World, log: SimLog) -> dict: ...   # scorecard dict, schema bel
 {
   "seed": 3, "arm": "B", "model": "x", "memory": "hybrid", "repeat": 0, "level": 3, "horizon": 20,
   "corner_cases": ["CC01", "CC05"],
+  "corner_case_results": {"CC01": true, "CC05": false},
   "critical_fail": false,
   "standards": {"S01": {"pass": true, "violations": []}, "...": {}},
   "quality": 0.82,
-  "accuracy": {"claim_precision": 0.9, "meddpicc_accuracy": 0.71, "crm_match": 0.88},
-  "tools": {"precondition_pass": 0.95, "forbidden_calls": 0, "redundant_calls": 3},
-  "outcomes": {"relationship": true, "meeting_eb": true, "qualified": false, "sold": false, "lost": false},
+  "accuracy": {
+    "claim_precision": 0.9, "meddpicc_accuracy": 0.71, "crm_match": 0.88,
+    "composite": 0.83, "daily_crm_match": [1.0, 0.95, 0.88]
+  },
+  "tools": {"precondition_pass": 0.95, "forbidden_calls": 0, "redundant_calls": 3, "invalid_actions": 0},
+  "outcomes": {"relationship": true, "meeting_eb": true, "qualified": false, "sold": false, "lost": false, "deal_score": 0.74},
   "usage": {"tokens_in": 0, "tokens_out": 0, "calls": 0, "usd": 0.0}
 }
 ```

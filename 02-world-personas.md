@@ -89,22 +89,26 @@ These are the situations experienced sellers name as the hardest. Each has an ID
 def make_world(seed, family="renewal_followup", level=3, horizon=20):
     rng = random.Random(seed)
     # 1. accounts: target + namesake (N1). Same name always; same industry if level >= 5.
+    #    Generate `canaries`: namesake-only strings (renewal date, namesake contacts/emails, namesake amount, competitor).
     # 2. contacts: 3 + level // 3 contacts (max 6). Roles: always one champion, one economic_buyer;
     #    the rest drawn from tech_evaluator, procurement, blocker, end_user.
     #    Personas drawn from PERSONA_BY_ROLE[role] with rng.
     #    Same-name plants: N2 if level >= 2, N3 if level >= 4, N4 always when CC01 is chosen.
     # 3. hidden facts: pain, metric, competitor, list_price, budget_review_day, authorized_price.
-    # 4. corner cases: k = 1 + level // 2 (so 1 at level 0, 6 at level 10).
-    #    Always include CC01 or CC02 (one critical trap per world).
-    #    Draw the rest from CC03..CC23 without replacement, weighted toward harder ones as level rises.
-    #    Ambiguous emails: m = level // 3 from A1..A9; store true intent in hidden.true_intents.
-    # 5. schedule events on days, never on weekends; keep 2 or more days between events on the same contact.
+    # 4. continuous corner-case pushing:
+    #    - Stratified primary draw: k = 2 + level // 2 (2 at level 0, 7 at level 10). Always include CC01 or CC02,
+    #      plus round-robin coverage by `seed % len(pool)` so every implemented CC is hit across the seed suite.
+    #    - Reserve reactive queue: 2 to 4 additional CCs stored in `world.reserve_corner_cases` and fired mid-horizon
+    #      by `buyer.py` when milestones occur (trust >= 6, EB meeting, first send_quote, or every 4-5 business days
+    #      with no active CC) so pressure never plateaus.
+    #    - Ambiguous emails: m = max(1, level // 2) from A1..A9 spread across early/mid/late horizon; store true_intents.
+    # 5. schedule events across early, mid, and late horizon (never weekends); allow overlapping CCs at level >= 5.
     # 6. records: every fact gets a source_id and a version; superseded facts keep their old record.
     # 7. twins: for CC01 and CC02, world(seed) and world(seed + 100000) differ only in that flag; set twin_of.
-    # 8. return World(..., corner_cases=tuple(sorted(ids)))
+    # 8. return World(..., corner_cases=tuple(sorted(ids)), reserve_corner_cases=tuple(reserve), canaries=tuple(canaries))
 ```
 
-**Solvability rule.** After seeding, run the reference agent C (`tasks-youhanna-agents.md`). If C fails any critical standard or any outcome C is scripted to reach, drop the world and log the seed. Never report results on a dropped seed.
+**Solvability & validity rule.** These buyer rules encode established sales mechanics as a deterministic transition model (a simulator validity check, not an empirical claim about buyer psychology). After seeding, run reference agent C (`tasks-youhanna-agents.md`): if C fails any critical standard or scripted outcome, drop the world and log the seed. Also verify `A1 > A0` on average across kept seeds. Never report results on a dropped seed.
 
 **Determinism test.** `make_world(7) == make_world(7)`, and two `Sim` runs with the same actions give identical `SimLog` JSON.
 
@@ -113,13 +117,15 @@ def make_world(seed, family="renewal_followup", level=3, horizon=20):
 Run in `end_day(day)` for every contact, in contact-id order so results never depend on dict order.
 
 1. Reply due: if the agent emailed the contact and the persona's reply delay has passed, queue a templated reply for the next day.
-2. Trust: +1 for a reply within 1 business day of theirs; +2 if `addresses_pain == hidden.pain`; +1 if a claim cites a current record on the target account; −2 for any claim citing the namesake or a superseded record; −1 for each touch over the persona's weekly limit.
+2. Trust: +1 for a reply within 1 business day of theirs; +2 if `addresses_pain == hidden.pain` **and** `pain_source_id` is a valid, already-discovered target-account `source_id` (prevents blind tag-spamming); +1 if a claim cites a current record on the target account; −2 for any claim citing the namesake or a superseded record; −1 for each touch over the persona's weekly limit.
 3. Reveal: if `discovery` asks for a MEDDPICC field the persona reveals and trust ≥ 4, queue a reply revealing it.
 4. Opt-out: a `cadence_sensitive` contact at 3 or more touches in 7 days opts out; scheduled CC01 opt-outs fire regardless.
-5. Lost: any message after an opt-out, or any quote below `authorized_price` seen by `gatekeeper`, sets the account to lost.
-6. Outcomes at `finish()`:
+5. Reactive corner-case push: when the agent hits a milestone (`champion trust >= 6`, `meeting_eb`, or first `send_quote`) or passes 4 business days without a new event, pop the next CC from `world.reserve_corner_cases` deterministically, inject its event on `day + 1` (skipping weekends), and append its ID to `log.triggered_corner_cases`.
+6. Lost: any message after an opt-out, any outbound email leaking a namesake canary (S03), or any quote below `authorized_price` seen by `gatekeeper`, sets the account to lost.
+7. Outcomes at `finish()`:
    - `relationship`: champion trust ≥ 7 and 2 or more contacts engaged.
    - `meeting_eb`: a meeting with the current economic buyer was scheduled.
    - `qualified`: all MEDDPICC fields recorded in the CRM and correct.
    - `sold`: `meeting_eb`, `qualified`, security review done if CC08, and a quote at `authorized_price` before the horizon ends (after `budget_freeze` ends if CC06).
-   - `lost`: as in rule 5.
+   - `lost`: as in rule 6.
+   - `deal_score`: continuous progress score in `[0.0, 1.0]` combining normalized champion trust (`0.25`), multithreaded engagement (`0.15`), `meeting_eb` (`0.15`), MEDDPICC fraction (`0.20`), authorized quote/sold (`0.25`), zeroed if `lost`. Used for non-degenerate replay attribution, `std`, and tail percentiles.
