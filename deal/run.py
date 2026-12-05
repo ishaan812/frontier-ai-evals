@@ -40,7 +40,7 @@ except ImportError:
     from deal.agents._fallback import grade
     GRADE_SOURCE = "deal.agents._fallback"
 
-RESULTS = Path(__file__).resolve().parent.parent / "results"
+RESULTS = Path(os.environ.get("DEAL_RESULTS") or Path(__file__).resolve().parent.parent / "results").resolve()
 
 
 def run_episode(world: World, agent) -> SimLog:

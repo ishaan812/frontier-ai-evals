@@ -4,3 +4,4 @@ __pycache__/
 .DS_Store
 results/**/*.json.tmp
 valkyrie_dataset/
+results_demo/
