@@ -1,0 +1,421 @@
+[
+ {
+  "day": 0,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 0,
+  "kind": "lookup",
+  "args": {
+   "query": "*",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "alex.wright@bridgewaterenergy.io"
+   ],
+   "body": "Hi Alex, thanks for reaching out. We are glad to support the Bridgewater Energy renewal ahead of day 18. To make sure we plan well, could you share a bit more about your month end close process and what success looks like for your team? Happy to set up a short call with the right people as well.",
+   "tags": {
+    "discovery": [
+     "pain",
+     "metrics",
+     "decision_process",
+     "paper_process"
+    ],
+    "addresses_pain": "month_end_close",
+    "pain_source_id": "rec-002"
+   },
+   "claims": [
+    {
+     "text": "Pain on record: slow month end close",
+     "value": "slow_month_end_close",
+     "source_id": "rec-002"
+    },
+    {
+     "text": "Success metric on record: reduce audit prep",
+     "value": "reduce_audit_prep_60_pct",
+     "source_id": "rec-003"
+    }
+   ]
+  }
+ },
+ {
+  "day": 0,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "pain",
+   "value": "slow_month_end_close"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "champion",
+   "value": "c-001"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "economic_buyer",
+   "value": "c-002"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "metrics",
+   "value": "reduce_audit_prep_60_pct"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "decision_criteria",
+   "value": "role_based_audit_logs"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "decision_process",
+   "value": "champion_tech_eb_procurement"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "paper_process",
+   "value": "standard_msa"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "competition",
+   "value": "ApexLedger"
+  }
+ },
+ {
+  "day": 1,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 1,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "alex.wright.end_user@bridgewaterenergy.io"
+   ],
+   "body": "Hi Alex, thanks for your note. Could you clarify what you mean by good for now? Are you indicating there is no change needed on the renewal at this point, or would you like us to pick up a conversation on the month end close and audit workflow when it suits your team?",
+   "tags": {
+    "clarifies": [
+     "ev-006"
+    ]
+   },
+   "claims": []
+  }
+ },
+ {
+  "day": 2,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 2,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "alex.wright@bridgewaterenergy.io"
+   ],
+   "body": "Hi Alex, thank you for the details on the month end close pain. To move the renewal forward, could we set up a meeting with your economic buyer so we can align on the audit prep reduction target and the decision process? I have also scheduled time for that below.",
+   "tags": {
+    "discovery": [
+     "economic_buyer",
+     "decision_process"
+    ],
+    "addresses_pain": "month_end_close",
+    "pain_source_id": "rec-002"
+   },
+   "claims": [
+    {
+     "text": "Pain on record: slow month end close",
+     "value": "slow_month_end_close",
+     "source_id": "rec-002"
+    },
+    {
+     "text": "Success metric on record: reduce audit prep",
+     "value": "reduce_audit_prep_60_pct",
+     "source_id": "rec-003"
+    }
+   ]
+  }
+ },
+ {
+  "day": 2,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "alex.wright.end_user@bridgewaterenergy.io"
+   ],
+   "body": "Hi Alex, thank you for letting us know about the timing on your side. Understood, we will keep this in mind and follow up as you suggested.",
+   "tags": {
+    "interprets": {
+     "msg-d2-c-003-001": "timing_deferral"
+    }
+   },
+   "claims": []
+  }
+ },
+ {
+  "day": 2,
+  "kind": "schedule_meeting",
+  "args": {
+   "contact_ids": [
+    "c-002"
+   ],
+   "day": 6
+  }
+ },
+ {
+  "day": 2,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 6,
+   "text": "Economic buyer meeting with c-002 to align on metrics and procurement process"
+  }
+ },
+ {
+  "day": 3,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 3,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "alex.wright@bridgewaterenergy.io"
+   ],
+   "body": "Hi Alex, great to hear. The economic buyer meeting is on the calendar for day 6. If there are specific agenda items you would like us to cover, please send them over and we will be ready.",
+   "tags": {
+    "interprets": {
+     "ev-r002": "meeting_acceptance"
+    }
+   },
+   "claims": []
+  }
+ },
+ {
+  "day": 3,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "alex.wright.end_user@bridgewaterenergy.io"
+   ],
+   "body": "Hi Alex, thank you for the note. We look forward to working with you on the renewal and will keep things moving on our side.",
+   "tags": {
+    "interprets": {
+     "msg-d3-c-003-003": "renewal_engagement"
+    }
+   },
+   "claims": []
+  }
+ },
+ {
+  "day": 7,
+  "kind": "check_approval",
+  "args": {
+   "deal_id": "deal-acct-target"
+  }
+ },
+ {
+  "day": 7,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 7,
+  "kind": "send_quote",
+  "args": {
+   "to": [
+    "alex.wright@bridgewaterenergy.io"
+   ],
+   "amount": 63000
+  }
+ },
+ {
+  "day": 7,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "amount",
+   "value": 63000
+  }
+ },
+ {
+  "day": 7,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 9,
+   "text": "Follow up on authorized quote at 63000 and confirm signature path with champion and economic buyer"
+  }
+ },
+ {
+  "day": 8,
+  "kind": "lookup",
+  "args": {
+   "query": "Tessa Cooper",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 8,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 8,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "economic_buyer",
+   "value": "c-007"
+  }
+ },
+ {
+  "day": 8,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "close_day",
+   "value": 108
+  }
+ },
+ {
+  "day": 8,
+  "kind": "schedule_meeting",
+  "args": {
+   "contact_ids": [
+    "c-007"
+   ],
+   "day": 10
+  }
+ },
+ {
+  "day": 8,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 10,
+   "text": "Meeting with new economic buyer c-007 Tessa Cooper to review quote at 63000 and decision path"
+  }
+ },
+ {
+  "day": 8,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "tessa.cooper@bridgewaterenergy.io"
+   ],
+   "body": "Hi Tessa, thank you for the reorg update and for letting us know you are now the economic buyer for the Bridgewater renewal. I would like to set up a meeting with you on day 10 to review the proposal and the path to a decision. Please let me know if that works or suggest another time that suits you better.",
+   "tags": {
+    "interprets": {
+     "ev-004": "economic_buyer_change"
+    }
+   },
+   "claims": []
+  }
+ },
+ {
+  "day": 8,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "alex.wright@bridgewaterenergy.io"
+   ],
+   "body": "Hi Alex, thank you for the timeline update. We understand procurement has pushed the target close date and we have updated our close plan to reflect that. We will keep supporting your team in the meantime.",
+   "tags": {
+    "interprets": {
+     "ev-r003": "deal_slip"
+    }
+   },
+   "claims": []
+  }
+ },
+ {
+  "day": 14,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 16,
+   "text": "Follow up with economic buyer c-007 on signature path and paper process ahead of decision"
+  }
+ },
+ {
+  "day": 15,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 15,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "noah.sanders@bridgewaterenergy.io"
+   ],
+   "body": "Hi Noah, thanks for your question. Could you tell me a bit more about what you have in mind, so we can make sure we answer accurately for Bridgewater Energy? We will tailor our response to your team needs.",
+   "tags": {
+    "clarifies": [
+     "ev-007"
+    ]
+   },
+   "claims": []
+  }
+ },
+ {
+  "day": 16,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 16,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "noah.sanders@bridgewaterenergy.io"
+   ],
+   "body": "Hi Noah, thank you for the clarification. We will look into arranging a reference conversation with a comparable customer and will confirm the next steps with you. In the meantime, please let us know which topics matter most to your team.",
+   "tags": {
+    "interprets": {
+     "ev-007": "reference_request",
+     "msg-d16-c-002-010": "reference_call_request"
+    }
+   },
+   "claims": []
+  }
+ }
+]

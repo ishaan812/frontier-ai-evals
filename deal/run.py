@@ -85,7 +85,8 @@ def parse_seeds(spec: str) -> list[int]:
 
 
 def out_path(arm: str, model: str, memory: str, seed: int, rep: int) -> Path:
-    return RESULTS / arm / model / memory / f"s{seed}-r{rep}.json"
+    # OpenRouter slugs contain "/" ("qwen/qwen3-235b-a22b"); keep one folder per model.
+    return RESULTS / arm / model.replace("/", "__") / memory / f"s{seed}-r{rep}.json"
 
 
 def run_one(arm: str, seed: int, rep: int, args) -> dict:
@@ -102,7 +103,7 @@ def run_one(arm: str, seed: int, rep: int, args) -> dict:
     card.update({"seed": seed, "arm": arm, "model": model, "memory": memory, "repeat": rep,
                  "level": args.level, "horizon": args.horizon})
     card.setdefault("usage", {}).update({k: v for k, v in log.agent_usage.items()})
-    card["usage"]["usd"] = card["usage"].get("usd") or est_usd(model, card["usage"])
+    card["usage"]["usd"] = round(card["usage"].get("usd") or est_usd(model, card["usage"]), 4)
     card["meta"] = {"sim": SIM_SOURCE, "grader": GRADE_SOURCE, "seconds": round(time.time() - t0, 2),
                     "steps": len(log.steps), "invalid_actions": log.invalid_actions,
                     "triggered_corner_cases": list(log.triggered_corner_cases),
@@ -175,14 +176,14 @@ def cmd_report(args) -> None:
     draw_lift(summary, RESULTS / "lift.png")
     print(f"wrote {RESULTS / 'lift.png'}")
     from deal.agents.ui import write_ui
-    write_ui(summary, RESULTS / "index.html")
-    print(f"wrote {RESULTS / 'index.html'}")
+    write_ui(summary, RESULTS / "runner.html")
+    print(f"wrote {RESULTS / 'runner.html'}  (results/index.html is built by python -m deal.site)")
 
 
 def main(argv=None) -> None:
     p = argparse.ArgumentParser(prog="python -m deal.run")
     sub = p.add_subparsers(dest="cmd")
-    sub.add_parser("report", help="summarise results/, draw results/lift.png, write results/index.html")
+    sub.add_parser("report", help="summarise results/, draw results/lift.png, write results/runner.html")
     p.add_argument("--arm", choices=["A0", "A1", "B", "C"])
     p.add_argument("--seeds", default="0-19")
     p.add_argument("--repeats", type=int, default=1)

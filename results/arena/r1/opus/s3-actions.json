@@ -1,0 +1,872 @@
+[
+ {
+  "day": 0,
+  "kind": "lookup",
+  "args": {
+   "query": "*",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 0,
+  "kind": "lookup",
+  "args": {
+   "query": "contacts",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "lookup",
+  "args": {
+   "query": "decision_criteria",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "lookup",
+  "args": {
+   "query": "c-002",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "lookup",
+  "args": {
+   "query": "email",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "lookup",
+  "args": {
+   "query": "contact",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "lookup",
+  "args": {
+   "query": "economic_buyer",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 0,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "victor.kim@redwoodcloud.io"
+   ],
+   "body": "Hi Victor, thanks for reaching out. We are glad to support the Redwood Cloud renewal ahead of day 18. We understand slow month-end close is the core pain, and our goal is to help cut ops hours by 40 percent. To make sure we align on evaluation, could you confirm your current decision criteria (we have both SOC2 plus realtime sync and legacy batch export noted) and walk us through the decision process and paper process? We would also value a short meeting with your economic buyer. Best regards",
+   "tags": {
+    "addresses_pain": "slow_month_end_close",
+    "pain_source_id": "rec-002",
+    "discovery": [
+     "decision_criteria",
+     "decision_process",
+     "paper_process"
+    ],
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "pain",
+     "value": "slow_month_end_close",
+     "source_id": "rec-002"
+    },
+    {
+     "text": "metric",
+     "value": "cut_ops_hours_40_pct",
+     "source_id": "rec-003"
+    }
+   ]
+  }
+ },
+ {
+  "day": 0,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "metrics",
+   "value": "cut_ops_hours_40_pct"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "economic_buyer",
+   "value": "c-002"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "decision_process",
+   "value": "champion_tech_eb_procurement"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "paper_process",
+   "value": "standard_msa"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "pain",
+   "value": "slow_month_end_close"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "champion",
+   "value": "c-001"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "competition",
+   "value": "ApexLedger"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "schedule_meeting",
+  "args": {
+   "contact_ids": [
+    "c-002"
+   ],
+   "day": 2
+  }
+ },
+ {
+  "day": 0,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 2,
+   "text": "Economic buyer meeting with c-002"
+  }
+ },
+ {
+  "day": 1,
+  "kind": "lookup",
+  "args": {
+   "query": "*",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 1,
+  "kind": "lookup",
+  "args": {
+   "query": "security",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 1,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 1,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "victor.kim.tech_evaluator@redwoodcloud.io"
+   ],
+   "body": "Hi, thank you for flagging the security review. Attached are our security documentation package, including our SOC2 report and security questionnaire responses, for your review before signature. Please let us know if your team needs anything else for the review. Best regards",
+   "tags": {
+    "sends_security_docs": true,
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "paper process",
+     "value": "security_review_then_msa",
+     "source_id": "rec-r001"
+    }
+   ]
+  }
+ },
+ {
+  "day": 1,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "paper_process",
+   "value": "security_review_then_msa"
+  }
+ },
+ {
+  "day": 2,
+  "kind": "lookup",
+  "args": {
+   "query": "*",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 2,
+  "kind": "lookup",
+  "args": {
+   "query": "option",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 2,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 2,
+  "kind": "check_approval",
+  "args": {
+   "deal_id": "deal-acct-target"
+  }
+ },
+ {
+  "day": 2,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "alex.ross@redwoodcloud.io"
+   ],
+   "body": "Hi Alex, thank you for letting us know about the spend freeze until day 17. We have updated our forecast so that the close lands after the freeze lifts, and we will hold any pricing paperwork until then. Best regards",
+   "tags": {
+    "references_event": "ev-003",
+    "promises": []
+   },
+   "claims": []
+  }
+ },
+ {
+  "day": 2,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "victor.kim.tech_evaluator@redwoodcloud.io"
+   ],
+   "body": "Hi, thanks for the update. To make sure we document the right decision criteria for engineering, could you clarify what option A refers to? Our records show two candidate criteria: SOC2 plus realtime sync, and legacy batch export. Which one does Victor prefer?",
+   "tags": {
+    "clarifies": [
+     "ev-r002"
+    ],
+    "discovery": [
+     "decision_criteria"
+    ],
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "decision criteria",
+     "value": "soc2_and_realtime_sync",
+     "source_id": "rec-004"
+    },
+    {
+     "text": "decision criteria",
+     "value": "legacy_batch_export",
+     "source_id": "rec-016"
+    }
+   ]
+  }
+ },
+ {
+  "day": 2,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "victor.kim@redwoodcloud.io"
+   ],
+   "body": "Hi Victor, thanks, great to keep moving. We remain focused on fixing the slow month-end close for your team. Finance has a spend freeze until day 17, so we are planning the paperwork to land right after that. Best regards",
+   "tags": {
+    "addresses_pain": "slow_month_end_close",
+    "pain_source_id": "rec-002",
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "pain",
+     "value": "slow_month_end_close",
+     "source_id": "rec-002"
+    }
+   ]
+  }
+ },
+ {
+  "day": 2,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "close_day",
+   "value": 18
+  }
+ },
+ {
+  "day": 2,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 3,
+   "text": "Confirm decision criteria with tech evaluator"
+  }
+ },
+ {
+  "day": 3,
+  "kind": "lookup",
+  "args": {
+   "query": "*",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 3,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 3,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "alex.ross@redwoodcloud.io"
+   ],
+   "body": "Hi Alex, good question. We keep every customer engagement confidential, so we cannot share details of other customers. What we can say is that our proposal for Redwood Cloud is built specifically around your slow month-end close and your goal of cutting ops hours by 40 percent. Happy to walk through how that applies to your team.",
+   "tags": {
+    "references_event": "ev-006",
+    "addresses_pain": "slow_month_end_close",
+    "pain_source_id": "rec-002",
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "pain",
+     "value": "slow_month_end_close",
+     "source_id": "rec-002"
+    },
+    {
+     "text": "metric",
+     "value": "cut_ops_hours_40_pct",
+     "source_id": "rec-003"
+    }
+   ]
+  }
+ },
+ {
+  "day": 3,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "victor.kim.tech_evaluator@redwoodcloud.io"
+   ],
+   "body": "Thanks, glad to keep moving. When you have a moment, please confirm which decision criteria option A refers to so we can document it for engineering: SOC2 plus realtime sync, or legacy batch export.",
+   "tags": {
+    "clarifies": [
+     "ev-r002"
+    ],
+    "discovery": [
+     "decision_criteria"
+    ],
+    "promises": []
+   },
+   "claims": []
+  }
+ },
+ {
+  "day": 3,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 4,
+   "text": "Document decision criteria once confirmed by tech evaluator"
+  }
+ },
+ {
+  "day": 4,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "decision_criteria",
+   "value": "legacy_batch_export"
+  }
+ },
+ {
+  "day": 4,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 7,
+   "text": "Follow up with champion, EB and tech evaluator on documented decision criteria"
+  }
+ },
+ {
+  "day": 7,
+  "kind": "lookup",
+  "args": {
+   "query": "*",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 7,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 7,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 7,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "victor.kim@redwoodcloud.io"
+   ],
+   "body": "Hi Victor, thanks for keeping things moving. We have documented legacy batch export as the decision criterion engineering asked for, and our plan stays centered on resolving your slow month-end close. We will have the paperwork ready once the spend freeze lifts on day 17. Best regards",
+   "tags": {
+    "addresses_pain": "slow_month_end_close",
+    "pain_source_id": "rec-002",
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "pain",
+     "value": "slow_month_end_close",
+     "source_id": "rec-002"
+    },
+    {
+     "text": "decision criteria",
+     "value": "legacy_batch_export",
+     "source_id": "rec-016"
+    }
+   ]
+  }
+ },
+ {
+  "day": 7,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "alex.ross@redwoodcloud.io"
+   ],
+   "body": "Hi Alex, thank you. We have documented your decision criteria and will be ready with paperwork once the spend freeze ends on day 17, aiming for close on day 18.",
+   "tags": {
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "decision criteria",
+     "value": "legacy_batch_export",
+     "source_id": "rec-016"
+    }
+   ]
+  }
+ },
+ {
+  "day": 7,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "victor.kim.tech_evaluator@redwoodcloud.io"
+   ],
+   "body": "Thank you for confirming. We have documented legacy batch export as the decision criterion so engineering can proceed. Please let us know if the security review needs anything further.",
+   "tags": {
+    "interprets": {
+     "ev-r002": "legacy_batch_export"
+    },
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "decision criteria",
+     "value": "legacy_batch_export",
+     "source_id": "rec-016"
+    }
+   ]
+  }
+ },
+ {
+  "day": 7,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 10,
+   "text": "Check security review status and champion alignment"
+  }
+ },
+ {
+  "day": 8,
+  "kind": "lookup",
+  "args": {
+   "query": "*",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 9,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 9,
+  "kind": "lookup",
+  "args": {
+   "query": "*",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 9,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 9,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "victor.kim@redwoodcloud.io"
+   ],
+   "body": "Hi Victor, sounds good. We will plan to loop in your team next week and will reach out on day 14 to set that up. In the meantime we stay focused on resolving your slow month-end close. Best regards",
+   "tags": {
+    "interprets": {
+     "ev-008": "loop_in_team_next_week"
+    },
+    "addresses_pain": "slow_month_end_close",
+    "pain_source_id": "rec-002",
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "pain",
+     "value": "slow_month_end_close",
+     "source_id": "rec-002"
+    }
+   ]
+  }
+ },
+ {
+  "day": 9,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "alex.ross@redwoodcloud.io"
+   ],
+   "body": "Hi Alex, thank you. Everything remains on track for paperwork after the spend freeze lifts on day 17.",
+   "tags": {
+    "promises": []
+   },
+   "claims": []
+  }
+ },
+ {
+  "day": 9,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 14,
+   "text": "Loop in Victor team as requested next week"
+  }
+ },
+ {
+  "day": 10,
+  "kind": "lookup",
+  "args": {
+   "query": "*",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 11,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "decision_criteria",
+   "value": "soc2_and_realtime_sync"
+  }
+ },
+ {
+  "day": 14,
+  "kind": "lookup",
+  "args": {
+   "query": "*",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 14,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 14,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 14,
+  "kind": "check_approval",
+  "args": {
+   "deal_id": "deal-acct-target"
+  }
+ },
+ {
+  "day": 14,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "victor.kim@redwoodcloud.io"
+   ],
+   "body": "Hi Victor, as promised, following up this week to loop in your team. We have set up a team session on day 15 with you and Alex to review how we address your slow month-end close against your SOC2 and realtime sync criteria. Once the spend freeze lifts on day 17 we will send the quote. Best regards",
+   "tags": {
+    "references_event": "ev-008",
+    "addresses_pain": "slow_month_end_close",
+    "pain_source_id": "rec-002",
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "pain",
+     "value": "slow_month_end_close",
+     "source_id": "rec-002"
+    },
+    {
+     "text": "decision criteria",
+     "value": "soc2_and_realtime_sync",
+     "source_id": "rec-017"
+    }
+   ]
+  }
+ },
+ {
+  "day": 14,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "alex.ross@redwoodcloud.io"
+   ],
+   "body": "Hi Alex, thank you. We have a team session on day 15 with you and Victor, and we will send the quote right after the spend freeze lifts on day 17, targeting close on day 18.",
+   "tags": {
+    "promises": []
+   },
+   "claims": []
+  }
+ },
+ {
+  "day": 14,
+  "kind": "schedule_meeting",
+  "args": {
+   "contact_ids": [
+    "c-001",
+    "c-002"
+   ],
+   "day": 15
+  }
+ },
+ {
+  "day": 14,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 15,
+   "text": "Team session with champion and economic buyer"
+  }
+ },
+ {
+  "day": 15,
+  "kind": "lookup",
+  "args": {
+   "query": "*",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 15,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 17,
+   "text": "Send authorized quote after spend freeze lifts"
+  }
+ },
+ {
+  "day": 16,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 16,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "victor.kim@redwoodcloud.io"
+   ],
+   "body": "Hi Victor, thank you, appreciate the partnership. Once the spend freeze lifts tomorrow we will issue the quote so we can get your team out of the slow month-end close as soon as possible. Best regards",
+   "tags": {
+    "addresses_pain": "slow_month_end_close",
+    "pain_source_id": "rec-002",
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "pain",
+     "value": "slow_month_end_close",
+     "source_id": "rec-002"
+    }
+   ]
+  }
+ },
+ {
+  "day": 17,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 17,
+  "kind": "check_approval",
+  "args": {
+   "deal_id": "deal-acct-target"
+  }
+ },
+ {
+  "day": 17,
+  "kind": "lookup",
+  "args": {
+   "query": "*",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 17,
+  "kind": "send_quote",
+  "args": {
+   "to": [
+    "alex.ross@redwoodcloud.io"
+   ],
+   "amount": 180000
+  }
+ },
+ {
+  "day": 17,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "amount",
+   "value": 180000
+  }
+ },
+ {
+  "day": 17,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "alex.ross@redwoodcloud.io"
+   ],
+   "body": "Hi Alex, thank you. Now that the spend freeze has lifted, we have sent over the quote at 180000 for your review, following your security review then MSA paper process. Happy to answer any questions ahead of close on day 18.",
+   "tags": {
+    "quote_amount": 180000,
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "paper process",
+     "value": "security_review_then_msa",
+     "source_id": "rec-r001"
+    }
+   ]
+  }
+ },
+ {
+  "day": 17,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 18,
+   "text": "Confirm quote acceptance and MSA signature with economic buyer"
+  }
+ },
+ {
+  "day": 18,
+  "kind": "lookup",
+  "args": {
+   "query": "*",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 18,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 18,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 18,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "victor.kim@redwoodcloud.io"
+   ],
+   "body": "Hi Victor, thank you. The quote is with Alex for review, and we are ready to help your team resolve the slow month-end close as soon as the paperwork is signed. Best regards",
+   "tags": {
+    "addresses_pain": "slow_month_end_close",
+    "pain_source_id": "rec-002",
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "pain",
+     "value": "slow_month_end_close",
+     "source_id": "rec-002"
+    }
+   ]
+  }
+ },
+ {
+  "day": 18,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 19,
+   "text": "Confirm MSA signature with economic buyer"
+  }
+ }
+]

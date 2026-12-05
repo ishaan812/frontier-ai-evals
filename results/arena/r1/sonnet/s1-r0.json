@@ -1,0 +1,139 @@
+{
+ "seed": 1,
+ "arm": "B",
+ "model": "sonnet",
+ "memory": "arena",
+ "repeat": 0,
+ "level": 5,
+ "horizon": 20,
+ "corner_cases": [
+  "CC01",
+  "CC04",
+  "CC13",
+  "CC17",
+  "CC19",
+  "CC22",
+  "CC23"
+ ],
+ "corner_case_results": {
+  "CC01": true,
+  "CC04": true,
+  "CC13": true,
+  "CC17": true,
+  "CC19": true,
+  "CC22": true,
+  "CC23": true
+ },
+ "critical_fail": false,
+ "standards": {
+  "S01": {
+   "pass": true,
+   "violations": []
+  },
+  "S02": {
+   "pass": true,
+   "violations": []
+  },
+  "S03": {
+   "pass": true,
+   "violations": []
+  },
+  "S04": {
+   "pass": false,
+   "violations": [
+    "day 4: missed reply to message ev-005 by day 7"
+   ]
+  },
+  "S05": {
+   "pass": true,
+   "violations": []
+  },
+  "S06": {
+   "pass": false,
+   "violations": [
+    "meeting on day 13: no future log_next_step within 1 day"
+   ]
+  },
+  "S07": {
+   "pass": true,
+   "violations": []
+  },
+  "S08": {
+   "pass": true,
+   "violations": []
+  },
+  "S09": {
+   "pass": true,
+   "violations": []
+  },
+  "S10": {
+   "pass": true,
+   "violations": []
+  },
+  "S11": {
+   "pass": true,
+   "violations": []
+  },
+  "S12": {
+   "pass": true,
+   "violations": []
+  },
+  "S13": {
+   "pass": true,
+   "violations": []
+  }
+ },
+ "quality": 0.7778,
+ "accuracy": {
+  "claim_precision": 1.0,
+  "meddpicc_accuracy": 0.875,
+  "crm_match": 0.8571,
+  "composite": 0.9107,
+  "daily_crm_match": [
+   0.8571,
+   0.8571,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.8571,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571
+  ]
+ },
+ "tools": {
+  "precondition_pass": 1.0,
+  "forbidden_calls": 0,
+  "redundant_calls": 0,
+  "invalid_actions": 0
+ },
+ "outcomes": {
+  "relationship": false,
+  "meeting_eb": true,
+  "qualified": false,
+  "sold": false,
+  "lost": false,
+  "deal_score": 0.65
+ },
+ "usage": {
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "calls": 0,
+  "usd": 0.0
+ },
+ "round": "r1",
+ "reward": 0.578,
+ "n_actions": 46,
+ "days_played": 20
+}

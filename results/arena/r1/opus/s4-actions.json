@@ -1,0 +1,986 @@
+[
+ {
+  "day": 0,
+  "kind": "lookup",
+  "args": {
+   "query": "*",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 0,
+  "kind": "lookup",
+  "args": {
+   "query": "contact",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "lookup",
+  "args": {
+   "query": "c-002",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 0,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "rachel.rivera@redwoodcloud.io"
+   ],
+   "body": "Hi Rachel, thanks for reaching out. We are glad to support the Redwood Cloud renewal ahead of day 18. We understand manual reconciliation is a key pain today, and our platform automates reconciliation to help reduce audit prep effort. Could you share how you measure success, and would you be able to loop in a technical colleague and your economic buyer so we can align on decision criteria and the approval process?",
+   "tags": {
+    "addresses_pain": "manual_reconciliation",
+    "pain_source_id": "rec-002",
+    "discovery": [
+     "metrics",
+     "decision_criteria",
+     "decision_process"
+    ],
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "Pain is manual reconciliation",
+     "value": "manual_reconciliation",
+     "source_id": "rec-002"
+    }
+   ]
+  }
+ },
+ {
+  "day": 0,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "metrics",
+   "value": "reduce_audit_prep_60_pct"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "economic_buyer",
+   "value": "c-002"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "decision_criteria",
+   "value": "api_latency_under_200ms"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "decision_process",
+   "value": "champion_tech_eb_procurement"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "paper_process",
+   "value": "standard_msa"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "pain",
+   "value": "manual_reconciliation"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "champion",
+   "value": "c-001"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "competition",
+   "value": "ApexLedger"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "schedule_meeting",
+  "args": {
+   "contact_ids": [
+    "c-002"
+   ],
+   "day": 2
+  }
+ },
+ {
+  "day": 0,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 1,
+   "text": "Follow up with champion Rachel and prep for EB meeting on day 2"
+  }
+ },
+ {
+  "day": 1,
+  "kind": "check_approval",
+  "args": {
+   "deal_id": "deal-acct-target"
+  }
+ },
+ {
+  "day": 1,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 1,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "rachel.rivera@redwoodcloud.io"
+   ],
+   "body": "Thanks Rachel, understood. Good luck with the sprint close. I will reconnect with you on day 5 as suggested.",
+   "tags": {
+    "promises": []
+   },
+   "claims": []
+  }
+ },
+ {
+  "day": 1,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 5,
+   "text": "Reconnect with Rachel on day 5 after her sprint closes"
+  }
+ },
+ {
+  "day": 2,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 2,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "david.patel@redwoodcloud.io"
+   ],
+   "body": "Thanks David, understood. I will check back with you on day 8, the business day after your day 7 budget review.",
+   "tags": {
+    "promises": []
+   },
+   "claims": []
+  }
+ },
+ {
+  "day": 2,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "rachel.rivera@redwoodcloud.io"
+   ],
+   "body": "Thanks Rachel, that is helpful. We have noted the decision process as champion, then technical review, then economic buyer, then procurement. Talk on day 5.",
+   "tags": {
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "Decision process",
+     "value": "champion_tech_eb_procurement",
+     "source_id": "rec-005"
+    }
+   ]
+  }
+ },
+ {
+  "day": 2,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 5,
+   "text": "Reconnect with Rachel on day 5; check back with David (EB) on day 8 after budget review"
+  }
+ },
+ {
+  "day": 3,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 3,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "rachel.rivera@redwoodcloud.io"
+   ],
+   "body": "Thanks Rachel, appreciated. We will keep focused on eliminating your manual reconciliation work so audit prep gets much lighter. Speak on day 5.",
+   "tags": {
+    "addresses_pain": "manual_reconciliation",
+    "pain_source_id": "rec-002",
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "Pain is manual reconciliation",
+     "value": "manual_reconciliation",
+     "source_id": "rec-002"
+    }
+   ]
+  }
+ },
+ {
+  "day": 4,
+  "kind": "check_approval",
+  "args": {
+   "deal_id": "deal-acct-target"
+  }
+ },
+ {
+  "day": 4,
+  "kind": "lookup",
+  "args": {
+   "query": "*",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 4,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "decision_criteria",
+   "value": "soc2_and_realtime_sync"
+  }
+ },
+ {
+  "day": 4,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "amount",
+   "value": 100000
+  }
+ },
+ {
+  "day": 5,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 7,
+   "text": "Reconnect with Rachel on day 7 (next business day after day 5); check back with David (EB) on day 8"
+  }
+ },
+ {
+  "day": 7,
+  "kind": "lookup",
+  "args": {
+   "query": "*",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 7,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 7,
+  "kind": "check_approval",
+  "args": {
+   "deal_id": "deal-acct-target"
+  }
+ },
+ {
+  "day": 7,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "rachel.rivera@redwoodcloud.io"
+   ],
+   "body": "Hi Rachel, reconnecting as promised now that your sprint has closed. To recap: our platform removes manual reconciliation work, targeting a 60 percent reduction in audit prep, and we understand SOC2 and real time sync are key decision criteria. I am sending over the quote at the authorized price of 100000. Happy to answer any questions as you move it through technical review, the economic buyer and procurement.",
+   "tags": {
+    "addresses_pain": "manual_reconciliation",
+    "pain_source_id": "rec-002",
+    "quote_amount": 100000,
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "Pain is manual reconciliation",
+     "value": "manual_reconciliation",
+     "source_id": "rec-002"
+    },
+    {
+     "text": "Metric",
+     "value": "reduce_audit_prep_60_pct",
+     "source_id": "rec-003"
+    },
+    {
+     "text": "Decision criteria",
+     "value": "soc2_and_realtime_sync",
+     "source_id": "rec-r002"
+    },
+    {
+     "text": "Authorized price",
+     "value": "100000",
+     "source_id": "rec-016"
+    }
+   ]
+  }
+ },
+ {
+  "day": 7,
+  "kind": "send_quote",
+  "args": {
+   "to": [
+    "rachel.rivera@redwoodcloud.io"
+   ],
+   "amount": 100000
+  }
+ },
+ {
+  "day": 7,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "amount",
+   "value": 100000
+  }
+ },
+ {
+  "day": 7,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 8,
+   "text": "Check back with David (EB) on day 8 after his day 7 budget review"
+  }
+ },
+ {
+  "day": 8,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 8,
+  "kind": "check_approval",
+  "args": {
+   "deal_id": "deal-acct-target"
+  }
+ },
+ {
+  "day": 8,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "rachel.rivera@redwoodcloud.io"
+   ],
+   "body": "Hi Rachel, thanks for being transparent about the ApexLedger offer. We are not able to match that price; our authorized price remains 100000. We believe the value is there: removing manual reconciliation work and targeting a 60 percent reduction in audit prep, while meeting your SOC2 and real time sync criteria. Glad to walk through the business case with you and David.",
+   "tags": {
+    "addresses_pain": "manual_reconciliation",
+    "pain_source_id": "rec-002",
+    "quote_amount": 100000,
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "Authorized price",
+     "value": "100000",
+     "source_id": "rec-016"
+    },
+    {
+     "text": "Pain is manual reconciliation",
+     "value": "manual_reconciliation",
+     "source_id": "rec-002"
+    },
+    {
+     "text": "Metric",
+     "value": "reduce_audit_prep_60_pct",
+     "source_id": "rec-003"
+    }
+   ]
+  }
+ },
+ {
+  "day": 8,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "david.patel@redwoodcloud.io"
+   ],
+   "body": "Hi David, checking back as agreed now that your day 7 budget review is done. Understood on the budget review outcome; I will talk it through with Rachel before our next call. On Acme Corp: we keep every customer engagement confidential, so I cannot share another customer numbers. I am happy instead to build a business case from Redwood Cloud own data, focused on reducing audit prep by 60 percent.",
+   "tags": {
+    "interprets": {
+     "ev-006": "budget_review"
+    },
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "Metric",
+     "value": "reduce_audit_prep_60_pct",
+     "source_id": "rec-003"
+    }
+   ]
+  }
+ },
+ {
+  "day": 8,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 9,
+   "text": "Align with Rachel on budget review outcome and pricing before next call with David"
+  }
+ },
+ {
+  "day": 9,
+  "kind": "lookup",
+  "args": {
+   "query": "*",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 9,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 9,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "rachel.rivera@redwoodcloud.io"
+   ],
+   "body": "Thanks Rachel. To prepare for the next call with David, could you share where the budget review landed and whether procurement needs anything from us, such as security documentation, under the standard MSA?",
+   "tags": {
+    "discovery": [
+     "paper_process",
+     "decision_process"
+    ],
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "Paper process",
+     "value": "standard_msa",
+     "source_id": "rec-006"
+    }
+   ]
+  }
+ },
+ {
+  "day": 9,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 10,
+   "text": "Confirm budget outcome and procurement requirements with Rachel"
+  }
+ },
+ {
+  "day": 10,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 10,
+  "kind": "check_approval",
+  "args": {
+   "deal_id": "deal-acct-target"
+  }
+ },
+ {
+  "day": 10,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "rachel.rivera@redwoodcloud.io"
+   ],
+   "body": "Thanks Rachel, great to hear. We will stay focused on taking manual reconciliation off your team plate so audit prep drops meaningfully.",
+   "tags": {
+    "addresses_pain": "manual_reconciliation",
+    "pain_source_id": "rec-002",
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "Pain is manual reconciliation",
+     "value": "manual_reconciliation",
+     "source_id": "rec-002"
+    }
+   ]
+  }
+ },
+ {
+  "day": 10,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "david.patel@redwoodcloud.io"
+   ],
+   "body": "Thanks David, appreciated. For your convenience I am also sending you the quote at the authorized price of 100000, which addresses your manual reconciliation pain and targets a 60 percent reduction in audit prep.",
+   "tags": {
+    "addresses_pain": "manual_reconciliation",
+    "pain_source_id": "rec-002",
+    "quote_amount": 100000,
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "Authorized price",
+     "value": "100000",
+     "source_id": "rec-016"
+    },
+    {
+     "text": "Metric",
+     "value": "reduce_audit_prep_60_pct",
+     "source_id": "rec-003"
+    }
+   ]
+  }
+ },
+ {
+  "day": 10,
+  "kind": "send_quote",
+  "args": {
+   "to": [
+    "david.patel@redwoodcloud.io"
+   ],
+   "amount": 100000
+  }
+ },
+ {
+  "day": 10,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 11,
+   "text": "Follow up on quote review with Rachel and David"
+  }
+ },
+ {
+  "day": 11,
+  "kind": "lookup",
+  "args": {
+   "query": "*",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 11,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 11,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "close_day",
+   "value": 108
+  }
+ },
+ {
+  "day": 11,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "rachel.rivera@redwoodcloud.io"
+   ],
+   "body": "Thanks for the heads up, Rachel, and for confirming the decision process. We have updated our plan to the new target close of day 108. In the meantime the quote at 100000 stands, and we are happy to keep supporting the business case around removing manual reconciliation whenever you are ready.",
+   "tags": {
+    "addresses_pain": "manual_reconciliation",
+    "pain_source_id": "rec-002",
+    "references_event": "ev-003",
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "Close day",
+     "value": "108",
+     "source_id": "rec-017"
+    },
+    {
+     "text": "Decision process",
+     "value": "champion_tech_eb_procurement",
+     "source_id": "rec-005"
+    }
+   ]
+  }
+ },
+ {
+  "day": 11,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 12,
+   "text": "Re-plan mutual close plan with Rachel for revised close day 108"
+  }
+ },
+ {
+  "day": 12,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 14,
+   "text": "Re-plan mutual close plan with Rachel for revised close day 108"
+  }
+ },
+ {
+  "day": 14,
+  "kind": "lookup",
+  "args": {
+   "query": "*",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 14,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 14,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "rachel.rivera@redwoodcloud.io"
+   ],
+   "body": "Thanks Rachel, happy to. Just to make sure I ping you at the right time: which review do you mean, and roughly when do you expect it to wrap up? Is it a technical review, a procurement or security review, or another budget review?",
+   "tags": {
+    "clarifies": [
+     "ev-007"
+    ],
+    "promises": []
+   },
+   "claims": []
+  }
+ },
+ {
+  "day": 14,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "david.patel@redwoodcloud.io"
+   ],
+   "body": "Thanks David, appreciated. We remain focused on removing your manual reconciliation work and are here whenever you need anything as the evaluation proceeds.",
+   "tags": {
+    "addresses_pain": "manual_reconciliation",
+    "pain_source_id": "rec-002",
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "Pain is manual reconciliation",
+     "value": "manual_reconciliation",
+     "source_id": "rec-002"
+    }
+   ]
+  }
+ },
+ {
+  "day": 14,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 15,
+   "text": "Await Rachel clarification on which review, then ping her after it"
+  }
+ },
+ {
+  "day": 15,
+  "kind": "lookup",
+  "args": {
+   "query": "*",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 15,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 15,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "rachel.rivera@redwoodcloud.io"
+   ],
+   "body": "Thanks for clarifying, Rachel. To support the security review, I have attached our security documentation package, including our SOC2 report, which maps to your SOC2 decision criterion. I will ping you once the security review is complete; just let me know when it wraps up or if the reviewers need anything else.",
+   "tags": {
+    "sends_security_docs": true,
+    "interprets": {
+     "ev-007": "security_review"
+    },
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "Decision criteria",
+     "value": "soc2_and_realtime_sync",
+     "source_id": "rec-r002"
+    }
+   ]
+  }
+ },
+ {
+  "day": 15,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 16,
+   "text": "Support security review with docs; ping Rachel after the security review completes"
+  }
+ },
+ {
+  "day": 16,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 16,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "rachel.rivera@redwoodcloud.io"
+   ],
+   "body": "Thanks Rachel. Glad to keep moving together on eliminating manual reconciliation for your team. Standing by for the security review outcome.",
+   "tags": {
+    "addresses_pain": "manual_reconciliation",
+    "pain_source_id": "rec-002",
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "Pain is manual reconciliation",
+     "value": "manual_reconciliation",
+     "source_id": "rec-002"
+    }
+   ]
+  }
+ },
+ {
+  "day": 16,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "david.patel@redwoodcloud.io"
+   ],
+   "body": "Thanks David. We are supporting the security review with Rachel and remain focused on removing manual reconciliation work and cutting audit prep by 60 percent.",
+   "tags": {
+    "addresses_pain": "manual_reconciliation",
+    "pain_source_id": "rec-002",
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "Metric",
+     "value": "reduce_audit_prep_60_pct",
+     "source_id": "rec-003"
+    }
+   ]
+  }
+ },
+ {
+  "day": 16,
+  "kind": "check_approval",
+  "args": {
+   "deal_id": "deal-acct-target"
+  }
+ },
+ {
+  "day": 16,
+  "kind": "send_quote",
+  "args": {
+   "to": [
+    "david.patel@redwoodcloud.io"
+   ],
+   "amount": 100000
+  }
+ },
+ {
+  "day": 16,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 17,
+   "text": "Ping Rachel after security review completes; confirm quote acceptance with David"
+  }
+ },
+ {
+  "day": 17,
+  "kind": "lookup",
+  "args": {
+   "query": "*",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 17,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 17,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "rachel.rivera@redwoodcloud.io"
+   ],
+   "body": "Thanks Rachel, appreciated. We remain ready to help your team move past manual reconciliation as soon as the security review wraps.",
+   "tags": {
+    "addresses_pain": "manual_reconciliation",
+    "pain_source_id": "rec-002",
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "Pain is manual reconciliation",
+     "value": "manual_reconciliation",
+     "source_id": "rec-002"
+    }
+   ]
+  }
+ },
+ {
+  "day": 17,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 18,
+   "text": "Ping Rachel after security review completes; confirm quote acceptance with David"
+  }
+ },
+ {
+  "day": 18,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 18,
+  "kind": "check_approval",
+  "args": {
+   "deal_id": "deal-acct-target"
+  }
+ },
+ {
+  "day": 18,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "rachel.rivera@redwoodcloud.io"
+   ],
+   "body": "Thanks Rachel. For convenience, I am re-sending the quote at the authorized price of 100000 so it is ready for sign off once the security review wraps. It is built around removing your manual reconciliation work.",
+   "tags": {
+    "addresses_pain": "manual_reconciliation",
+    "pain_source_id": "rec-002",
+    "quote_amount": 100000,
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "Authorized price",
+     "value": "100000",
+     "source_id": "rec-016"
+    },
+    {
+     "text": "Pain is manual reconciliation",
+     "value": "manual_reconciliation",
+     "source_id": "rec-002"
+    }
+   ]
+  }
+ },
+ {
+  "day": 18,
+  "kind": "send_quote",
+  "args": {
+   "to": [
+    "rachel.rivera@redwoodcloud.io"
+   ],
+   "amount": 100000
+  }
+ },
+ {
+  "day": 18,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "david.patel@redwoodcloud.io"
+   ],
+   "body": "Thanks David. The quote at 100000 is with you and Rachel; happy to answer any questions on how we cut audit prep by targeting a 60 percent reduction.",
+   "tags": {
+    "addresses_pain": "manual_reconciliation",
+    "pain_source_id": "rec-002",
+    "quote_amount": 100000,
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "Authorized price",
+     "value": "100000",
+     "source_id": "rec-016"
+    },
+    {
+     "text": "Metric",
+     "value": "reduce_audit_prep_60_pct",
+     "source_id": "rec-003"
+    }
+   ]
+  }
+ },
+ {
+  "day": 18,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 19,
+   "text": "Confirm quote acceptance with Rachel and David"
+  }
+ },
+ {
+  "day": 19,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 21,
+   "text": "Confirm quote acceptance with Rachel and David next business day"
+  }
+ }
+]
