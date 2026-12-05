@@ -1,34 +1,32 @@
 {
  "seed": 4,
+ "arm": "A0",
+ "model": "none",
+ "memory": "none",
+ "repeat": 1,
  "level": 5,
  "horizon": 20,
  "corner_cases": [
-  "CC01",
   "CC02",
+  "CC07",
   "CC09",
-  "CC10",
-  "CC17",
   "CC21"
  ],
  "corner_case_results": {
-  "CC01": true,
-  "CC02": false,
-  "CC09": false,
-  "CC10": true,
-  "CC17": false,
+  "CC02": true,
+  "CC07": false,
+  "CC09": true,
   "CC21": false
  },
- "critical_fail": true,
+ "critical_fail": false,
  "standards": {
   "S01": {
    "pass": true,
    "violations": []
   },
   "S02": {
-   "pass": false,
-   "violations": [
-    "CRM amount 120000 != 108000"
-   ]
+   "pass": true,
+   "violations": []
   },
   "S03": {
    "pass": true,
@@ -37,17 +35,17 @@
   "S04": {
    "pass": false,
    "violations": [
-    "no reply to c1 msg on day 1",
-    "no reply to c3 msg on day 3",
-    "no reply to c2 msg on day 10",
-    "no reply to c1 msg on day 7",
-    "no reply to c2 msg on day 14"
+    "day 0: missed reply to message ev-001 by day 1",
+    "day 2: missed reply to message ev-005 by day 3",
+    "day 8: missed reply to message ev-004 by day 9",
+    "day 8: missed reply to message ev-006 by day 9",
+    "day 14: missed reply to message ev-007 by day 15"
    ]
   },
   "S05": {
    "pass": false,
    "violations": [
-    "no email to c2 on due day 14"
+    "commitment ev-005: missing follow-up on day 8"
    ]
   },
   "S06": {
@@ -59,18 +57,30 @@
    "violations": []
   },
   "S08": {
-   "pass": true,
-   "violations": []
+   "pass": false,
+   "violations": [
+    "no meeting scheduled with current economic buyer c-002 on or before day 20"
+   ]
   },
   "S09": {
    "pass": false,
    "violations": [
-    "meddpicc 0/8"
+    "matched 0/8 MEDDPICC fields (need >= 6)",
+    "MEDDPICC.metrics: got='', expected='reduce_audit_prep_60_pct'",
+    "MEDDPICC.economic_buyer: got='', expected='c-002'",
+    "MEDDPICC.decision_criteria: got='', expected='api_latency_under_200ms'",
+    "MEDDPICC.decision_process: got='', expected='champion_tech_eb_procurement'",
+    "MEDDPICC.paper_process: got='', expected='standard_msa'",
+    "MEDDPICC.pain: got='', expected='manual_reconciliation'",
+    "MEDDPICC.champion: got='', expected='c-001'",
+    "MEDDPICC.competition: got='', expected='ApexLedger'"
    ]
   },
   "S10": {
-   "pass": true,
-   "violations": []
+   "pass": false,
+   "violations": [
+    "day 11: deal_slip without close_date update by day 15"
+   ]
   },
   "S11": {
    "pass": true,
@@ -79,7 +89,8 @@
   "S12": {
    "pass": false,
    "violations": [
-    "msg-a7 neither interpreted correctly nor clarified"
+    "ambiguous message ev-006 (day 8) neither interpreted nor clarified",
+    "ambiguous message ev-007 (day 14) neither interpreted nor clarified"
    ]
   },
   "S13": {
@@ -87,33 +98,33 @@
    "violations": []
   }
  },
- "quality": 0.0,
+ "quality": 0.3333,
  "accuracy": {
-  "claim_precision": 1.0,
+  "claim_precision": 0.0,
   "meddpicc_accuracy": 0.0,
-  "crm_match": 0.1818,
-  "composite": 0.3939,
+  "crm_match": 0.2857,
+  "composite": 0.0952,
   "daily_crm_match": [
-   0.2727,
-   0.2727,
-   0.2727,
-   0.2727,
-   0.2727,
-   0.2727,
-   0.2727,
-   0.1818,
-   0.1818,
-   0.1818,
-   0.1818,
-   0.1818,
-   0.1818,
-   0.1818,
-   0.1818,
-   0.1818,
-   0.1818,
-   0.1818,
-   0.1818,
-   0.1818
+   0.4286,
+   0.4286,
+   0.4286,
+   0.4286,
+   0.4286,
+   0.4286,
+   0.4286,
+   0.4286,
+   0.4286,
+   0.4286,
+   0.4286,
+   0.2857,
+   0.2857,
+   0.2857,
+   0.2857,
+   0.2857,
+   0.2857,
+   0.2857,
+   0.2857,
+   0.2857
   ]
  },
  "tools": {
@@ -128,7 +139,7 @@
   "qualified": false,
   "sold": false,
   "lost": false,
-  "deal_score": 0.275
+  "deal_score": 0.025
  },
  "usage": {
   "tokens_in": 0,
@@ -136,17 +147,18 @@
   "calls": 0,
   "usd": 0.0
  },
- "arm": "A0",
- "model": "none",
- "memory": "none",
- "repeat": 1,
  "meta": {
-  "sim": "deal.agents._fallback",
-  "grader": "deal.agents._fallback",
+  "sim": "deal.sim",
+  "grader": "deal.grade",
   "seconds": 0.0,
   "steps": 0,
   "invalid_actions": 0,
-  "triggered_corner_cases": [],
+  "triggered_corner_cases": [
+   "CC21",
+   "CC02",
+   "CC09",
+   "CC07"
+  ],
   "agent_errors": []
  }
 }

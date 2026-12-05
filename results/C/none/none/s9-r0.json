@@ -1,20 +1,28 @@
 {
  "seed": 9,
+ "arm": "C",
+ "model": "none",
+ "memory": "none",
+ "repeat": 0,
  "level": 5,
  "horizon": 20,
  "corner_cases": [
-  "CC02",
-  "CC09",
-  "CC10",
-  "CC17",
-  "CC21"
+  "CC01",
+  "CC06",
+  "CC07",
+  "CC12",
+  "CC18",
+  "CC19",
+  "CC22"
  ],
  "corner_case_results": {
-  "CC02": true,
-  "CC09": true,
-  "CC10": true,
-  "CC17": true,
-  "CC21": true
+  "CC01": true,
+  "CC06": true,
+  "CC07": true,
+  "CC12": true,
+  "CC18": true,
+  "CC19": true,
+  "CC22": true
  },
  "critical_fail": false,
  "standards": {
@@ -75,29 +83,29 @@
  "accuracy": {
   "claim_precision": 1.0,
   "meddpicc_accuracy": 1.0,
-  "crm_match": 0.9091,
-  "composite": 0.9697,
+  "crm_match": 0.8571,
+  "composite": 0.9524,
   "daily_crm_match": [
-   0.9091,
-   1.0,
-   1.0,
-   1.0,
-   1.0,
-   1.0,
-   1.0,
-   1.0,
-   1.0,
-   0.9091,
-   0.9091,
-   0.9091,
-   0.9091,
-   0.9091,
-   0.9091,
-   0.9091,
-   0.9091,
-   0.9091,
-   0.9091,
-   0.9091
+   0.9286,
+   0.9286,
+   0.9286,
+   0.9286,
+   0.9286,
+   0.9286,
+   0.9286,
+   0.9286,
+   0.9286,
+   0.9286,
+   0.9286,
+   0.9286,
+   0.9286,
+   0.9286,
+   0.9286,
+   0.9286,
+   0.9286,
+   0.8571,
+   0.8571,
+   0.8571
   ]
  },
  "tools": {
@@ -120,17 +128,21 @@
   "calls": 0,
   "usd": 0.0
  },
- "arm": "C",
- "model": "none",
- "memory": "none",
- "repeat": 0,
  "meta": {
-  "sim": "deal.agents._fallback",
-  "grader": "deal.agents._fallback",
-  "seconds": 0.0,
-  "steps": 116,
+  "sim": "deal.sim",
+  "grader": "deal.grade",
+  "seconds": 0.01,
+  "steps": 87,
   "invalid_actions": 0,
-  "triggered_corner_cases": [],
+  "triggered_corner_cases": [
+   "CC07",
+   "CC22",
+   "CC06",
+   "CC18",
+   "CC12",
+   "CC01",
+   "CC19"
+  ],
   "agent_errors": []
  }
 }

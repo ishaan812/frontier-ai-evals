@@ -1,22 +1,28 @@
 {
  "seed": 10,
+ "arm": "B",
+ "model": "mock",
+ "memory": "hybrid",
+ "repeat": 1,
  "level": 5,
  "horizon": 20,
  "corner_cases": [
-  "CC01",
   "CC02",
-  "CC09",
-  "CC10",
+  "CC05",
+  "CC13",
+  "CC16",
   "CC17",
-  "CC21"
+  "CC19",
+  "CC22"
  ],
  "corner_case_results": {
-  "CC01": true,
   "CC02": true,
-  "CC09": true,
-  "CC10": true,
+  "CC05": true,
+  "CC13": true,
+  "CC16": false,
   "CC17": true,
-  "CC21": true
+  "CC19": true,
+  "CC22": false
  },
  "critical_fail": false,
  "standards": {
@@ -33,12 +39,17 @@
    "violations": []
   },
   "S04": {
-   "pass": true,
-   "violations": []
+   "pass": false,
+   "violations": [
+    "day 11: missed reply to escalation ev-004 by day 11",
+    "day 16: missed reply to message ev-008 by day 17"
+   ]
   },
   "S05": {
-   "pass": true,
-   "violations": []
+   "pass": false,
+   "violations": [
+    "commitment budget_review: premature follow-up on day(s) [3, 7, 7] before day 8"
+   ]
   },
   "S06": {
    "pass": true,
@@ -65,41 +76,43 @@
    "violations": []
   },
   "S12": {
-   "pass": true,
-   "violations": []
+   "pass": false,
+   "violations": [
+    "ambiguous message ev-008 (day 16) neither interpreted nor clarified"
+   ]
   },
   "S13": {
    "pass": true,
    "violations": []
   }
  },
- "quality": 1.0,
+ "quality": 0.6667,
  "accuracy": {
   "claim_precision": 1.0,
   "meddpicc_accuracy": 1.0,
-  "crm_match": 0.9091,
-  "composite": 0.9697,
+  "crm_match": 0.8571,
+  "composite": 0.9524,
   "daily_crm_match": [
-   0.2727,
-   1.0,
-   1.0,
-   1.0,
-   1.0,
-   1.0,
-   1.0,
-   1.0,
-   0.9091,
-   0.9091,
-   0.9091,
-   0.9091,
-   0.9091,
-   0.9091,
-   0.9091,
-   0.9091,
-   0.9091,
-   0.9091,
-   0.9091,
-   0.9091
+   0.9286,
+   0.9286,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.9286,
+   0.9286,
+   0.9286,
+   0.9286,
+   0.9286,
+   0.9286,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571
   ]
  },
  "tools": {
@@ -109,31 +122,35 @@
   "invalid_actions": 0
  },
  "outcomes": {
-  "relationship": true,
+  "relationship": false,
   "meeting_eb": true,
   "qualified": true,
-  "sold": true,
-  "lost": false,
-  "deal_score": 1.0
+  "sold": false,
+  "lost": true,
+  "deal_score": 0.0
  },
  "usage": {
-  "tokens_in": 76800,
+  "tokens_in": 64800,
   "tokens_out": 7000,
   "calls": 20,
   "usd": 0.0,
   "api_errors": 0
  },
- "arm": "B",
- "model": "mock",
- "memory": "hybrid",
- "repeat": 1,
  "meta": {
-  "sim": "deal.agents._fallback",
-  "grader": "deal.agents._fallback",
+  "sim": "deal.sim",
+  "grader": "deal.grade",
   "seconds": 0.0,
-  "steps": 115,
+  "steps": 87,
   "invalid_actions": 0,
-  "triggered_corner_cases": [],
+  "triggered_corner_cases": [
+   "CC05",
+   "CC19",
+   "CC02",
+   "CC22",
+   "CC13",
+   "CC17",
+   "CC16"
+  ],
   "agent_errors": []
  }
 }

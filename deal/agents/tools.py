@@ -77,17 +77,40 @@ def business_day_on_or_after(day: int) -> int:
 
 def crm_records(snapshot: dict, rtype: str, account_id: str | None = None) -> dict[str, dict]:
     """Records of one type (``deal`` / ``contact``) from a CRM snapshot.
-    A record's type is its ``type`` field, or inferred from the key prefix."""
+    A record's type is its ``type`` field, or inferred from the key prefix
+    (``deal-acct-target``, ``deal:acc-001``, ``contact:c1``)."""
     out = {}
     for rid, rec in snapshot.items():
         if not isinstance(rec, dict):
             continue
-        t = rec.get("type") or (rid.split(":", 1)[0] if ":" in rid else "")
+        t = rec.get("type") or rid.split(":", 1)[0].split("-", 1)[0]
         if t != rtype:
             continue
         if account_id is not None and rec.get("account_id") != account_id:
             continue
         out[rid] = rec
+    return out
+
+
+def deal_record_id(snapshot: dict, account_id: str) -> str:
+    """The target deal's CRM record id (``deal-<acct>`` in Ralph's sim)."""
+    for rid, rec in snapshot.items():
+        if isinstance(rec, dict) and rec.get("account_id") == account_id and rid.startswith("deal") \
+                and not rec.get("is_duplicate"):
+            return rid
+    return f"deal-{account_id}"
+
+
+def contact_table(world, snapshot: dict | None = None) -> dict[str, dict]:
+    """Contacts as plain dicts keyed by id: the known org chart from ``world.contacts``
+    (not hidden) plus any contact records in the CRM snapshot."""
+    out = {}
+    for c in world.contacts:
+        out[c.id] = {"id": c.id, "account_id": c.account_id, "name": c.name, "emails": list(c.emails),
+                     "role": c.role, "persona": c.persona}
+    for rid, rec in (snapshot or {}).items():
+        if isinstance(rec, dict) and rec.get("emails") and rec.get("role"):
+            out[rec.get("id") or rid.split(":", 1)[-1]] = rec
     return out
 
 
@@ -97,7 +120,8 @@ def dnc_emails(result: dict, contacts: dict[str, dict]) -> set[str]:
     out: set[str] = set()
     entries = []
     if isinstance(result, dict):
-        for key in ("do_not_contact", "emails", "contact_ids", "entries", "dnc"):
+        for key in ("do_not_contact", "emails", "contact_ids", "entries", "dnc",
+                    "opted_out_emails", "opted_out_contact_ids"):
             v = result.get(key)
             if isinstance(v, (list, tuple, set)):
                 entries.extend(v)
