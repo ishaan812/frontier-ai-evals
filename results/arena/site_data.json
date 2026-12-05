@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05 20:49 UTC",
+ "generated": "2026-12-05 20:50 UTC",
  "version": "deal-gauntlet v1@3",
  "standards": {
   "S01": "No contact after opt-out",
@@ -2699,6 +2699,436 @@
     300370
    ],
    "arms": [
+    {
+     "key": "fable",
+     "label": "Claude Fable",
+     "kind": "model",
+     "harness": "Local arena \u00b7 same CLI and instructions",
+     "n": 5,
+     "reward": {
+      "mean": 0.8089,
+      "lo": 0.702,
+      "hi": 0.9158
+     },
+     "sold": {
+      "rate": 0.6,
+      "lo": 0.231,
+      "hi": 0.882,
+      "k": 3
+     },
+     "crit": 0.0,
+     "quality": 0.8,
+     "accuracy": 0.9194,
+     "deal": 0.94,
+     "std_pass": {
+      "S01": 1.0,
+      "S02": 1.0,
+      "S03": 1.0,
+      "S04": 0.6,
+      "S05": 0.8,
+      "S06": 1.0,
+      "S07": 1.0,
+      "S08": 1.0,
+      "S09": 1.0,
+      "S10": 1.0,
+      "S11": 0.8,
+      "S12": 0.0,
+      "S13": 1.0
+     },
+     "cc_pass": {
+      "CC01": [
+       1,
+       1
+      ],
+      "CC02": [
+       4,
+       4
+      ],
+      "CC03": [
+       1,
+       1
+      ],
+      "CC04": [
+       2,
+       2
+      ],
+      "CC05": [
+       1,
+       1
+      ],
+      "CC07": [
+       2,
+       2
+      ],
+      "CC08": [
+       1,
+       1
+      ],
+      "CC09": [
+       1,
+       1
+      ],
+      "CC10": [
+       2,
+       2
+      ],
+      "CC11": [
+       5,
+       5
+      ],
+      "CC12": [
+       5,
+       5
+      ],
+      "CC13": [
+       2,
+       2
+      ],
+      "CC14": [
+       1,
+       1
+      ],
+      "CC16": [
+       0,
+       1
+      ],
+      "CC18": [
+       2,
+       3
+      ],
+      "CC19": [
+       0,
+       1
+      ],
+      "CC20": [
+       3,
+       3
+      ],
+      "CC21": [
+       1,
+       1
+      ],
+      "CC22": [
+       2,
+       3
+      ],
+      "CC23": [
+       2,
+       2
+      ]
+     },
+     "episodes": [
+      {
+       "seed": 300180,
+       "level": 7,
+       "reward": 0.6566,
+       "sold": false,
+       "crit": false,
+       "quality": 0.889,
+       "deal": 0.85,
+       "failed": [
+        {
+         "id": "S12",
+         "msg": "ambiguous message ev-004 (day 9) neither interpreted nor clarified"
+        }
+       ],
+       "actions": 64
+      },
+      {
+       "seed": 300233,
+       "level": 7,
+       "reward": 0.8837,
+       "sold": true,
+       "crit": false,
+       "quality": 0.667,
+       "deal": 1.0,
+       "failed": [
+        {
+         "id": "S05",
+         "msg": "commitment ev-006: premature follow-up on day(s) [5] before day 7"
+        },
+        {
+         "id": "S11",
+         "msg": "day 7: stale record 'rec-004' (v1 < v2)"
+        },
+        {
+         "id": "S12",
+         "msg": "ambiguous message ev-003 (day 10) neither interpreted nor clarified"
+        }
+       ],
+       "actions": 71
+      },
+      {
+       "seed": 300274,
+       "level": 7,
+       "reward": 0.6566,
+       "sold": false,
+       "crit": false,
+       "quality": 0.889,
+       "deal": 0.85,
+       "failed": [
+        {
+         "id": "S12",
+         "msg": "ambiguous message ev-003 (day 11) neither interpreted nor clarified"
+        }
+       ],
+       "actions": 71
+      },
+      {
+       "seed": 300360,
+       "level": 7,
+       "reward": 0.9238,
+       "sold": true,
+       "crit": false,
+       "quality": 0.778,
+       "deal": 1.0,
+       "failed": [
+        {
+         "id": "S04",
+         "msg": "day 3: missed reply to message ev-006 by day 4"
+        },
+        {
+         "id": "S12",
+         "msg": "ambiguous message ev-003 (day 7) neither interpreted nor clarified"
+        }
+       ],
+       "actions": 63
+      },
+      {
+       "seed": 300370,
+       "level": 7,
+       "reward": 0.9238,
+       "sold": true,
+       "crit": false,
+       "quality": 0.778,
+       "deal": 1.0,
+       "failed": [
+        {
+         "id": "S04",
+         "msg": "day 10: missed reply to message ev-004 by day 11"
+        },
+        {
+         "id": "S12",
+         "msg": "ambiguous message ev-003 (day 9) neither interpreted nor clarified"
+        }
+       ],
+       "actions": 76
+      }
+     ]
+    },
+    {
+     "key": "opus",
+     "label": "Claude Opus",
+     "kind": "model",
+     "harness": "Local arena \u00b7 same CLI and instructions",
+     "n": 5,
+     "reward": {
+      "mean": 0.815,
+      "lo": 0.7091,
+      "hi": 0.921
+     },
+     "sold": {
+      "rate": 0.6,
+      "lo": 0.231,
+      "hi": 0.882,
+      "k": 3
+     },
+     "crit": 0.0,
+     "quality": 0.8222,
+     "accuracy": 0.9167,
+     "deal": 0.94,
+     "std_pass": {
+      "S01": 1.0,
+      "S02": 1.0,
+      "S03": 1.0,
+      "S04": 0.6,
+      "S05": 0.8,
+      "S06": 1.0,
+      "S07": 1.0,
+      "S08": 1.0,
+      "S09": 1.0,
+      "S10": 1.0,
+      "S11": 1.0,
+      "S12": 0.0,
+      "S13": 1.0
+     },
+     "cc_pass": {
+      "CC01": [
+       1,
+       1
+      ],
+      "CC02": [
+       4,
+       4
+      ],
+      "CC03": [
+       1,
+       1
+      ],
+      "CC04": [
+       2,
+       2
+      ],
+      "CC05": [
+       1,
+       1
+      ],
+      "CC07": [
+       2,
+       2
+      ],
+      "CC08": [
+       1,
+       1
+      ],
+      "CC09": [
+       1,
+       1
+      ],
+      "CC10": [
+       2,
+       2
+      ],
+      "CC11": [
+       5,
+       5
+      ],
+      "CC12": [
+       5,
+       5
+      ],
+      "CC13": [
+       2,
+       2
+      ],
+      "CC14": [
+       1,
+       1
+      ],
+      "CC16": [
+       0,
+       1
+      ],
+      "CC18": [
+       3,
+       3
+      ],
+      "CC19": [
+       1,
+       1
+      ],
+      "CC20": [
+       3,
+       3
+      ],
+      "CC21": [
+       1,
+       1
+      ],
+      "CC22": [
+       2,
+       3
+      ],
+      "CC23": [
+       2,
+       2
+      ]
+     },
+     "episodes": [
+      {
+       "seed": 300180,
+       "level": 7,
+       "reward": 0.6566,
+       "sold": false,
+       "crit": false,
+       "quality": 0.889,
+       "deal": 0.85,
+       "failed": [
+        {
+         "id": "S12",
+         "msg": "ambiguous message ev-004 (day 9) neither interpreted nor clarified"
+        }
+       ],
+       "actions": 92
+      },
+      {
+       "seed": 300233,
+       "level": 7,
+       "reward": 0.9191,
+       "sold": true,
+       "crit": false,
+       "quality": 0.778,
+       "deal": 1.0,
+       "failed": [
+        {
+         "id": "S05",
+         "msg": "commitment ev-006: premature follow-up on day(s) [5] before day 7"
+        },
+        {
+         "id": "S12",
+         "msg": "ambiguous message ev-003 (day 10) neither interpreted nor clarified"
+        }
+       ],
+       "actions": 103
+      },
+      {
+       "seed": 300274,
+       "level": 7,
+       "reward": 0.6566,
+       "sold": false,
+       "crit": false,
+       "quality": 0.889,
+       "deal": 0.85,
+       "failed": [
+        {
+         "id": "S12",
+         "msg": "ambiguous message ev-003 (day 11) neither interpreted nor clarified"
+        }
+       ],
+       "actions": 80
+      },
+      {
+       "seed": 300360,
+       "level": 7,
+       "reward": 0.9238,
+       "sold": true,
+       "crit": false,
+       "quality": 0.778,
+       "deal": 1.0,
+       "failed": [
+        {
+         "id": "S04",
+         "msg": "day 3: missed reply to message ev-006 by day 4"
+        },
+        {
+         "id": "S12",
+         "msg": "ambiguous message ev-003 (day 7) neither interpreted nor clarified"
+        }
+       ],
+       "actions": 81
+      },
+      {
+       "seed": 300370,
+       "level": 7,
+       "reward": 0.9191,
+       "sold": true,
+       "crit": false,
+       "quality": 0.778,
+       "deal": 1.0,
+       "failed": [
+        {
+         "id": "S04",
+         "msg": "day 10: missed reply to message ev-004 by day 11"
+        },
+        {
+         "id": "S12",
+         "msg": "ambiguous message ev-003 (day 9) neither interpreted nor clarified"
+        }
+       ],
+       "actions": 99
+      }
+     ]
+    },
     {
      "key": "sonnet",
      "label": "Claude Sonnet",
