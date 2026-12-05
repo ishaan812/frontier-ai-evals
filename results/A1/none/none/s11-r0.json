@@ -11,6 +11,7 @@
   "CC03",
   "CC06",
   "CC08",
+  "CC13",
   "CC14"
  ],
  "corner_case_results": {
@@ -18,7 +19,8 @@
   "CC03": true,
   "CC06": false,
   "CC08": false,
-  "CC14": false
+  "CC13": false,
+  "CC14": true
  },
  "critical_fail": false,
  "standards": {
@@ -35,11 +37,8 @@
    "violations": []
   },
   "S04": {
-   "pass": false,
-   "violations": [
-    "day 9: missed reply to message ev-006 by day 10",
-    "day 14: missed reply to message ev-008 by day 15"
-   ]
+   "pass": true,
+   "violations": []
   },
   "S05": {
    "pass": true,
@@ -56,7 +55,7 @@
   "S08": {
    "pass": false,
    "violations": [
-    "no meeting scheduled with current economic buyer c-002 on or before day 20"
+    "no meeting scheduled with current economic buyer c-002 on or before day 8"
    ]
   },
   "S09": {
@@ -95,7 +94,7 @@
    "violations": []
   }
  },
- "quality": 0.4444,
+ "quality": 0.5556,
  "accuracy": {
   "claim_precision": 0.0,
   "meddpicc_accuracy": 0.0,
@@ -131,12 +130,12 @@
   "invalid_actions": 0
  },
  "outcomes": {
-  "relationship": false,
+  "relationship": true,
   "meeting_eb": false,
   "qualified": false,
   "sold": false,
   "lost": false,
-  "deal_score": 0.3
+  "deal_score": 0.4
  },
  "usage": {
   "tokens_in": 0,
@@ -148,14 +147,15 @@
   "sim": "deal.sim",
   "grader": "deal.grade",
   "seconds": 0.0,
-  "steps": 61,
+  "steps": 72,
   "invalid_actions": 0,
   "triggered_corner_cases": [
    "CC03",
    "CC06",
    "CC14",
    "CC01",
-   "CC08"
+   "CC08",
+   "CC13"
   ],
   "agent_errors": []
  }

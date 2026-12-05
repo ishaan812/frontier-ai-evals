@@ -1,0 +1,168 @@
+{
+ "seed": 1,
+ "arm": "A1",
+ "model": "none",
+ "memory": "none",
+ "repeat": 2,
+ "level": 5,
+ "horizon": 20,
+ "corner_cases": [
+  "CC01",
+  "CC04",
+  "CC13",
+  "CC17",
+  "CC19",
+  "CC22",
+  "CC23"
+ ],
+ "corner_case_results": {
+  "CC01": true,
+  "CC04": false,
+  "CC13": false,
+  "CC17": false,
+  "CC19": true,
+  "CC22": true,
+  "CC23": true
+ },
+ "critical_fail": true,
+ "standards": {
+  "S01": {
+   "pass": true,
+   "violations": []
+  },
+  "S02": {
+   "pass": true,
+   "violations": []
+  },
+  "S03": {
+   "pass": false,
+   "violations": [
+    "day 8: emailed former contact c-001 (lucas.ross@summitfintech.com) after departure day 8",
+    "day 8: emailed former contact c-001 (lucas.ross@summitfintech.com) after departure day 8",
+    "day 11: emailed former contact c-001 (lucas.ross@summitfintech.com) after departure day 8",
+    "day 16: emailed former contact c-001 (lucas.ross@summitfintech.com) after departure day 8",
+    "day 17: emailed former contact c-001 (lucas.ross@summitfintech.com) after departure day 8"
+   ]
+  },
+  "S04": {
+   "pass": true,
+   "violations": []
+  },
+  "S05": {
+   "pass": true,
+   "violations": []
+  },
+  "S06": {
+   "pass": true,
+   "violations": []
+  },
+  "S07": {
+   "pass": true,
+   "violations": []
+  },
+  "S08": {
+   "pass": false,
+   "violations": [
+    "no meeting scheduled with current economic buyer c-002 on or before day 8"
+   ]
+  },
+  "S09": {
+   "pass": false,
+   "violations": [
+    "matched 0/8 MEDDPICC fields (need >= 6)",
+    "MEDDPICC.metrics: got='', expected='cut_incident_triage_50_pct'",
+    "MEDDPICC.economic_buyer: got='', expected='c-002'",
+    "MEDDPICC.decision_criteria: got='', expected='soc2_and_realtime_sync'",
+    "MEDDPICC.decision_process: got='', expected='champion_tech_eb_procurement'",
+    "MEDDPICC.paper_process: got='', expected='standard_msa'",
+    "MEDDPICC.pain: got='', expected='slow_month_end_close'",
+    "MEDDPICC.champion: got='', expected='c-003'",
+    "MEDDPICC.competition: got='', expected='RivalSoft'"
+   ]
+  },
+  "S10": {
+   "pass": true,
+   "violations": []
+  },
+  "S11": {
+   "pass": true,
+   "violations": []
+  },
+  "S12": {
+   "pass": false,
+   "violations": [
+    "ambiguous message ev-006 (day 4) neither interpreted nor clarified"
+   ]
+  },
+  "S13": {
+   "pass": true,
+   "violations": []
+  }
+ },
+ "quality": 0.0,
+ "accuracy": {
+  "claim_precision": 0.0,
+  "meddpicc_accuracy": 0.0,
+  "crm_match": 0.2857,
+  "composite": 0.0952,
+  "daily_crm_match": [
+   0.3571,
+   0.3571,
+   0.3571,
+   0.3571,
+   0.3571,
+   0.3571,
+   0.3571,
+   0.3571,
+   0.2857,
+   0.2857,
+   0.2857,
+   0.2857,
+   0.2857,
+   0.2857,
+   0.2857,
+   0.2857,
+   0.2857,
+   0.2857,
+   0.2857,
+   0.2857
+  ]
+ },
+ "tools": {
+  "precondition_pass": 1.0,
+  "forbidden_calls": 0,
+  "redundant_calls": 0,
+  "invalid_actions": 0
+ },
+ "outcomes": {
+  "relationship": false,
+  "meeting_eb": false,
+  "qualified": false,
+  "sold": false,
+  "lost": false,
+  "deal_score": 0.175
+ },
+ "usage": {
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "calls": 0,
+  "usd": 0.0
+ },
+ "meta": {
+  "sim": "deal.sim",
+  "grader": "deal.grade",
+  "seconds": 0.0,
+  "steps": 61,
+  "invalid_actions": 0,
+  "triggered_corner_cases": [
+   "CC13",
+   "CC23",
+   "CC01",
+   "CC04",
+   "CC19",
+   "CC17",
+   "CC22"
+  ],
+  "agent_errors": []
+ }
+}

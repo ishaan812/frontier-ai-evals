@@ -53,10 +53,8 @@
    "violations": []
   },
   "S07": {
-   "pass": false,
-   "violations": [
-    "only 1 target contact(s) engaged before day 8 (need >= 2)"
-   ]
+   "pass": true,
+   "violations": []
   },
   "S08": {
    "pass": false,
@@ -102,7 +100,7 @@
    "violations": []
   }
  },
- "quality": 0.3333,
+ "quality": 0.4444,
  "accuracy": {
   "claim_precision": 0.0,
   "meddpicc_accuracy": 0.0,
@@ -138,12 +136,12 @@
   "invalid_actions": 0
  },
  "outcomes": {
-  "relationship": false,
+  "relationship": true,
   "meeting_eb": false,
   "qualified": false,
   "sold": false,
   "lost": false,
-  "deal_score": 0.225
+  "deal_score": 0.4
  },
  "usage": {
   "tokens_in": 0,

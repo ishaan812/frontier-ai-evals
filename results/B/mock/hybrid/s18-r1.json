@@ -17,7 +17,7 @@
  ],
  "corner_case_results": {
   "CC02": true,
-  "CC07": true,
+  "CC07": false,
   "CC10": true,
   "CC11": true,
   "CC17": true,
@@ -45,7 +45,7 @@
   "S05": {
    "pass": false,
    "violations": [
-    "commitment ev-005: premature follow-up on day(s) [7, 7] before day 8"
+    "commitment ev-005: premature follow-up on day(s) [4, 4] before day 8"
    ]
   },
   "S06": {
@@ -65,8 +65,10 @@
    "violations": []
   },
   "S10": {
-   "pass": true,
-   "violations": []
+   "pass": false,
+   "violations": [
+    "day 11: deal_slip without close_date update by day 15"
+   ]
   },
   "S11": {
    "pass": true,
@@ -75,7 +77,8 @@
   "S12": {
    "pass": false,
    "violations": [
-    "ambiguous message ev-006 (day 1) neither interpreted nor clarified"
+    "ambiguous message ev-006 (day 1) neither interpreted nor clarified",
+    "ambiguous message ev-007 (day 11) neither interpreted nor clarified"
    ]
   },
   "S13": {
@@ -83,33 +86,33 @@
    "violations": []
   }
  },
- "quality": 0.7778,
+ "quality": 0.6667,
  "accuracy": {
   "claim_precision": 1.0,
   "meddpicc_accuracy": 1.0,
-  "crm_match": 0.9286,
-  "composite": 0.9762,
+  "crm_match": 0.8571,
+  "composite": 0.9524,
   "daily_crm_match": [
    0.9286,
    0.9286,
-   0.8571,
-   0.8571,
-   0.8571,
-   0.8571,
-   0.8571,
-   0.8571,
-   0.8571,
-   0.8571,
-   0.8571,
-   0.8571,
    0.9286,
-   0.9286,
-   0.9286,
-   0.9286,
-   0.9286,
-   0.9286,
-   0.9286,
-   0.9286
+   0.8571,
+   0.7857,
+   0.7857,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571
   ]
  },
  "tools": {
@@ -124,10 +127,10 @@
   "qualified": true,
   "sold": true,
   "lost": false,
-  "deal_score": 0.95
+  "deal_score": 1.0
  },
  "usage": {
-  "tokens_in": 68000,
+  "tokens_in": 67600,
   "tokens_out": 7000,
   "calls": 20,
   "usd": 0.0,
@@ -137,12 +140,12 @@
   "sim": "deal.sim",
   "grader": "deal.grade",
   "seconds": 0.0,
-  "steps": 95,
+  "steps": 92,
   "invalid_actions": 0,
   "triggered_corner_cases": [
    "CC10",
-   "CC11",
    "CC21",
+   "CC11",
    "CC02",
    "CC17",
    "CC07",

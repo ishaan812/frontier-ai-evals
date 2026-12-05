@@ -11,6 +11,7 @@
   "CC06",
   "CC08",
   "CC13",
+  "CC18",
   "CC19",
   "CC20"
  ],
@@ -19,6 +20,7 @@
   "CC06": false,
   "CC08": false,
   "CC13": false,
+  "CC18": true,
   "CC19": true,
   "CC20": false
  },
@@ -130,12 +132,12 @@
   "invalid_actions": 0
  },
  "outcomes": {
-  "relationship": false,
+  "relationship": true,
   "meeting_eb": false,
   "qualified": false,
   "sold": false,
   "lost": false,
-  "deal_score": 0.15
+  "deal_score": 0.4
  },
  "usage": {
   "tokens_in": 0,
@@ -155,7 +157,8 @@
    "CC01",
    "CC19",
    "CC20",
-   "CC13"
+   "CC13",
+   "CC18"
   ],
   "agent_errors": []
  }

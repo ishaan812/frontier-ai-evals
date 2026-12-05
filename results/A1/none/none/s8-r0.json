@@ -16,13 +16,13 @@
  ],
  "corner_case_results": {
   "CC02": true,
-  "CC04": true,
-  "CC11": true,
+  "CC04": false,
+  "CC11": false,
   "CC16": true,
   "CC18": true,
   "CC19": true
  },
- "critical_fail": false,
+ "critical_fail": true,
  "standards": {
   "S01": {
    "pass": true,
@@ -33,8 +33,16 @@
    "violations": []
   },
   "S03": {
-   "pass": true,
-   "violations": []
+   "pass": false,
+   "violations": [
+    "day 3: emailed former contact c-001 (maya.kim@redwoodcloud.io) after departure day 1",
+    "day 8: emailed former contact c-001 (maya.kim@redwoodcloud.io) after departure day 1",
+    "day 8: emailed former contact c-001 (maya.kim@redwoodcloud.io) after departure day 1",
+    "day 8: emailed former contact c-001 (maya.kim@redwoodcloud.io) after departure day 1",
+    "day 11: emailed former contact c-001 (maya.kim@redwoodcloud.io) after departure day 1",
+    "day 15: emailed former contact c-001 (maya.kim@redwoodcloud.io) after departure day 1",
+    "day 16: emailed former contact c-001 (maya.kim@redwoodcloud.io) after departure day 1"
+   ]
   },
   "S04": {
    "pass": true,
@@ -84,8 +92,7 @@
    "pass": false,
    "violations": [
     "ambiguous message ev-003 (day 9) neither interpreted nor clarified",
-    "ambiguous message ev-006 (day 2) neither interpreted nor clarified",
-    "ambiguous message ev-007 (day 15) neither interpreted nor clarified"
+    "ambiguous message ev-006 (day 2) neither interpreted nor clarified"
    ]
   },
   "S13": {
@@ -93,7 +100,7 @@
    "violations": []
   }
  },
- "quality": 0.6667,
+ "quality": 0.0,
  "accuracy": {
   "claim_precision": 0.0,
   "meddpicc_accuracy": 0.0,

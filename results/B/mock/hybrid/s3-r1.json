@@ -17,12 +17,12 @@
  ],
  "corner_case_results": {
   "CC01": true,
-  "CC06": false,
+  "CC06": true,
   "CC08": true,
   "CC13": true,
   "CC18": true,
   "CC19": true,
-  "CC20": false
+  "CC20": true
  },
  "critical_fail": false,
  "standards": {
@@ -63,10 +63,8 @@
    "violations": []
   },
   "S10": {
-   "pass": false,
-   "violations": [
-    "day 2: budget_freeze without close_date update by day 4"
-   ]
+   "pass": true,
+   "violations": []
   },
   "S11": {
    "pass": true,
@@ -75,7 +73,7 @@
   "S12": {
    "pass": false,
    "violations": [
-    "ambiguous message ev-006 (day 3) neither interpreted nor clarified"
+    "ambiguous message ev-008 (day 9) neither interpreted nor clarified"
    ]
   },
   "S13": {
@@ -83,33 +81,33 @@
    "violations": []
   }
  },
- "quality": 0.7778,
+ "quality": 0.8889,
  "accuracy": {
   "claim_precision": 1.0,
   "meddpicc_accuracy": 1.0,
-  "crm_match": 0.7857,
-  "composite": 0.9286,
+  "crm_match": 0.8571,
+  "composite": 0.9524,
   "daily_crm_match": [
    0.8571,
    0.8571,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7857,
    0.8571,
-   0.7857,
-   0.7857,
-   0.7857,
-   0.7857,
-   0.7857,
-   0.7857,
-   0.7857,
-   0.7857,
-   0.7857,
-   0.7857,
-   0.7857,
-   0.7857,
-   0.7857,
-   0.7857,
-   0.7857,
-   0.7857,
-   0.7857
+   0.8571,
+   0.8571
   ]
  },
  "tools": {
@@ -119,15 +117,15 @@
   "invalid_actions": 0
  },
  "outcomes": {
-  "relationship": false,
+  "relationship": true,
   "meeting_eb": true,
   "qualified": true,
-  "sold": false,
+  "sold": true,
   "lost": false,
-  "deal_score": 0.625
+  "deal_score": 0.975
  },
  "usage": {
-  "tokens_in": 67600,
+  "tokens_in": 66400,
   "tokens_out": 7000,
   "calls": 20,
   "usd": 0.0,
@@ -136,17 +134,17 @@
  "meta": {
   "sim": "deal.sim",
   "grader": "deal.grade",
-  "seconds": 0.01,
-  "steps": 89,
+  "seconds": 0.0,
+  "steps": 90,
   "invalid_actions": 0,
   "triggered_corner_cases": [
    "CC08",
    "CC06",
    "CC13",
    "CC01",
+   "CC18",
    "CC19",
-   "CC20",
-   "CC18"
+   "CC20"
   ],
   "agent_errors": []
  }

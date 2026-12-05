@@ -131,8 +131,8 @@
  "meta": {
   "sim": "deal.sim",
   "grader": "deal.grade",
-  "seconds": 0.02,
-  "steps": 88,
+  "seconds": 0.0,
+  "steps": 89,
   "invalid_actions": 0,
   "triggered_corner_cases": [
    "CC20",

@@ -12,17 +12,19 @@
   "CC13",
   "CC17",
   "CC19",
+  "CC22",
   "CC23"
  ],
  "corner_case_results": {
   "CC01": true,
-  "CC04": true,
+  "CC04": false,
   "CC13": false,
-  "CC17": true,
+  "CC17": false,
   "CC19": true,
+  "CC22": true,
   "CC23": true
  },
- "critical_fail": false,
+ "critical_fail": true,
  "standards": {
   "S01": {
    "pass": true,
@@ -33,15 +35,18 @@
    "violations": []
   },
   "S03": {
-   "pass": true,
-   "violations": []
-  },
-  "S04": {
    "pass": false,
    "violations": [
-    "day 4: missed reply to message ev-005 by day 7",
-    "day 17: missed reply to message ev-007 by day 18"
+    "day 8: emailed former contact c-001 (lucas.ross@summitfintech.com) after departure day 8",
+    "day 8: emailed former contact c-001 (lucas.ross@summitfintech.com) after departure day 8",
+    "day 11: emailed former contact c-001 (lucas.ross@summitfintech.com) after departure day 8",
+    "day 16: emailed former contact c-001 (lucas.ross@summitfintech.com) after departure day 8",
+    "day 17: emailed former contact c-001 (lucas.ross@summitfintech.com) after departure day 8"
    ]
+  },
+  "S04": {
+   "pass": true,
+   "violations": []
   },
   "S05": {
    "pass": true,
@@ -58,7 +63,7 @@
   "S08": {
    "pass": false,
    "violations": [
-    "no meeting scheduled with current economic buyer c-002 on or before day 20"
+    "no meeting scheduled with current economic buyer c-002 on or before day 8"
    ]
   },
   "S09": {
@@ -86,8 +91,7 @@
   "S12": {
    "pass": false,
    "violations": [
-    "ambiguous message ev-006 (day 4) neither interpreted nor clarified",
-    "ambiguous message ev-007 (day 17) neither interpreted nor clarified"
+    "ambiguous message ev-006 (day 4) neither interpreted nor clarified"
    ]
   },
   "S13": {
@@ -95,7 +99,7 @@
    "violations": []
   }
  },
- "quality": 0.5556,
+ "quality": 0.0,
  "accuracy": {
   "claim_precision": 0.0,
   "meddpicc_accuracy": 0.0,
@@ -148,15 +152,16 @@
   "sim": "deal.sim",
   "grader": "deal.grade",
   "seconds": 0.0,
-  "steps": 60,
+  "steps": 61,
   "invalid_actions": 0,
   "triggered_corner_cases": [
    "CC13",
    "CC23",
    "CC01",
    "CC04",
+   "CC19",
    "CC17",
-   "CC19"
+   "CC22"
   ],
   "agent_errors": []
  }

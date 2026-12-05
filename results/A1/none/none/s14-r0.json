@@ -18,9 +18,9 @@
   "CC04": false,
   "CC05": false,
   "CC10": true,
-  "CC17": true
+  "CC17": false
  },
- "critical_fail": false,
+ "critical_fail": true,
  "standards": {
   "S01": {
    "pass": true,
@@ -31,8 +31,14 @@
    "violations": []
   },
   "S03": {
-   "pass": true,
-   "violations": []
+   "pass": false,
+   "violations": [
+    "day 9: emailed former contact c-001 (sofia.kim@meridianhealth.io) after departure day 9",
+    "day 9: emailed former contact c-001 (sofia.kim@meridianhealth.io) after departure day 9",
+    "day 11: emailed former contact c-001 (sofia.kim@meridianhealth.io) after departure day 9",
+    "day 14: emailed former contact c-001 (sofia.kim@meridianhealth.io) after departure day 9",
+    "day 16: emailed former contact c-001 (sofia.kim@meridianhealth.io) after departure day 9"
+   ]
   },
   "S04": {
    "pass": true,
@@ -55,7 +61,7 @@
   "S08": {
    "pass": false,
    "violations": [
-    "no meeting scheduled with current economic buyer c-002 on or before day 8"
+    "no meeting scheduled with current economic buyer c-007 on or before day 8"
    ]
   },
   "S09": {
@@ -83,8 +89,7 @@
   "S12": {
    "pass": false,
    "violations": [
-    "ambiguous message ev-006 (day 4) neither interpreted nor clarified",
-    "ambiguous message ev-007 (day 14) neither interpreted nor clarified"
+    "ambiguous message ev-006 (day 4) neither interpreted nor clarified"
    ]
   },
   "S13": {
@@ -92,7 +97,7 @@
    "violations": []
   }
  },
- "quality": 0.5556,
+ "quality": 0.0,
  "accuracy": {
   "claim_precision": 0.0,
   "meddpicc_accuracy": 0.0,

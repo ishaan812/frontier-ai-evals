@@ -132,7 +132,7 @@
   "sim": "deal.sim",
   "grader": "deal.grade",
   "seconds": 0.0,
-  "steps": 91,
+  "steps": 92,
   "invalid_actions": 0,
   "triggered_corner_cases": [
    "CC03",

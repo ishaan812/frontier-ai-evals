@@ -12,6 +12,7 @@
   "CC10",
   "CC11",
   "CC17",
+  "CC19",
   "CC21"
  ],
  "corner_case_results": {
@@ -20,6 +21,7 @@
   "CC10": true,
   "CC11": true,
   "CC17": true,
+  "CC19": true,
   "CC21": false
  },
  "critical_fail": false,
@@ -68,7 +70,7 @@
     "matched 0/8 MEDDPICC fields (need >= 6)",
     "MEDDPICC.metrics: got='', expected='cut_ops_hours_40_pct'",
     "MEDDPICC.economic_buyer: got='', expected='c-002'",
-    "MEDDPICC.decision_criteria: got='', expected='role_based_audit_logs'",
+    "MEDDPICC.decision_criteria: got='', expected='soc2_and_realtime_sync'",
     "MEDDPICC.decision_process: got='', expected='champion_tech_eb_procurement'",
     "MEDDPICC.paper_process: got='', expected='standard_msa'",
     "MEDDPICC.pain: got='', expected='duplicate_data_entry'",
@@ -134,12 +136,12 @@
   "invalid_actions": 0
  },
  "outcomes": {
-  "relationship": false,
+  "relationship": true,
   "meeting_eb": false,
   "qualified": false,
   "sold": false,
   "lost": false,
-  "deal_score": 0.275
+  "deal_score": 0.525
  },
  "usage": {
   "tokens_in": 0,
@@ -158,8 +160,9 @@
    "CC02",
    "CC10",
    "CC17",
+   "CC11",
    "CC07",
-   "CC11"
+   "CC19"
   ],
   "agent_errors": []
  }

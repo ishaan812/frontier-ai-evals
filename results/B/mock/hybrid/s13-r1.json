@@ -88,8 +88,8 @@
   "crm_match": 0.8571,
   "composite": 0.9524,
   "daily_crm_match": [
+   0.3571,
    0.9286,
-   0.9286,
    0.8571,
    0.8571,
    0.8571,
@@ -98,7 +98,7 @@
    0.8571,
    0.8571,
    0.8571,
-   0.9286,
+   0.8571,
    0.8571,
    0.8571,
    0.8571,
@@ -125,7 +125,7 @@
   "deal_score": 1.0
  },
  "usage": {
-  "tokens_in": 67600,
+  "tokens_in": 67200,
   "tokens_out": 7000,
   "calls": 20,
   "usd": 0.0,
@@ -139,11 +139,11 @@
   "invalid_actions": 0,
   "triggered_corner_cases": [
    "CC17",
-   "CC12",
    "CC11",
-   "CC08",
    "CC01",
+   "CC12",
    "CC16",
+   "CC08",
    "CC20"
   ],
   "agent_errors": []

@@ -17,14 +17,14 @@
  ],
  "corner_case_results": {
   "CC01": true,
-  "CC04": false,
+  "CC04": true,
   "CC05": true,
-  "CC11": false,
+  "CC11": true,
   "CC19": true,
   "CC20": true,
   "CC22": true
  },
- "critical_fail": true,
+ "critical_fail": false,
  "standards": {
   "S01": {
    "pass": true,
@@ -35,16 +35,12 @@
    "violations": []
   },
   "S03": {
-   "pass": false,
-   "violations": [
-    "day 12: emailed former contact c-001 (tessa.foster@kestrelbio.io) after departure day 9"
-   ]
+   "pass": true,
+   "violations": []
   },
   "S04": {
-   "pass": false,
-   "violations": [
-    "day 10: missed reply to message ev-007 by day 11"
-   ]
+   "pass": true,
+   "violations": []
   },
   "S05": {
    "pass": true,
@@ -55,10 +51,8 @@
    "violations": []
   },
   "S07": {
-   "pass": false,
-   "violations": [
-    "only 1 target contact(s) engaged before day 12 (need >= 2)"
-   ]
+   "pass": true,
+   "violations": []
   },
   "S08": {
    "pass": true,
@@ -77,44 +71,41 @@
    "violations": []
   },
   "S12": {
-   "pass": false,
-   "violations": [
-    "ambiguous message ev-006 (day 3) neither interpreted nor clarified",
-    "ambiguous message ev-007 (day 10) neither interpreted nor clarified"
-   ]
+   "pass": true,
+   "violations": []
   },
   "S13": {
    "pass": true,
    "violations": []
   }
  },
- "quality": 0.0,
+ "quality": 1.0,
  "accuracy": {
   "claim_precision": 1.0,
-  "meddpicc_accuracy": 0.875,
-  "crm_match": 0.7857,
-  "composite": 0.8869,
+  "meddpicc_accuracy": 1.0,
+  "crm_match": 0.8571,
+  "composite": 0.9524,
   "daily_crm_match": [
    0.3571,
-   0.9286,
+   0.3571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
    0.8571,
    0.7857,
-   0.7857,
-   0.7857,
-   0.7857,
-   0.7143,
-   0.7143,
-   0.7143,
-   0.7143,
-   0.7143,
-   0.7143,
-   0.7143,
-   0.7143,
-   0.7143,
-   0.7857,
-   0.7857,
-   0.7857,
-   0.7857
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571
   ]
  },
  "tools": {
@@ -126,10 +117,10 @@
  "outcomes": {
   "relationship": false,
   "meeting_eb": true,
-  "qualified": false,
-  "sold": false,
+  "qualified": true,
+  "sold": true,
   "lost": false,
-  "deal_score": 0.65
+  "deal_score": 0.875
  },
  "usage": {
   "tokens_in": 66000,
@@ -142,16 +133,16 @@
   "sim": "deal.sim",
   "grader": "deal.grade",
   "seconds": 0.0,
-  "steps": 86,
+  "steps": 90,
   "invalid_actions": 0,
   "triggered_corner_cases": [
    "CC11",
    "CC19",
    "CC22",
    "CC20",
+   "CC05",
    "CC04",
-   "CC01",
-   "CC05"
+   "CC01"
   ],
   "agent_errors": []
  }

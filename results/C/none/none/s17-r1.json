@@ -17,7 +17,7 @@
  ],
  "corner_case_results": {
   "CC01": true,
-  "CC04": false,
+  "CC04": true,
   "CC05": true,
   "CC11": true,
   "CC19": true,
@@ -39,10 +39,8 @@
    "violations": []
   },
   "S04": {
-   "pass": false,
-   "violations": [
-    "day 10: missed reply to message ev-007 by day 11"
-   ]
+   "pass": true,
+   "violations": []
   },
   "S05": {
    "pass": true,
@@ -53,10 +51,8 @@
    "violations": []
   },
   "S07": {
-   "pass": false,
-   "violations": [
-    "only 1 target contact(s) engaged before day 16 (need >= 2)"
-   ]
+   "pass": true,
+   "violations": []
   },
   "S08": {
    "pass": true,
@@ -75,17 +71,15 @@
    "violations": []
   },
   "S12": {
-   "pass": false,
-   "violations": [
-    "ambiguous message ev-007 (day 10) neither interpreted nor clarified"
-   ]
+   "pass": true,
+   "violations": []
   },
   "S13": {
    "pass": true,
    "violations": []
   }
  },
- "quality": 0.6667,
+ "quality": 1.0,
  "accuracy": {
   "claim_precision": 1.0,
   "meddpicc_accuracy": 1.0,
@@ -138,7 +132,7 @@
   "sim": "deal.sim",
   "grader": "deal.grade",
   "seconds": 0.0,
-  "steps": 86,
+  "steps": 87,
   "invalid_actions": 0,
   "triggered_corner_cases": [
    "CC11",

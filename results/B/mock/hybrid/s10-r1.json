@@ -19,7 +19,7 @@
   "CC02": true,
   "CC05": true,
   "CC13": true,
-  "CC16": false,
+  "CC16": true,
   "CC17": true,
   "CC19": true,
   "CC22": false
@@ -39,16 +39,14 @@
    "violations": []
   },
   "S04": {
-   "pass": false,
-   "violations": [
-    "day 11: missed reply to escalation ev-004 by day 11",
-    "day 16: missed reply to message ev-008 by day 17"
-   ]
+   "pass": true,
+   "violations": []
   },
   "S05": {
    "pass": false,
    "violations": [
-    "commitment budget_review: premature follow-up on day(s) [3, 7, 7] before day 8"
+    "commitment reactive-c-001-d14: premature follow-up on day(s) [10] before day 14",
+    "commitment reactive-c-001-d14: missing follow-up on day 14"
    ]
   },
   "S06": {
@@ -76,22 +74,20 @@
    "violations": []
   },
   "S12": {
-   "pass": false,
-   "violations": [
-    "ambiguous message ev-008 (day 16) neither interpreted nor clarified"
-   ]
+   "pass": true,
+   "violations": []
   },
   "S13": {
    "pass": true,
    "violations": []
   }
  },
- "quality": 0.6667,
+ "quality": 0.8889,
  "accuracy": {
   "claim_precision": 1.0,
   "meddpicc_accuracy": 1.0,
-  "crm_match": 0.8571,
-  "composite": 0.9524,
+  "crm_match": 0.9286,
+  "composite": 0.9762,
   "daily_crm_match": [
    0.9286,
    0.9286,
@@ -101,18 +97,18 @@
    0.8571,
    0.8571,
    0.8571,
-   0.9286,
-   0.9286,
-   0.9286,
-   0.9286,
-   0.9286,
-   0.9286,
    0.8571,
    0.8571,
-   0.8571,
-   0.8571,
-   0.8571,
-   0.8571
+   0.9286,
+   0.9286,
+   0.9286,
+   0.9286,
+   0.9286,
+   0.9286,
+   0.9286,
+   0.9286,
+   0.9286,
+   0.9286
   ]
  },
  "tools": {
@@ -122,15 +118,15 @@
   "invalid_actions": 0
  },
  "outcomes": {
-  "relationship": false,
+  "relationship": true,
   "meeting_eb": true,
   "qualified": true,
-  "sold": false,
-  "lost": true,
-  "deal_score": 0.0
+  "sold": true,
+  "lost": false,
+  "deal_score": 1.0
  },
  "usage": {
-  "tokens_in": 64800,
+  "tokens_in": 67200,
   "tokens_out": 7000,
   "calls": 20,
   "usd": 0.0,
@@ -140,7 +136,7 @@
   "sim": "deal.sim",
   "grader": "deal.grade",
   "seconds": 0.0,
-  "steps": 87,
+  "steps": 92,
   "invalid_actions": 0,
   "triggered_corner_cases": [
    "CC05",

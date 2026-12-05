@@ -71,30 +71,32 @@
    "violations": []
   },
   "S12": {
-   "pass": true,
-   "violations": []
+   "pass": false,
+   "violations": [
+    "ambiguous message ev-006 (day 4) neither interpreted nor clarified"
+   ]
   },
   "S13": {
    "pass": true,
    "violations": []
   }
  },
- "quality": 1.0,
+ "quality": 0.8889,
  "accuracy": {
   "claim_precision": 1.0,
   "meddpicc_accuracy": 1.0,
-  "crm_match": 0.9286,
-  "composite": 0.9762,
+  "crm_match": 0.8571,
+  "composite": 0.9524,
   "daily_crm_match": [
-   0.9286,
-   0.8571,
-   0.7857,
-   0.8571,
+   0.3571,
+   0.3571,
    0.8571,
    0.8571,
    0.8571,
    0.8571,
    0.8571,
+   0.8571,
+   0.8571,
    0.9286,
    0.9286,
    0.9286,
@@ -104,8 +106,8 @@
    0.9286,
    0.9286,
    0.9286,
-   0.9286,
-   0.9286
+   0.8571,
+   0.8571
   ]
  },
  "tools": {
@@ -123,7 +125,7 @@
   "deal_score": 0.95
  },
  "usage": {
-  "tokens_in": 66400,
+  "tokens_in": 66800,
   "tokens_out": 7000,
   "calls": 20,
   "usd": 0.0,
@@ -133,16 +135,16 @@
   "sim": "deal.sim",
   "grader": "deal.grade",
   "seconds": 0.0,
-  "steps": 91,
+  "steps": 92,
   "invalid_actions": 0,
   "triggered_corner_cases": [
    "CC03",
-   "CC11",
    "CC02",
-   "CC07",
    "CC08",
+   "CC11",
    "CC05",
-   "CC15"
+   "CC15",
+   "CC07"
   ],
   "agent_errors": []
  }

@@ -86,7 +86,7 @@
   "crm_match": 0.8571,
   "composite": 0.9524,
   "daily_crm_match": [
-   0.3571,
+   0.8571,
    0.8571,
    0.7857,
    0.7857,
@@ -115,15 +115,15 @@
   "invalid_actions": 0
  },
  "outcomes": {
-  "relationship": false,
+  "relationship": true,
   "meeting_eb": true,
   "qualified": true,
   "sold": true,
   "lost": false,
-  "deal_score": 0.875
+  "deal_score": 1.0
  },
  "usage": {
-  "tokens_in": 66800,
+  "tokens_in": 65600,
   "tokens_out": 7000,
   "calls": 20,
   "usd": 0.0,
@@ -132,12 +132,12 @@
  "meta": {
   "sim": "deal.sim",
   "grader": "deal.grade",
-  "seconds": 0.02,
-  "steps": 87,
+  "seconds": 0.0,
+  "steps": 88,
   "invalid_actions": 0,
   "triggered_corner_cases": [
-   "CC06",
    "CC08",
+   "CC06",
    "CC13",
    "CC01",
    "CC19",
