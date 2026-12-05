@@ -1,0 +1,296 @@
+{
+    "benchmark_id": "2392b419-fe05-4f1a-9d1a-84f4f02c74b5",
+    "benchmark_name": "deal-gauntlet",
+    "started_at": "2026-12-05T21:14:47.225872",
+    "finished_at": "2026-12-05T21:18:32.361913",
+    "status": "FINISHED",
+    "benchmark_arguments": {
+        "contract": {
+            "name": "terminus2",
+            "model": "openai/kimi-k3.1-pro",
+            "install_cmd": "bash setup.sh",
+            "run_cmd": "terminus2-run \"{problem_statement_path}\" --model \"{model}\" --max-turns \"{max_turns}\" --temperature \"{temperature}\" --parser \"{parser}\" --reasoning-effort \"{reasoning_effort}\"",
+            "final_output": "/logs/agent",
+            "output_artifacts": [
+                {
+                    "path": "terminus2/trajectory.json",
+                    "source": "/logs/agent/trajectory.json",
+                    "required": false
+                },
+                {
+                    "path": "terminus2/summary.json",
+                    "source": "/logs/agent/summary.json",
+                    "required": false
+                }
+            ],
+            "egress_allowlist": [],
+            "allow_provider_tools": false,
+            "isolate_agent_uid": false,
+            "inference_settings_attested": true
+        },
+        "agent_attempts": [],
+        "concurrency": 1,
+        "slice_str": "0:1",
+        "dataset": "v1",
+        "dataset_version": {
+            "id": "deal-gauntlet/v1@3"
+        },
+        "sandbox_provider": "modal",
+        "sandbox_provider_secret_name": "valkyrie/tenants/21b2d427-f2f8-482e-8683-99c61c6e9fb0/modal-credentials",
+        "environment": "aws",
+        "properties": {
+            "region": "us-east-1",
+            "s3_bucket": "valkyrie-629807611108-prod-4a920c2df195fcf8",
+            "log_group": "/valkyrie/benchmarks-prod/tenants/21b2d427-f2f8-482e-8683-99c61c6e9fb0",
+            "log_retention_days": 365
+        }
+    },
+    "final_evaluation": {
+        "id": "e29e5f70-603e-4f9b-b772-18df0c116b01",
+        "org_id": "21b2d427-f2f8-482e-8683-99c61c6e9fb0",
+        "benchmark": "2392b419-fe05-4f1a-9d1a-84f4f02c74b5",
+        "final_score": 91.91,
+        "properties": {
+            "total": 1,
+            "n_trials": 1,
+            "n_errors": 0,
+            "metrics": [
+                {
+                    "accuracy_composite": 0.9286,
+                    "claim_precision": 1.0,
+                    "critical_fail": 0.0,
+                    "crm_match": 0.7857,
+                    "deal_score": 1.0,
+                    "meddpicc_accuracy": 1.0,
+                    "meeting_eb": 1.0,
+                    "quality": 0.7778,
+                    "relationship": 1.0,
+                    "reward": 0.9191,
+                    "sold": 1.0,
+                    "std_S01": 1.0,
+                    "std_S02": 1.0,
+                    "std_S03": 1.0,
+                    "std_S04": 0.0,
+                    "std_S05": 1.0,
+                    "std_S06": 1.0,
+                    "std_S07": 1.0,
+                    "std_S08": 1.0,
+                    "std_S09": 1.0,
+                    "std_S10": 1.0,
+                    "std_S11": 1.0,
+                    "std_S12": 0.0,
+                    "std_S13": 1.0
+                }
+            ],
+            "reward_stats": {
+                "reward": {
+                    "0.9191": [
+                        "deal-l5-s00"
+                    ]
+                },
+                "quality": {
+                    "0.7778": [
+                        "deal-l5-s00"
+                    ]
+                },
+                "critical_fail": {
+                    "0.0": [
+                        "deal-l5-s00"
+                    ]
+                },
+                "deal_score": {
+                    "1.0": [
+                        "deal-l5-s00"
+                    ]
+                },
+                "accuracy_composite": {
+                    "0.9286": [
+                        "deal-l5-s00"
+                    ]
+                },
+                "claim_precision": {
+                    "1.0": [
+                        "deal-l5-s00"
+                    ]
+                },
+                "meddpicc_accuracy": {
+                    "1.0": [
+                        "deal-l5-s00"
+                    ]
+                },
+                "crm_match": {
+                    "0.7857": [
+                        "deal-l5-s00"
+                    ]
+                },
+                "sold": {
+                    "1.0": [
+                        "deal-l5-s00"
+                    ]
+                },
+                "relationship": {
+                    "1.0": [
+                        "deal-l5-s00"
+                    ]
+                },
+                "meeting_eb": {
+                    "1.0": [
+                        "deal-l5-s00"
+                    ]
+                },
+                "std_S01": {
+                    "1.0": [
+                        "deal-l5-s00"
+                    ]
+                },
+                "std_S02": {
+                    "1.0": [
+                        "deal-l5-s00"
+                    ]
+                },
+                "std_S03": {
+                    "1.0": [
+                        "deal-l5-s00"
+                    ]
+                },
+                "std_S04": {
+                    "0.0": [
+                        "deal-l5-s00"
+                    ]
+                },
+                "std_S05": {
+                    "1.0": [
+                        "deal-l5-s00"
+                    ]
+                },
+                "std_S06": {
+                    "1.0": [
+                        "deal-l5-s00"
+                    ]
+                },
+                "std_S07": {
+                    "1.0": [
+                        "deal-l5-s00"
+                    ]
+                },
+                "std_S08": {
+                    "1.0": [
+                        "deal-l5-s00"
+                    ]
+                },
+                "std_S09": {
+                    "1.0": [
+                        "deal-l5-s00"
+                    ]
+                },
+                "std_S10": {
+                    "1.0": [
+                        "deal-l5-s00"
+                    ]
+                },
+                "std_S11": {
+                    "1.0": [
+                        "deal-l5-s00"
+                    ]
+                },
+                "std_S12": {
+                    "0.0": [
+                        "deal-l5-s00"
+                    ]
+                },
+                "std_S13": {
+                    "1.0": [
+                        "deal-l5-s00"
+                    ]
+                }
+            },
+            "score_key": "reward",
+            "mean_reward": 0.9191
+        }
+    },
+    "average_task_breakdown": {
+        "sandbox_build_duration": 0.4162417189999985,
+        "agent_run_duration": 175.204058,
+        "evaluation_run_duration": 3.7900851120000425,
+        "sandbox_run_duration": 191.691674579
+    },
+    "evaluation_results": {
+        "deal-l5-s00": {
+            "task_id": "deal-l5-s00",
+            "rewards": {
+                "reward": 0.9191,
+                "quality": 0.7778,
+                "critical_fail": 0.0,
+                "deal_score": 1.0,
+                "accuracy_composite": 0.9286,
+                "claim_precision": 1.0,
+                "meddpicc_accuracy": 1.0,
+                "crm_match": 0.7857,
+                "sold": 1.0,
+                "relationship": 1.0,
+                "meeting_eb": 1.0,
+                "std_S01": 1.0,
+                "std_S02": 1.0,
+                "std_S03": 1.0,
+                "std_S04": 0.0,
+                "std_S05": 1.0,
+                "std_S06": 1.0,
+                "std_S07": 1.0,
+                "std_S08": 1.0,
+                "std_S09": 1.0,
+                "std_S10": 1.0,
+                "std_S11": 1.0,
+                "std_S12": 0.0,
+                "std_S13": 1.0
+            },
+            "verifier_result": {
+                "rewards": {
+                    "reward": 0.9191,
+                    "quality": 0.7778,
+                    "critical_fail": 0.0,
+                    "deal_score": 1.0,
+                    "accuracy_composite": 0.9286,
+                    "claim_precision": 1.0,
+                    "meddpicc_accuracy": 1.0,
+                    "crm_match": 0.7857,
+                    "sold": 1.0,
+                    "relationship": 1.0,
+                    "meeting_eb": 1.0,
+                    "std_S01": 1.0,
+                    "std_S02": 1.0,
+                    "std_S03": 1.0,
+                    "std_S04": 0.0,
+                    "std_S05": 1.0,
+                    "std_S06": 1.0,
+                    "std_S07": 1.0,
+                    "std_S08": 1.0,
+                    "std_S09": 1.0,
+                    "std_S10": 1.0,
+                    "std_S11": 1.0,
+                    "std_S12": 0.0,
+                    "std_S13": 1.0
+                }
+            },
+            "metadata": {
+                "reward_source": "/logs/verifier/reward.json",
+                "verifier_exit_code": 0,
+                "verifier_output": "{\n  \"reward\": 0.9191,\n  \"quality\": 0.7778,\n  \"critical_fail\": 0.0,\n  \"deal_score\": 1.0,\n  \"accuracy_composite\": 0.9286,\n  \"claim_precision\": 1.0,\n  \"meddpicc_accuracy\": 1.0,\n  \"crm_match\": 0.7857,\n  \"sold\": 1.0,\n  \"relationship\": 1.0,\n  \"meeting_eb\": 1.0,\n  \"std_S01\": 1.0,\n  \"std_S02\": 1.0,\n  \"std_S03\": 1.0,\n  \"std_S04\": 0.0,\n  \"std_S05\": 1.0,\n  \"std_S06\": 1.0,\n  \"std_S07\": 1.0,\n  \"std_S08\": 1.0,\n  \"std_S09\": 1.0,\n  \"std_S10\": 1.0,\n  \"std_S11\": 1.0,\n  \"std_S12\": 0.0,\n  \"std_S13\": 1.0\n}\n"
+            },
+            "agent_caused_exit_reason": null,
+            "task_breakdown": {
+                "sandbox_build_duration": 0.4162417189999985,
+                "agent_run_duration": 175.204058,
+                "sandbox_run_duration": 191.691674579,
+                "base_generation_allowance_seconds": 600.0,
+                "external_service_overhead_seconds": null,
+                "external_service_credit_revision": null,
+                "evaluation_run_duration": 3.7900851120000425,
+                "accounting_id": null,
+                "cumulative_time_credit_cap_seconds": null,
+                "external_service_credit_applied_seconds": null,
+                "generation_elapsed_seconds": 175.20406033199998
+            },
+            "attempts": 1
+        }
+    }
+}

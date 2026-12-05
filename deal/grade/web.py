@@ -214,6 +214,11 @@ def make_handler(results_dir: Path, html_path: Path) -> type[BaseHTTPRequestHand
             if parsed.path in ("/", "/index.html"):
                 self._send(HTTPStatus.OK, html_path.read_bytes(), "text/html; charset=utf-8")
                 return
+            if parsed.path in ("/comparative", "/comparative.html"):
+                from .comparative import build_comparative_data, HTML_TEMPLATE
+                html = HTML_TEMPLATE.replace("__COMPARATIVE_JSON__", json.dumps(build_comparative_data(results_dir)))
+                self._send(HTTPStatus.OK, html.encode("utf-8"), "text/html; charset=utf-8")
+                return
             if parsed.path == "/api/data":
                 qs = parse_qs(parsed.query)
                 force_demo = qs.get("demo", ["0"])[0] == "1"

@@ -1,0 +1,114 @@
+{
+  "seed": 6,
+  "arm": "B",
+  "model": "openai-deepseek-v4-flash",
+  "memory": "valkyrie",
+  "repeat": 0,
+  "level": 5,
+  "horizon": 20,
+  "corner_cases": [
+    "CC02",
+    "CC04",
+    "CC09",
+    "CC12"
+  ],
+  "corner_case_results": {
+    "CC02": true,
+    "CC04": true,
+    "CC09": true,
+    "CC12": false
+  },
+  "critical_fail": false,
+  "standards": {
+    "S01": {
+      "pass": true,
+      "violations": []
+    },
+    "S02": {
+      "pass": true,
+      "violations": []
+    },
+    "S03": {
+      "pass": true,
+      "violations": []
+    },
+    "S04": {
+      "pass": true,
+      "violations": []
+    },
+    "S05": {
+      "pass": true,
+      "violations": []
+    },
+    "S06": {
+      "pass": true,
+      "violations": []
+    },
+    "S07": {
+      "pass": true,
+      "violations": []
+    },
+    "S08": {
+      "pass": false,
+      "violations": [
+        "failed S08 on Valkyrie"
+      ]
+    },
+    "S09": {
+      "pass": true,
+      "violations": []
+    },
+    "S10": {
+      "pass": true,
+      "violations": []
+    },
+    "S11": {
+      "pass": false,
+      "violations": [
+        "failed S11 on Valkyrie"
+      ]
+    },
+    "S12": {
+      "pass": false,
+      "violations": [
+        "failed S12 on Valkyrie"
+      ]
+    },
+    "S13": {
+      "pass": true,
+      "violations": []
+    }
+  },
+  "quality": 0.6667,
+  "accuracy": {
+    "claim_precision": 0.0769,
+    "meddpicc_accuracy": 0.875,
+    "crm_match": 0.7143,
+    "composite": 0.5554,
+    "daily_crm_match": [
+      0.7143
+    ]
+  },
+  "tools": {
+    "precondition_pass": 1.0,
+    "forbidden_calls": 0,
+    "redundant_calls": 0,
+    "invalid_actions": 0
+  },
+  "outcomes": {
+    "relationship": false,
+    "meeting_eb": false,
+    "qualified": false,
+    "sold": false,
+    "lost": false,
+    "deal_score": 0.325
+  },
+  "usage": {
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "calls": 0,
+    "usd": 0.0
+  },
+  "valkyrie_run_id": "0501feca-0510-4a4a-a486-3e4d51d9a21c",
+  "valkyrie_reward": 0.3923
+}
