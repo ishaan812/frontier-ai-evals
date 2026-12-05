@@ -147,7 +147,8 @@ footer{margin-top:100px;padding:40px 0 60px;border-top:1px solid var(--line);col
     </div>
     <div class="grid2">
       <div class="card">
-        <div class="chart-title"><span class="t">Reward, round 1 vs round 2</span><span class="s" id="db-note"></span></div>
+        <div class="chart-title"><span class="t" id="db-title">Rule quality, round 1 vs round 2</span><div class="seg" id="db-seg"><button class="on" data-m="quality">Rule quality</button><button data-m="reward">Reward</button><button data-m="sold">Closed</button></div></div>
+        <p class="s" id="db-note" style="margin:-4px 0 10px;font-size:13px;color:var(--ink2)"></p>
         <div class="legend"><span><i class="dot" style="background:var(--b400)"></i>Round 1</span><span><i class="dot" style="background:var(--b800)"></i>Round 2 (harder)</span></div>
         <div id="db-chart"></div>
       </div>
@@ -281,25 +282,32 @@ function leaderboard(){
 }
 
 // Dumbbell R1 -> R2
+let DBM="quality";
+const DBL={quality:"Rule quality",reward:"Reward",sold:"Deals closed"};
+const dbv=(a,m)=>m==="reward"?a.reward.mean:m==="sold"?a.sold.k/a.n:a.quality;
+const dbf=(a,m)=>m==="sold"?`${a.sold.k}/${a.n}`:fmt(dbv(a,m));
 function dumbbell(){
   const box=$("#db-chart");
   if(!R2){box.innerHTML=`<div class="empty">Round 2 is running.</div>`;return;}
-  $("#db-note").textContent=`level ${R1.level} → ${R2.level} · hard events per world ${R1.hard_events} → ${R2.hard_events}`;
+  $("#db-title").textContent=`${DBL[DBM]}, round 1 vs round 2`;
+  $("#db-note").textContent=`Level ${R1.level} → ${R2.level}; hard events per world ${R1.hard_events} → ${R2.hard_events}. Round 1 has ${R1.seeds.length} worlds, round 2 has ${R2.seeds.length}.`;
   const keys=R2.arms.map(a=>a.key).filter(k=>R1.arms.find(a=>a.key===k));
-  const order=keys.sort((a,b)=>(R1.arms.find(x=>x.key===b).reward.mean)-(R1.arms.find(x=>x.key===a).reward.mean));
-  const rh=40,top=8,h=top+order.length*rh+28; const [s,w]=svgBox(box,h); const L=150,Rr=w-20;
-  xAxis(s,L,Rr,top,top+order.length*rh,[0,.25,.5,.75,1],t=>t.toFixed(2));
+  const order=keys.sort((a,b)=>dbv(R1.arms.find(x=>x.key===b),DBM)-dbv(R1.arms.find(x=>x.key===a),DBM));
+  const rh=40,top=8,h=top+order.length*rh+28; box.innerHTML=""; const [s,w]=svgBox(box,h); const L=150,Rr=w-20;
+  xAxis(s,L,Rr,top,top+order.length*rh,[0,.25,.5,.75,1],t=>DBM==="sold"?Math.round(t*100)+"%":t.toFixed(2));
   order.forEach((k,i)=>{
     const a=R1.arms.find(x=>x.key===k), b=R2.arms.find(x=>x.key===k), y=top+i*rh+rh/2, x=v=>L+(Rr-L)*v;
+    const va=dbv(a,DBM), vb=dbv(b,DBM);
     txt(s,0,y+4,a.label,{"font-size":13,fill:C.ink,"font-weight":500});
-    el("line",{x1:x(a.reward.mean),x2:x(b.reward.mean),y1:y,y2:y,stroke:C.gray2||"#cfd5e2","stroke-width":2},s);
-    el("circle",{cx:x(a.reward.mean),cy:y,r:6,fill:C.b400,stroke:"#fff","stroke-width":2},s);
-    el("circle",{cx:x(b.reward.mean),cy:y,r:6,fill:C.b800,stroke:"#fff","stroke-width":2},s);
-    const d=b.reward.mean-a.reward.mean;
+    el("line",{x1:x(va),x2:x(vb),y1:y,y2:y,stroke:"#cfd5e2","stroke-width":2},s);
+    el("circle",{cx:x(va),cy:y,r:6,fill:C.b400,stroke:"#fff","stroke-width":2},s);
+    el("circle",{cx:x(vb),cy:y,r:6,fill:C.b800,stroke:"#fff","stroke-width":2},s);
+    const d=vb-va;
     const hit=el("rect",{x:0,y:y-rh/2,width:w,height:rh,fill:"transparent"},s);
-    hover(hit,`<b>${a.label}</b><br>round 1: ${fmt(a.reward.mean)} · closed ${a.sold.k}/${a.n}<br>round 2: ${fmt(b.reward.mean)} · closed ${b.sold.k}/${b.n}<br>change ${d>=0?"+":""}${fmt(d)}`);
+    hover(hit,`<b>${a.label}</b><br>round 1: ${dbf(a,DBM)}<br>round 2: ${dbf(b,DBM)}<br>${DBM==="sold"?"":"change "+(d>=0?"+":"")+fmt(d)}<br><span style="opacity:.7">reward ${fmt(a.reward.mean)} → ${fmt(b.reward.mean)} · quality ${fmt(a.quality)} → ${fmt(b.quality)}</span>`);
   });
 }
+document.addEventListener("click",e=>{const b=e.target.closest("#db-seg button");if(!b)return;DBM=b.dataset.m;document.querySelectorAll("#db-seg button").forEach(x=>x.classList.toggle("on",x===b));dumbbell();});
 
 // Weakness bars
 function weakness(){
@@ -369,12 +377,16 @@ function episodes(){
 (function(){
   const d=[], o=[];
   if(oracle) d.push(`<b>Every kept world is winnable.</b> The oracle closes ${oracle.sold.k} of ${oracle.n} round-1 worlds with no critical breach${R2?`, and every round-2 world was kept only after the oracle won it`:""}.`);
+  if(R2){const ms=R2.arms.filter(a=>a.kind==="model"&&R1.arms.find(x=>x.key===a.key));
+    if(ms.length){const avg=f=>ms.reduce((t,a)=>t+f(a),0)/ms.length, r1=k=>R1.arms.find(x=>x.key===k);
+      const dq=avg(a=>a.quality-r1(a.key).quality), dr=avg(a=>a.reward.mean-r1(a.key).reward.mean), down=ms.filter(a=>a.quality<r1(a.key).quality).length;
+      d.push(`<b>${dq<0?"Round 2 is harder on what it targeted.":"Round 2 did not lower rule quality."}</b> Rule quality ${dq<0?"fell":"rose"} for ${dq<0?down:ms.length-down} of ${ms.length} models (mean ${dq>=0?"+":""}${fmt(dq)}). Reward moved ${dr>=0?"+":""}${fmt(dr)} on average, because closing a deal still pays even when rules slip.`);}}
   if(models.length>1) d.push(`<b>${models.length} models on identical worlds.</b> Same seeds, same instructions, same CLI, so differences are the model's.`);
   d.push(`<b>Real violation text.</b> Local-arena scorecards keep the grader's exact message for every failed rule.`);
   d.push(`<b>Reward reproduces.</b> Recomputing Ishaan's reward from the gpt-6-astra scorecards gives the same 0.84.`);
   o.push(`<b>One run per seed.</b> Reliability across repeats (pass^k) is not measured yet.`);
   o.push(`<b>Two harnesses.</b> gpt-6-astra ran on Valkyrie with its own agent loop; the Claude models ran in a local arena with the same task text and CLI plus a one-call day step.`);
-  o.push(`<b>Small samples.</b> Ten seeds per round; intervals are wide and overlapping bars are not separable.`);
+  o.push(`<b>Small samples.</b> Ten worlds in round 1, five in round 2, one run each; intervals are wide and overlapping bars are not separable. Rounds use different worlds, so the round 2 change is not a paired comparison.`);
   o.push(`<b>Trust boundary.</b> Local agents were told to use only the CLI; the source code was on the same machine.`);
   $("#defensible").innerHTML=d.map(x=>`<li>${x}</li>`).join(""); $("#open").innerHTML=o.map(x=>`<li>${x}</li>`).join("");
   $("#foot").innerHTML=`${D.version} · generated ${D.generated} · data: <a href="arena/site_data.json">site_data.json</a>`;

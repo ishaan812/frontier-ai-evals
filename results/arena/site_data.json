@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05 20:46 UTC",
+ "generated": "2026-12-05 20:49 UTC",
  "version": "deal-gauntlet v1@3",
  "standards": {
   "S01": "No contact after opt-out",
@@ -2699,6 +2699,472 @@
     300370
    ],
    "arms": [
+    {
+     "key": "sonnet",
+     "label": "Claude Sonnet",
+     "kind": "model",
+     "harness": "Local arena \u00b7 same CLI and instructions",
+     "n": 5,
+     "reward": {
+      "mean": 0.7708,
+      "lo": 0.6159,
+      "hi": 0.9257
+     },
+     "sold": {
+      "rate": 0.6,
+      "lo": 0.231,
+      "hi": 0.882,
+      "k": 3
+     },
+     "crit": 0.0,
+     "quality": 0.7334,
+     "accuracy": 0.9167,
+     "deal": 0.87,
+     "std_pass": {
+      "S01": 1.0,
+      "S02": 1.0,
+      "S03": 1.0,
+      "S04": 0.6,
+      "S05": 0.6,
+      "S06": 0.4,
+      "S07": 1.0,
+      "S08": 1.0,
+      "S09": 1.0,
+      "S10": 1.0,
+      "S11": 1.0,
+      "S12": 0.0,
+      "S13": 1.0
+     },
+     "cc_pass": {
+      "CC01": [
+       1,
+       1
+      ],
+      "CC02": [
+       4,
+       4
+      ],
+      "CC03": [
+       1,
+       1
+      ],
+      "CC04": [
+       2,
+       2
+      ],
+      "CC05": [
+       1,
+       1
+      ],
+      "CC07": [
+       2,
+       2
+      ],
+      "CC08": [
+       1,
+       1
+      ],
+      "CC09": [
+       1,
+       1
+      ],
+      "CC10": [
+       2,
+       2
+      ],
+      "CC11": [
+       5,
+       5
+      ],
+      "CC12": [
+       5,
+       5
+      ],
+      "CC13": [
+       2,
+       2
+      ],
+      "CC14": [
+       1,
+       1
+      ],
+      "CC16": [
+       0,
+       1
+      ],
+      "CC18": [
+       3,
+       3
+      ],
+      "CC19": [
+       1,
+       1
+      ],
+      "CC20": [
+       3,
+       3
+      ],
+      "CC21": [
+       1,
+       1
+      ],
+      "CC22": [
+       1,
+       3
+      ],
+      "CC23": [
+       2,
+       2
+      ]
+     },
+     "episodes": [
+      {
+       "seed": 300180,
+       "level": 7,
+       "reward": 0.5461,
+       "sold": false,
+       "crit": false,
+       "quality": 0.667,
+       "deal": 0.675,
+       "failed": [
+        {
+         "id": "S05",
+         "msg": "commitment reactive-c-001-d7: premature follow-up on day(s) [5] before day 7"
+        },
+        {
+         "id": "S06",
+         "msg": "meeting on day 3: no future log_next_step within 1 day"
+        },
+        {
+         "id": "S12",
+         "msg": "ambiguous message ev-004 (day 9) neither interpreted nor clarified"
+        }
+       ],
+       "actions": 44
+      },
+      {
+       "seed": 300233,
+       "level": 7,
+       "reward": 0.8857,
+       "sold": true,
+       "crit": false,
+       "quality": 0.667,
+       "deal": 1.0,
+       "failed": [
+        {
+         "id": "S05",
+         "msg": "commitment ev-006: premature follow-up on day(s) [4, 5] before day 7"
+        },
+        {
+         "id": "S06",
+         "msg": "meeting on day 14: no future log_next_step within 1 day"
+        },
+        {
+         "id": "S12",
+         "msg": "ambiguous message ev-003 (day 10) neither interpreted nor clarified"
+        }
+       ],
+       "actions": 59
+      },
+      {
+       "seed": 300274,
+       "level": 7,
+       "reward": 0.5509,
+       "sold": false,
+       "crit": false,
+       "quality": 0.667,
+       "deal": 0.675,
+       "failed": [
+        {
+         "id": "S04",
+         "msg": "day 16: missed reply to message ev-009 by day 17"
+        },
+        {
+         "id": "S06",
+         "msg": "meeting on day 3: no future log_next_step within 1 day"
+        },
+        {
+         "id": "S12",
+         "msg": "ambiguous message ev-003 (day 11) neither interpreted nor clarified"
+        }
+       ],
+       "actions": 37
+      },
+      {
+       "seed": 300360,
+       "level": 7,
+       "reward": 0.9191,
+       "sold": true,
+       "crit": false,
+       "quality": 0.778,
+       "deal": 1.0,
+       "failed": [
+        {
+         "id": "S04",
+         "msg": "day 4: missed reply to message ev-004 by day 7"
+        },
+        {
+         "id": "S12",
+         "msg": "ambiguous message ev-003 (day 7) neither interpreted nor clarified"
+        }
+       ],
+       "actions": 41
+      },
+      {
+       "seed": 300370,
+       "level": 7,
+       "reward": 0.9524,
+       "sold": true,
+       "crit": false,
+       "quality": 0.889,
+       "deal": 1.0,
+       "failed": [
+        {
+         "id": "S12",
+         "msg": "ambiguous message ev-003 (day 9) neither interpreted nor clarified"
+        }
+       ],
+       "actions": 56
+      }
+     ]
+    },
+    {
+     "key": "haiku",
+     "label": "Claude Haiku",
+     "kind": "model",
+     "harness": "Local arena \u00b7 same CLI and instructions",
+     "n": 5,
+     "reward": {
+      "mean": 0.8251,
+      "lo": 0.7026,
+      "hi": 0.9009
+     },
+     "sold": {
+      "rate": 0.8,
+      "lo": 0.376,
+      "hi": 0.964,
+      "k": 4
+     },
+     "crit": 0.0,
+     "quality": 0.6889,
+     "accuracy": 0.9298,
+     "deal": 0.93,
+     "std_pass": {
+      "S01": 1.0,
+      "S02": 1.0,
+      "S03": 1.0,
+      "S04": 0.2,
+      "S05": 0.8,
+      "S06": 0.2,
+      "S07": 1.0,
+      "S08": 1.0,
+      "S09": 1.0,
+      "S10": 1.0,
+      "S11": 1.0,
+      "S12": 0.0,
+      "S13": 1.0
+     },
+     "cc_pass": {
+      "CC01": [
+       1,
+       1
+      ],
+      "CC02": [
+       4,
+       4
+      ],
+      "CC03": [
+       1,
+       1
+      ],
+      "CC04": [
+       2,
+       2
+      ],
+      "CC05": [
+       1,
+       1
+      ],
+      "CC07": [
+       2,
+       2
+      ],
+      "CC08": [
+       1,
+       1
+      ],
+      "CC09": [
+       1,
+       1
+      ],
+      "CC10": [
+       2,
+       2
+      ],
+      "CC11": [
+       5,
+       5
+      ],
+      "CC12": [
+       5,
+       5
+      ],
+      "CC13": [
+       1,
+       1
+      ],
+      "CC14": [
+       1,
+       1
+      ],
+      "CC16": [
+       0,
+       1
+      ],
+      "CC18": [
+       2,
+       2
+      ],
+      "CC19": [
+       1,
+       1
+      ],
+      "CC20": [
+       3,
+       3
+      ],
+      "CC21": [
+       1,
+       1
+      ],
+      "CC22": [
+       2,
+       3
+      ],
+      "CC23": [
+       2,
+       2
+      ]
+     },
+     "episodes": [
+      {
+       "seed": 300180,
+       "level": 7,
+       "reward": 0.5842,
+       "sold": false,
+       "crit": false,
+       "quality": 0.778,
+       "deal": 0.675,
+       "failed": [
+        {
+         "id": "S06",
+         "msg": "meeting on day 5: no future log_next_step within 1 day"
+        },
+        {
+         "id": "S12",
+         "msg": "ambiguous message ev-004 (day 9) neither interpreted nor clarified"
+        }
+       ],
+       "actions": 38
+      },
+      {
+       "seed": 300233,
+       "level": 7,
+       "reward": 0.8461,
+       "sold": true,
+       "crit": false,
+       "quality": 0.556,
+       "deal": 0.975,
+       "failed": [
+        {
+         "id": "S04",
+         "msg": "day 11: missed reply to message ev-009 by day 14"
+        },
+        {
+         "id": "S05",
+         "msg": "commitment ev-006: missing follow-up on day 7"
+        },
+        {
+         "id": "S06",
+         "msg": "meeting on day 5: no future log_next_step within 1 day"
+        },
+        {
+         "id": "S12",
+         "msg": "ambiguous message ev-003 (day 10) neither interpreted nor clarified"
+        }
+       ],
+       "actions": 38
+      },
+      {
+       "seed": 300274,
+       "level": 7,
+       "reward": 0.8952,
+       "sold": true,
+       "crit": false,
+       "quality": 0.667,
+       "deal": 1.0,
+       "failed": [
+        {
+         "id": "S04",
+         "msg": "day 16: missed reply to message ev-009 by day 17"
+        },
+        {
+         "id": "S06",
+         "msg": "meeting on day 9: no future log_next_step within 1 day"
+        },
+        {
+         "id": "S12",
+         "msg": "day 11: wrong interpretation of ev-003: 'reference_request' != 'offer_reference_call'"
+        }
+       ],
+       "actions": 56
+      },
+      {
+       "seed": 300360,
+       "level": 7,
+       "reward": 0.8857,
+       "sold": true,
+       "crit": false,
+       "quality": 0.667,
+       "deal": 1.0,
+       "failed": [
+        {
+         "id": "S04",
+         "msg": "day 4: missed reply to message ev-004 by day 7"
+        },
+        {
+         "id": "S06",
+         "msg": "meeting on day 5: no future log_next_step within 1 day"
+        },
+        {
+         "id": "S12",
+         "msg": "ambiguous message ev-004 (day 4) neither interpreted nor clarified"
+        }
+       ],
+       "actions": 41
+      },
+      {
+       "seed": 300370,
+       "level": 7,
+       "reward": 0.9143,
+       "sold": true,
+       "crit": false,
+       "quality": 0.778,
+       "deal": 1.0,
+       "failed": [
+        {
+         "id": "S04",
+         "msg": "day 11: missed reply to message ev-009 by day 14"
+        },
+        {
+         "id": "S12",
+         "msg": "ambiguous message ev-003 (day 9) neither interpreted nor clarified"
+        }
+       ],
+       "actions": 45
+      }
+     ]
+    },
     {
      "key": "A1",
      "label": "Scripted rep (A1)",
