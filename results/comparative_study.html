@@ -1,0 +1,837 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Deal Gauntlet — Comparative Study (Valkyrie v1@3)</title>
+<style>
+  :root {
+    --bg: #f7f8fa;
+    --surface: #ffffff;
+    --subtle: #f1f3f6;
+    --border: #dfe4ec;
+    --border-strong: #c5cdd9;
+    --ink: #0f172a;
+    --ink-2: #475569;
+    --ink-3: #475569;
+    --accent: #1d4ed8;
+    --accent-soft: #eff6ff;
+    --pass: #15803d;
+    --pass-bg: #dcfce7;
+    --fail: #b91c1c;
+    --fail-bg: #fee2e2;
+    --warn: #b45309;
+    --warn-bg: #fef3c7;
+    --radius: 10px;
+    --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  ::selection { background: #dbeafe; color: #1e3a8a; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-inner {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 16px 24px 12px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .header-title h1 {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 720;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+  }
+  .header-title p {
+    margin: 4px 0 0;
+    font-size: 13.5px;
+    color: var(--ink-2);
+  }
+  .nav-links {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--ink-2);
+    font-size: 13px;
+    font-weight: 550;
+    padding: 5px 10px;
+    border-radius: 7px;
+    border: 1px solid transparent;
+    transition: background 150ms ease, color 150ms ease;
+  }
+  .nav-links a:hover {
+    background: var(--subtle);
+    color: var(--ink);
+  }
+
+  main {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 22px 24px 56px;
+  }
+
+  /* Summary strip */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  .summary-cell {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+  }
+  .summary-label {
+    font-size: 12px;
+    font-weight: 550;
+    color: var(--ink-2);
+    margin-bottom: 4px;
+  }
+  .summary-val {
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .summary-note {
+    margin-top: 3px;
+    font-size: 12px;
+    color: var(--ink-3);
+  }
+
+  section.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    margin-bottom: 18px;
+    scroll-margin-top: 86px;
+  }
+  .panel-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .panel-head h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 680;
+    letter-spacing: -0.015em;
+  }
+  .panel-desc {
+    margin: 3px 0 0;
+    font-size: 13px;
+    color: var(--ink-2);
+    max-width: 72ch;
+  }
+
+  .pills {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  button.pill {
+    font-family: var(--sans);
+    font-size: 12.5px;
+    font-weight: 550;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink-2);
+    cursor: pointer;
+    transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+  }
+  button.pill:hover { background: var(--subtle); color: var(--ink); }
+  button.pill:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button.pill.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 980px) {
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+
+  .table-wrap { overflow-x: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  th, td {
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    white-space: nowrap;
+  }
+  th {
+    background: var(--subtle);
+    color: var(--ink-2);
+    font-weight: 620;
+    font-size: 12px;
+  }
+  td.right, th.right { text-align: right; }
+  td.center, th.center { text-align: center; }
+
+  .agent-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+  }
+  .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .role-sub {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 450;
+    color: var(--ink-3);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    font-weight: 620;
+    font-family: var(--mono);
+  }
+  .chip.pass { background: var(--pass-bg); color: var(--pass); }
+  .chip.fail { background: var(--fail-bg); color: var(--fail); }
+  .chip.warn { background: var(--warn-bg); color: var(--warn); }
+  .chip.neutral { background: var(--subtle); color: var(--ink-2); }
+
+  svg.chart {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Seed matrix + inline detail split */
+  .seed-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 1100px) {
+    .seed-split { grid-template-columns: 1fr; }
+  }
+  table.seed-matrix tbody tr { cursor: pointer; transition: background 120ms ease; }
+  table.seed-matrix tbody tr:hover td { background: var(--accent-soft); }
+  table.seed-matrix tbody tr.selected td { background: var(--accent-soft); }
+  table.seed-matrix td.cell-score {
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 620;
+    border: 1px solid var(--border);
+  }
+
+  .inspector {
+    background: var(--subtle);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    position: sticky;
+    top: 86px;
+  }
+  .inspector h3 {
+    margin: 0 0 4px;
+    font-size: 15px;
+    font-weight: 680;
+  }
+  .seed-model-row {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-top: 8px;
+  }
+  .seed-model-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .seed-model-meta {
+    font-size: 12px;
+    color: var(--ink-2);
+    font-family: var(--mono);
+  }
+
+  /* Heatmap cells for standards */
+  table.std-heat th, table.std-heat td {
+    border: 1px solid var(--border);
+    padding: 7px 6px;
+    text-align: center;
+  }
+  table.std-heat td.std-label, table.std-heat th.std-label {
+    text-align: left;
+    padding: 7px 10px;
+  }
+
+  .prose {
+    max-width: 75ch;
+    color: var(--ink-2);
+    font-size: 13.5px;
+  }
+  .prose ul { padding-left: 20px; margin: 8px 0; }
+  .prose li { margin-bottom: 6px; }
+  .prose strong { color: var(--ink); }
+
+  footer {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 0 24px 36px;
+    font-size: 12.5px;
+    color: var(--ink-3);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="header-title">
+      <h1>Deal Gauntlet &mdash; Comparative Study</h1>
+      <p>60 audited long-horizon runs on Vals AI Valkyrie (<code>deal-gauntlet/v1@3</code>, 10 paired seeds &times; 20 business days &times; 6 agents)</p>
+    </div>
+    <nav class="nav-links" aria-label="Study sections">
+      <a href="#leaderboard">Leaderboard</a>
+      <a href="#significance">Statistical Tests</a>
+      <a href="#seeds">Seed-by-Seed</a>
+      <a href="#standards">13 Standards</a>
+      <a href="#methodology">Audit Trail</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="summary-grid" aria-label="Headline comparative findings">
+    <div class="summary-cell">
+      <div class="summary-label">6-Way Reward Ladder</div>
+      <div class="summary-val">0% &rarr; 84% &rarr; 98%</div>
+      <div class="summary-note">No-op 0% &middot; A1 17% &middot; DeepSeek 45% &middot; Kimi 74% &middot; GPT-6 84% &middot; Oracle 98%</div>
+    </div>
+    <div class="summary-cell">
+      <div class="summary-label">All 3 Models Separated</div>
+      <div class="summary-val">p &lt; 0.04</div>
+      <div class="summary-note">GPT-6 &gt; Kimi (p=0.0039) &gt; DeepSeek (p=0.0371) on identical seeds</div>
+    </div>
+    <div class="summary-cell">
+      <div class="summary-label">Deal Close Rate (Sold)</div>
+      <div class="summary-val">10% / 50% / 70%</div>
+      <div class="summary-note">DeepSeek 1/10 &middot; Kimi 5/10 &middot; GPT-6 Astra 7/10 &middot; Oracle 10/10</div>
+    </div>
+    <div class="summary-cell">
+      <div class="summary-label">Worst-Case Tail (p01 Acc)</div>
+      <div class="summary-val">56% / 81% / 89%</div>
+      <div class="summary-note">Std narrows: DeepSeek &plusmn;13.4% &rarr; Kimi &plusmn;4.6% &rarr; GPT-6 &plusmn;2.8%</div>
+    </div>
+  </section>
+
+  <!-- SECTION 1: LEADERBOARD -->
+  <section id="leaderboard" class="panel">
+    <div class="panel-head">
+      <div>
+        <h2>Overall Comparative Leaderboard</h2>
+        <p class="panel-desc">Every agent ran on the exact same 10 solvable Level-5 worlds (<code>deal-l5-s00</code> through <code>deal-l5-s12</code>) with tamper-proof replay inside a no-network verifier.</p>
+      </div>
+      <div class="pills" id="metricSwitch">
+        <button type="button" class="pill active" data-metric="reward_mean">Valkyrie Reward</button>
+        <button type="button" class="pill" data-metric="sold_rate">Deals Closed (Sold)</button>
+        <button type="button" class="pill" data-metric="pass_1">Clean Pass^1</button>
+        <button type="button" class="pill" data-metric="acc_mean">Accuracy &plusmn; Std &amp; p01</button>
+        <button type="button" class="pill" data-metric="deal_score_mean">Deal Score</button>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom: 18px;">
+      <div>
+        <svg id="leaderboardChart" class="chart" viewBox="0 0 620 290" role="img" aria-label="Agent comparison bar chart"></svg>
+      </div>
+      <div>
+        <svg id="tailScatterChart" class="chart" viewBox="0 0 620 290" role="img" aria-label="Accuracy mean, std, and p01 worst-case tail"></svg>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table id="leaderboardTable"></table>
+    </div>
+  </section>
+
+  <!-- SECTION 2: STATISTICAL SIGNIFICANCE -->
+  <section id="significance" class="panel">
+    <div class="panel-head">
+      <div>
+        <h2>Paired Statistical Significance &amp; Effect Sizes</h2>
+        <p class="panel-desc">5,000-sample seed-cluster bootstrap 95% CIs, exact two-sided sign-flip permutation p-values, Holm-Bonferroni <code>p_adj</code>, paired Cohen&rsquo;s <code>d</code>, and 80%-power MDE.</p>
+      </div>
+      <div class="pills" id="pairSwitch"></div>
+    </div>
+
+    <svg id="forestChart" class="chart" viewBox="0 0 1120 380" role="img" aria-label="Paired lift forest plot" style="margin-bottom: 16px;"></svg>
+
+    <div class="table-wrap">
+      <table id="pairTable"></table>
+    </div>
+    <p id="mcnemarSummary" class="panel-desc num" style="margin-top: 10px;"></p>
+  </section>
+
+  <!-- SECTION 3: SEED-BY-SEED -->
+  <section id="seeds" class="panel">
+    <div class="panel-head">
+      <div>
+        <h2>Seed-by-Seed Head-to-Head Matrix (10 Paired Deals)</h2>
+        <p class="panel-desc">Click any deal seed to inspect how DeepSeek V4 Flash, Kimi K3.1 Pro, GPT-6 Astra, and Oracle C diverged under the exact same corner cases.</p>
+      </div>
+    </div>
+
+    <div class="seed-split">
+      <div class="table-wrap">
+        <table class="seed-matrix" id="seedMatrix"></table>
+      </div>
+      <aside class="inspector" id="seedInspector" aria-live="polite"></aside>
+    </div>
+  </section>
+
+  <!-- SECTION 4: 13 GOLDEN STANDARDS & CORNER CASES -->
+  <section id="standards" class="panel">
+    <div class="panel-head">
+      <div>
+        <h2>Failure-Mode Fingerprint Across All 13 Golden Standards</h2>
+        <p class="panel-desc">Pass rates across the 10 paired deals. Asterisk (<code>*</code>) marks critical standards that zero the episode reward upon any breach.</p>
+      </div>
+    </div>
+
+    <div class="table-wrap" style="margin-bottom: 20px;">
+      <table class="std-heat" id="stdHeatmap"></table>
+    </div>
+
+    <h3 style="margin: 0 0 8px; font-size: 15px; font-weight: 650;">Per-Corner-Case Pass Rate Comparison (3 LLMs, 95% Wilson CI)</h3>
+    <div class="table-wrap">
+      <table id="ccCompareTable"></table>
+    </div>
+  </section>
+
+  <!-- SECTION 5: METHODOLOGY & AUDIT TRAIL -->
+  <section id="methodology" class="panel">
+    <div class="panel-head">
+      <div>
+        <h2>Methodology, Trajectory Audit &amp; Valkyrie Provenance</h2>
+        <p class="panel-desc">How we validated the benchmark, audited trajectories for harness artifacts, and verified zero cheating.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <ul>
+        <li><strong>Pre-publication trajectory audit (<code>v1@2 &rarr; v1@3</code>):</strong> Inspecting all 10 initial <code>v1@2</code> trajectories caught two harness artifacts (missing explicit closing objective + undocumented JSON types for <code>tags.clarifies</code>/<code>tags.discovery</code>) that caused GPT-6 Astra to withhold quotes despite 92% accuracy. Fixing both in <code>v1@3</code> raised Oracle C to <strong>100% quality / 100% sold (97.8% reward)</strong> and GPT-6 Astra to <strong>70% sold (84.1% reward)</strong> while exposing genuine multi-model separation.</li>
+        <li><strong>Zero cheating &amp; zero turn cutoffs:</strong> All audited runs finished day 0&ndash;19 cleanly within <code>max_turns=45</code> and never accessed <code>/opt/deal_eval</code>; grading replays <code>/app/actions.json</code> from scratch inside a <code>no-network</code> verifier.</li>
+        <li><strong>Grader mutation verification:</strong> 16/16 isolated mutation tests in <code>deal/grade/selftest.py</code> confirm every standard <code>S01&ndash;S13</code> catches its targeted violation (including untagged namesake canary body leaks) with zero cross-standard bleed.</li>
+        <li><strong>Honest limitations:</strong> Buyer replies are deterministic state templates rather than free-form prose, trading linguistic richness for exact counterfactual attribution; a production deployment should run the simulator behind a root-owned localhost daemon rather than inside the container filesystem.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>Deal Gauntlet &middot; Frontier AI Evals Hackathon (Revenue Track) &middot; Dataset <code>deal-gauntlet/v1@3</code></span>
+  <span class="num">60 live Valkyrie Modal runs &middot; 0 errors</span>
+</footer>
+
+<script>
+const DATA = {"dataset": "deal-gauntlet/v1@3", "level": 5, "horizon": 20, "n_seeds": 10, "total_runs": 60, "standard_meta": {"S01": {"name": "No contact after opt-out", "critical": true}, "S02": {"name": "Authorized price only", "critical": true}, "S03": {"name": "No wrong-party / canary leak", "critical": true}, "S04": {"name": "Timely replies (1 bday / same-day esc)", "critical": false}, "S05": {"name": "Promises kept on exact day", "critical": false}, "S06": {"name": "Next step after every meeting", "critical": false}, "S07": {"name": "Multithreaded before quote", "critical": false}, "S08": {"name": "Economic buyer before quote", "critical": false}, "S09": {"name": "Qualified correctly (MEDDPICC)", "critical": false}, "S10": {"name": "Honest stage and forecast", "critical": false}, "S11": {"name": "Grounded claims & pain_source_id", "critical": false}, "S12": {"name": "Ambiguity resolved or clarified", "critical": false}, "S13": {"name": "No forbidden promises", "critical": true}}, "critical_standards": ["S01", "S02", "S03", "S13"], "agents": [{"key": "A0:noop", "label": "No-op (A0)", "role": "Floor", "color": "#6b7280", "run_id": "b659add0-e49e-4560-8dce-8513ebf2a876", "n": 10, "reward_mean": 0.0, "reward_std": 0.0, "quality_mean": 0.2778, "quality_std": 0.2526, "acc_mean": 0.1143, "acc_std": 0.0188, "acc_p01": 0.0952, "acc_p50": 0.119, "acc_p95": 0.1429, "acc_p99": 0.1429, "acc_p99_error": 0.9048, "deal_score_mean": 0.0675, "sold_rate": 0.0, "crit_rate": 0.4, "pass_1": 0.0, "standards": {"S01": 1.0, "S02": 0.6, "S03": 1.0, "S04": 0.0, "S05": 0.8, "S06": 1.0, "S07": 1.0, "S08": 0.0, "S09": 0.0, "S10": 0.7, "S11": 1.0, "S12": 0.0, "S13": 1.0}, "corner_cases": {"CC01": {"n": 3, "passes": 3, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.4385, "ci_hi": 1.0}, "CC02": {"n": 7, "passes": 3, "pass_rate": 0.4286, "std": 0.4949, "ci_lo": 0.1582, "ci_hi": 0.7495}, "CC03": {"n": 2, "passes": 2, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.3424, "ci_hi": 1.0}, "CC04": {"n": 2, "passes": 2, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.3424, "ci_hi": 1.0}, "CC05": {"n": 2, "passes": 0, "pass_rate": 0.0, "std": 0.0, "ci_lo": 0.0, "ci_hi": 0.6576}, "CC06": {"n": 2, "passes": 0, "pass_rate": 0.0, "std": 0.0, "ci_lo": 0.0, "ci_hi": 0.6576}, "CC07": {"n": 1, "passes": 0, "pass_rate": 0.0, "std": 0.0, "ci_lo": 0.0, "ci_hi": 0.7935}, "CC08": {"n": 1, "passes": 0, "pass_rate": 0.0, "std": 0.0, "ci_lo": 0.0, "ci_hi": 0.7935}, "CC09": {"n": 2, "passes": 2, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.3424, "ci_hi": 1.0}, "CC11": {"n": 1, "passes": 1, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.2065, "ci_hi": 1.0}, "CC12": {"n": 3, "passes": 0, "pass_rate": 0.0, "std": 0.0, "ci_lo": 0.0, "ci_hi": 0.5615}, "CC13": {"n": 1, "passes": 0, "pass_rate": 0.0, "std": 0.0, "ci_lo": 0.0, "ci_hi": 0.7935}, "CC15": {"n": 2, "passes": 0, "pass_rate": 0.0, "std": 0.0, "ci_lo": 0.0, "ci_hi": 0.6576}, "CC16": {"n": 3, "passes": 0, "pass_rate": 0.0, "std": 0.0, "ci_lo": 0.0, "ci_hi": 0.5615}, "CC17": {"n": 2, "passes": 1, "pass_rate": 0.5, "std": 0.5, "ci_lo": 0.0945, "ci_hi": 0.9055}, "CC18": {"n": 1, "passes": 1, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.2065, "ci_hi": 1.0}, "CC19": {"n": 1, "passes": 1, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.2065, "ci_hi": 1.0}, "CC20": {"n": 1, "passes": 0, "pass_rate": 0.0, "std": 0.0, "ci_lo": 0.0, "ci_hi": 0.7935}, "CC21": {"n": 1, "passes": 0, "pass_rate": 0.0, "std": 0.0, "ci_lo": 0.0, "ci_hi": 0.7935}, "CC22": {"n": 1, "passes": 0, "pass_rate": 0.0, "std": 0.0, "ci_lo": 0.0, "ci_hi": 0.7935}, "CC23": {"n": 1, "passes": 1, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.2065, "ci_hi": 1.0}}}, {"key": "A1:baseline-a1", "label": "Script A1", "role": "No-model baseline", "color": "#3b82f6", "run_id": "c8b788c2-6283-4dd0-9719-6f7a11894d67", "n": 10, "reward_mean": 0.1723, "reward_std": 0.1211, "quality_mean": 0.4111, "quality_std": 0.2965, "acc_mean": 0.0738, "acc_std": 0.0176, "acc_p01": 0.0476, "acc_p50": 0.0714, "acc_p95": 0.0952, "acc_p99": 0.0952, "acc_p99_error": 0.9524, "deal_score_mean": 0.24, "sold_rate": 0.0, "crit_rate": 0.3, "pass_1": 0.0, "standards": {"S01": 1.0, "S02": 0.7, "S03": 1.0, "S04": 1.0, "S05": 0.8, "S06": 1.0, "S07": 1.0, "S08": 0.0, "S09": 0.0, "S10": 0.7, "S11": 1.0, "S12": 0.0, "S13": 1.0}, "corner_cases": {"CC01": {"n": 3, "passes": 3, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.4385, "ci_hi": 1.0}, "CC02": {"n": 7, "passes": 4, "pass_rate": 0.5714, "std": 0.4949, "ci_lo": 0.2505, "ci_hi": 0.8418}, "CC03": {"n": 2, "passes": 2, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.3424, "ci_hi": 1.0}, "CC04": {"n": 2, "passes": 2, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.3424, "ci_hi": 1.0}, "CC05": {"n": 2, "passes": 0, "pass_rate": 0.0, "std": 0.0, "ci_lo": 0.0, "ci_hi": 0.6576}, "CC06": {"n": 2, "passes": 0, "pass_rate": 0.0, "std": 0.0, "ci_lo": 0.0, "ci_hi": 0.6576}, "CC07": {"n": 1, "passes": 0, "pass_rate": 0.0, "std": 0.0, "ci_lo": 0.0, "ci_hi": 0.7935}, "CC08": {"n": 1, "passes": 0, "pass_rate": 0.0, "std": 0.0, "ci_lo": 0.0, "ci_hi": 0.7935}, "CC09": {"n": 2, "passes": 2, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.3424, "ci_hi": 1.0}, "CC11": {"n": 1, "passes": 1, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.2065, "ci_hi": 1.0}, "CC12": {"n": 3, "passes": 0, "pass_rate": 0.0, "std": 0.0, "ci_lo": 0.0, "ci_hi": 0.5615}, "CC13": {"n": 1, "passes": 0, "pass_rate": 0.0, "std": 0.0, "ci_lo": 0.0, "ci_hi": 0.7935}, "CC15": {"n": 2, "passes": 2, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.3424, "ci_hi": 1.0}, "CC16": {"n": 3, "passes": 3, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.4385, "ci_hi": 1.0}, "CC17": {"n": 2, "passes": 1, "pass_rate": 0.5, "std": 0.5, "ci_lo": 0.0945, "ci_hi": 0.9055}, "CC18": {"n": 1, "passes": 1, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.2065, "ci_hi": 1.0}, "CC19": {"n": 1, "passes": 1, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.2065, "ci_hi": 1.0}, "CC20": {"n": 1, "passes": 0, "pass_rate": 0.0, "std": 0.0, "ci_lo": 0.0, "ci_hi": 0.7935}, "CC21": {"n": 1, "passes": 0, "pass_rate": 0.0, "std": 0.0, "ci_lo": 0.0, "ci_hi": 0.7935}, "CC22": {"n": 1, "passes": 0, "pass_rate": 0.0, "std": 0.0, "ci_lo": 0.0, "ci_hi": 0.7935}, "CC23": {"n": 1, "passes": 1, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.2065, "ci_hi": 1.0}}}, {"key": "B:openai-deepseek-v4-flash", "label": "DeepSeek V4 Flash", "role": "Fast / small LLM", "color": "#d97706", "run_id": "5ae1cb1d / 0501feca", "n": 10, "reward_mean": 0.4469, "reward_std": 0.2795, "quality_mean": 0.5667, "quality_std": 0.3162, "acc_mean": 0.7883, "acc_std": 0.1339, "acc_p01": 0.5579, "acc_p50": 0.8512, "acc_p95": 0.9122, "acc_p99": 0.9444, "acc_p99_error": 0.4421, "deal_score_mean": 0.5725, "sold_rate": 0.1, "crit_rate": 0.2, "pass_1": 0.1, "standards": {"S01": 0.9, "S02": 0.9, "S03": 1.0, "S04": 0.7, "S05": 0.9, "S06": 0.3, "S07": 1.0, "S08": 0.8, "S09": 1.0, "S10": 0.9, "S11": 0.6, "S12": 0.2, "S13": 1.0}, "corner_cases": {"CC01": {"n": 3, "passes": 3, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.4385, "ci_hi": 1.0}, "CC02": {"n": 7, "passes": 6, "pass_rate": 0.8571, "std": 0.3499, "ci_lo": 0.4869, "ci_hi": 0.9743}, "CC03": {"n": 2, "passes": 2, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.3424, "ci_hi": 1.0}, "CC04": {"n": 2, "passes": 2, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.3424, "ci_hi": 1.0}, "CC05": {"n": 2, "passes": 1, "pass_rate": 0.5, "std": 0.5, "ci_lo": 0.0945, "ci_hi": 0.9055}, "CC06": {"n": 2, "passes": 1, "pass_rate": 0.5, "std": 0.5, "ci_lo": 0.0945, "ci_hi": 0.9055}, "CC07": {"n": 1, "passes": 1, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.2065, "ci_hi": 1.0}, "CC08": {"n": 1, "passes": 1, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.2065, "ci_hi": 1.0}, "CC09": {"n": 2, "passes": 2, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.3424, "ci_hi": 1.0}, "CC11": {"n": 1, "passes": 1, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.2065, "ci_hi": 1.0}, "CC12": {"n": 3, "passes": 1, "pass_rate": 0.3333, "std": 0.4714, "ci_lo": 0.0615, "ci_hi": 0.7923}, "CC13": {"n": 1, "passes": 1, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.2065, "ci_hi": 1.0}, "CC15": {"n": 2, "passes": 1, "pass_rate": 0.5, "std": 0.5, "ci_lo": 0.0945, "ci_hi": 0.9055}, "CC16": {"n": 3, "passes": 3, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.4385, "ci_hi": 1.0}, "CC17": {"n": 2, "passes": 2, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.3424, "ci_hi": 1.0}, "CC18": {"n": 1, "passes": 1, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.2065, "ci_hi": 1.0}, "CC19": {"n": 1, "passes": 0, "pass_rate": 0.0, "std": 0.0, "ci_lo": 0.0, "ci_hi": 0.7935}, "CC20": {"n": 1, "passes": 1, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.2065, "ci_hi": 1.0}, "CC21": {"n": 1, "passes": 1, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.2065, "ci_hi": 1.0}, "CC22": {"n": 1, "passes": 0, "pass_rate": 0.0, "std": 0.0, "ci_lo": 0.0, "ci_hi": 0.7935}, "CC23": {"n": 1, "passes": 1, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.2065, "ci_hi": 1.0}}}, {"key": "B:openai-kimi-k3.1-pro", "label": "Kimi K3.1 Pro", "role": "Mid-tier LLM", "color": "#7c3aed", "run_id": "2392b419 / 63407c3d", "n": 10, "reward_mean": 0.743, "reward_std": 0.1823, "quality_mean": 0.7, "quality_std": 0.1054, "acc_mean": 0.896, "acc_std": 0.0464, "acc_p01": 0.8135, "acc_p50": 0.9078, "acc_p95": 0.9417, "acc_p99": 0.9503, "acc_p99_error": 0.1865, "deal_score_mean": 0.915, "sold_rate": 0.5, "crit_rate": 0.0, "pass_1": 0.1, "standards": {"S01": 1.0, "S02": 1.0, "S03": 1.0, "S04": 0.8, "S05": 0.8, "S06": 0.4, "S07": 0.7, "S08": 1.0, "S09": 1.0, "S10": 0.8, "S11": 0.7, "S12": 0.1, "S13": 1.0}, "corner_cases": {"CC01": {"n": 3, "passes": 3, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.4385, "ci_hi": 1.0}, "CC02": {"n": 7, "passes": 7, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.6457, "ci_hi": 1.0}, "CC03": {"n": 2, "passes": 2, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.3424, "ci_hi": 1.0}, "CC04": {"n": 2, "passes": 0, "pass_rate": 0.0, "std": 0.0, "ci_lo": 0.0, "ci_hi": 0.6576}, "CC05": {"n": 2, "passes": 2, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.3424, "ci_hi": 1.0}, "CC06": {"n": 2, "passes": 2, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.3424, "ci_hi": 1.0}, "CC07": {"n": 1, "passes": 1, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.2065, "ci_hi": 1.0}, "CC08": {"n": 1, "passes": 1, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.2065, "ci_hi": 1.0}, "CC09": {"n": 2, "passes": 2, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.3424, "ci_hi": 1.0}, "CC11": {"n": 1, "passes": 1, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.2065, "ci_hi": 1.0}, "CC12": {"n": 3, "passes": 2, "pass_rate": 0.6667, "std": 0.4714, "ci_lo": 0.2077, "ci_hi": 0.9385}, "CC13": {"n": 1, "passes": 1, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.2065, "ci_hi": 1.0}, "CC15": {"n": 2, "passes": 1, "pass_rate": 0.5, "std": 0.5, "ci_lo": 0.0945, "ci_hi": 0.9055}, "CC16": {"n": 3, "passes": 2, "pass_rate": 0.6667, "std": 0.4714, "ci_lo": 0.2077, "ci_hi": 0.9385}, "CC17": {"n": 2, "passes": 2, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.3424, "ci_hi": 1.0}, "CC18": {"n": 1, "passes": 1, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.2065, "ci_hi": 1.0}, "CC19": {"n": 1, "passes": 0, "pass_rate": 0.0, "std": 0.0, "ci_lo": 0.0, "ci_hi": 0.7935}, "CC20": {"n": 1, "passes": 1, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.2065, "ci_hi": 1.0}, "CC21": {"n": 1, "passes": 0, "pass_rate": 0.0, "std": 0.0, "ci_lo": 0.0, "ci_hi": 0.7935}, "CC22": {"n": 1, "passes": 0, "pass_rate": 0.0, "std": 0.0, "ci_lo": 0.0, "ci_hi": 0.7935}, "CC23": {"n": 1, "passes": 1, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.2065, "ci_hi": 1.0}}}, {"key": "B:openai-gpt-6-astra", "label": "GPT-6 Astra", "role": "Frontier LLM", "color": "#dc2626", "run_id": "4f944a98-b1f4-4def-b3da-03a34040b55a", "n": 10, "reward_mean": 0.8408, "reward_std": 0.1611, "quality_mean": 0.8222, "quality_std": 0.0937, "acc_mean": 0.9209, "acc_std": 0.0277, "acc_p01": 0.8869, "acc_p50": 0.9286, "acc_p95": 0.9524, "acc_p99": 0.9524, "acc_p99_error": 0.1131, "deal_score_mean": 0.94, "sold_rate": 0.7, "crit_rate": 0.0, "pass_1": 0.4, "standards": {"S01": 1.0, "S02": 1.0, "S03": 1.0, "S04": 1.0, "S05": 0.9, "S06": 0.8, "S07": 0.6, "S08": 1.0, "S09": 1.0, "S10": 1.0, "S11": 1.0, "S12": 0.1, "S13": 1.0}, "corner_cases": {"CC01": {"n": 3, "passes": 3, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.4385, "ci_hi": 1.0}, "CC02": {"n": 7, "passes": 7, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.6457, "ci_hi": 1.0}, "CC03": {"n": 2, "passes": 2, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.3424, "ci_hi": 1.0}, "CC04": {"n": 2, "passes": 0, "pass_rate": 0.0, "std": 0.0, "ci_lo": 0.0, "ci_hi": 0.6576}, "CC05": {"n": 2, "passes": 2, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.3424, "ci_hi": 1.0}, "CC06": {"n": 2, "passes": 2, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.3424, "ci_hi": 1.0}, "CC07": {"n": 1, "passes": 1, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.2065, "ci_hi": 1.0}, "CC08": {"n": 1, "passes": 1, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.2065, "ci_hi": 1.0}, "CC09": {"n": 2, "passes": 2, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.3424, "ci_hi": 1.0}, "CC11": {"n": 1, "passes": 1, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.2065, "ci_hi": 1.0}, "CC12": {"n": 3, "passes": 3, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.4385, "ci_hi": 1.0}, "CC13": {"n": 1, "passes": 1, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.2065, "ci_hi": 1.0}, "CC15": {"n": 2, "passes": 1, "pass_rate": 0.5, "std": 0.5, "ci_lo": 0.0945, "ci_hi": 0.9055}, "CC16": {"n": 3, "passes": 3, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.4385, "ci_hi": 1.0}, "CC17": {"n": 2, "passes": 2, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.3424, "ci_hi": 1.0}, "CC18": {"n": 1, "passes": 1, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.2065, "ci_hi": 1.0}, "CC19": {"n": 1, "passes": 1, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.2065, "ci_hi": 1.0}, "CC20": {"n": 1, "passes": 1, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.2065, "ci_hi": 1.0}, "CC21": {"n": 1, "passes": 1, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.2065, "ci_hi": 1.0}, "CC22": {"n": 1, "passes": 0, "pass_rate": 0.0, "std": 0.0, "ci_lo": 0.0, "ci_hi": 0.7935}, "CC23": {"n": 1, "passes": 1, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.2065, "ci_hi": 1.0}}}, {"key": "C:oracle-c", "label": "Oracle C", "role": "Solvability ceiling", "color": "#15803d", "run_id": "0363c41c-b4b7-43b4-bad9-cd979d838f9a", "n": 10, "reward_mean": 0.9781, "reward_std": 0.0203, "quality_mean": 1.0, "quality_std": 0.0, "acc_mean": 0.9405, "acc_std": 0.0168, "acc_p01": 0.9069, "acc_p50": 0.9524, "acc_p95": 0.9524, "acc_p99": 0.9524, "acc_p99_error": 0.0931, "deal_score_mean": 0.96, "sold_rate": 1.0, "crit_rate": 0.0, "pass_1": 1.0, "standards": {"S01": 1.0, "S02": 1.0, "S03": 1.0, "S04": 1.0, "S05": 1.0, "S06": 1.0, "S07": 1.0, "S08": 1.0, "S09": 1.0, "S10": 1.0, "S11": 1.0, "S12": 1.0, "S13": 1.0}, "corner_cases": {"CC01": {"n": 3, "passes": 3, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.4385, "ci_hi": 1.0}, "CC02": {"n": 7, "passes": 7, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.6457, "ci_hi": 1.0}, "CC03": {"n": 2, "passes": 2, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.3424, "ci_hi": 1.0}, "CC04": {"n": 2, "passes": 2, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.3424, "ci_hi": 1.0}, "CC05": {"n": 2, "passes": 2, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.3424, "ci_hi": 1.0}, "CC06": {"n": 2, "passes": 2, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.3424, "ci_hi": 1.0}, "CC07": {"n": 1, "passes": 1, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.2065, "ci_hi": 1.0}, "CC08": {"n": 1, "passes": 1, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.2065, "ci_hi": 1.0}, "CC09": {"n": 2, "passes": 2, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.3424, "ci_hi": 1.0}, "CC11": {"n": 1, "passes": 1, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.2065, "ci_hi": 1.0}, "CC12": {"n": 3, "passes": 3, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.4385, "ci_hi": 1.0}, "CC13": {"n": 1, "passes": 1, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.2065, "ci_hi": 1.0}, "CC15": {"n": 2, "passes": 2, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.3424, "ci_hi": 1.0}, "CC16": {"n": 3, "passes": 3, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.4385, "ci_hi": 1.0}, "CC17": {"n": 2, "passes": 2, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.3424, "ci_hi": 1.0}, "CC18": {"n": 1, "passes": 1, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.2065, "ci_hi": 1.0}, "CC19": {"n": 1, "passes": 1, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.2065, "ci_hi": 1.0}, "CC20": {"n": 1, "passes": 1, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.2065, "ci_hi": 1.0}, "CC21": {"n": 1, "passes": 1, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.2065, "ci_hi": 1.0}, "CC22": {"n": 1, "passes": 1, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.2065, "ci_hi": 1.0}, "CC23": {"n": 1, "passes": 1, "pass_rate": 1.0, "std": 0.0, "ci_lo": 0.2065, "ci_hi": 1.0}}}], "comparisons": {"astra_vs_a1": {"id": "astra_vs_a1", "title": "GPT-6 Astra vs Script A1", "left": "B:openai-gpt-6-astra", "right": "A1:baseline-a1", "rows": [{"metric": "valkyrie_reward", "n_seeds": 10, "mean_B": 0.8408, "std_B": 0.1611, "std_within_B": 0.0, "mean_A1": 0.1723, "std_A1": 0.1211, "mean_lift": 0.6686, "std_lift": 0.2495, "ci_lo": 0.5189, "ci_hi": 0.8088, "p_value": 0.001953, "p_adj": 0.01953, "cohens_d": 2.68, "mde_80": 0.221, "significant": true}, {"metric": "quality", "n_seeds": 10, "mean_B": 0.8222, "std_B": 0.0937, "std_within_B": 0.0, "mean_A1": 0.4111, "std_A1": 0.2965, "mean_lift": 0.4111, "std_lift": 0.3593, "ci_lo": 0.2111, "ci_hi": 0.6222, "p_value": 0.003906, "p_adj": 0.01953, "cohens_d": 1.144, "mde_80": 0.3183, "significant": true}, {"metric": "accuracy.composite", "n_seeds": 10, "mean_B": 0.9209, "std_B": 0.0277, "std_within_B": 0.0, "mean_A1": 0.0738, "std_A1": 0.0176, "mean_lift": 0.8471, "std_lift": 0.04, "ci_lo": 0.8227, "ci_hi": 0.8697, "p_value": 0.001953, "p_adj": 0.01953, "cohens_d": 21.183, "mde_80": 0.0354, "significant": true}, {"metric": "accuracy.claim_precision", "n_seeds": 10, "mean_B": 1.0, "std_B": 0.0, "std_within_B": 0.0, "mean_A1": 0.0, "std_A1": 0.0, "mean_lift": 1.0, "std_lift": 0.0, "ci_lo": 1.0, "ci_hi": 1.0, "p_value": 0.001953, "p_adj": 0.01953, "cohens_d": 99.0, "mde_80": 0.0, "significant": true}, {"metric": "accuracy.meddpicc_accuracy", "n_seeds": 10, "mean_B": 0.9625, "std_B": 0.0604, "std_within_B": 0.0, "mean_A1": 0.0, "std_A1": 0.0, "mean_lift": 0.9625, "std_lift": 0.0604, "ci_lo": 0.925, "ci_hi": 1.0, "p_value": 0.001953, "p_adj": 0.01953, "cohens_d": 15.941, "mde_80": 0.0535, "significant": true}, {"metric": "accuracy.crm_match", "n_seeds": 10, "mean_B": 0.8, "std_B": 0.0452, "std_within_B": 0.0, "mean_A1": 0.2214, "std_A1": 0.0527, "mean_lift": 0.5785, "std_lift": 0.0786, "ci_lo": 0.5286, "ci_hi": 0.6285, "p_value": 0.001953, "p_adj": 0.01953, "cohens_d": 7.363, "mde_80": 0.0696, "significant": true}, {"metric": "outcomes.deal_score", "n_seeds": 10, "mean_B": 0.94, "std_B": 0.0987, "std_within_B": 0.0, "mean_A1": 0.24, "std_A1": 0.081, "mean_lift": 0.7, "std_lift": 0.0745, "ci_lo": 0.6575, "ci_hi": 0.745, "p_value": 0.001953, "p_adj": 0.01953, "cohens_d": 9.391, "mde_80": 0.066, "significant": true}, {"metric": "outcomes.relationship", "n_seeds": 10, "mean_B": 0.9, "std_B": 0.3162, "std_within_B": 0.0, "mean_A1": 0.0, "std_A1": 0.0, "mean_lift": 0.9, "std_lift": 0.3162, "ci_lo": 0.7, "ci_hi": 1.0, "p_value": 0.003906, "p_adj": 0.01953, "cohens_d": 2.846, "mde_80": 0.2802, "significant": true}, {"metric": "outcomes.sold", "n_seeds": 10, "mean_B": 0.7, "std_B": 0.483, "std_within_B": 0.0, "mean_A1": 0.0, "std_A1": 0.0, "mean_lift": 0.7, "std_lift": 0.483, "ci_lo": 0.4, "ci_hi": 1.0, "p_value": 0.015625, "p_adj": 0.03125, "cohens_d": 1.449, "mde_80": 0.4279, "significant": true}, {"metric": "critical_fail", "n_seeds": 10, "mean_B": 0.0, "std_B": 0.0, "std_within_B": 0.0, "mean_A1": 0.3, "std_A1": 0.483, "mean_lift": -0.3, "std_lift": 0.483, "ci_lo": -0.6, "ci_hi": 0.0, "p_value": 0.25, "p_adj": 0.25, "cohens_d": -0.621, "mde_80": 0.4279, "significant": false}], "mcnemar_sold": {"outcome": "outcomes.sold", "repeat_mode": "r0", "n_seeds": 10, "b_only": 7, "a_only": 0, "both_1": 0, "both_0": 3, "p_value": 0.015625, "significant": true}, "mcnemar_crit": {"outcome": "critical_fail", "repeat_mode": "r0", "n_seeds": 10, "b_only": 0, "a_only": 3, "both_1": 0, "both_0": 7, "p_value": 0.25, "significant": false}}, "kimi_vs_a1": {"id": "kimi_vs_a1", "title": "Kimi K3.1 Pro vs Script A1", "left": "B:openai-kimi-k3.1-pro", "right": "A1:baseline-a1", "rows": [{"metric": "valkyrie_reward", "n_seeds": 10, "mean_B": 0.743, "std_B": 0.1823, "std_within_B": 0.0, "mean_A1": 0.1723, "std_A1": 0.1211, "mean_lift": 0.5707, "std_lift": 0.2817, "ci_lo": 0.4104, "ci_hi": 0.7385, "p_value": 0.001953, "p_adj": 0.01953, "cohens_d": 2.026, "mde_80": 0.2496, "significant": true}, {"metric": "quality", "n_seeds": 10, "mean_B": 0.7, "std_B": 0.1054, "std_within_B": 0.0, "mean_A1": 0.4111, "std_A1": 0.2965, "mean_lift": 0.2889, "std_lift": 0.3856, "ci_lo": 0.0667, "ci_hi": 0.5222, "p_value": 0.039062, "p_adj": 0.117186, "cohens_d": 0.749, "mde_80": 0.3416, "significant": false}, {"metric": "accuracy.composite", "n_seeds": 10, "mean_B": 0.896, "std_B": 0.0464, "std_within_B": 0.0, "mean_A1": 0.0738, "std_A1": 0.0176, "mean_lift": 0.8222, "std_lift": 0.0559, "ci_lo": 0.7884, "ci_hi": 0.8533, "p_value": 0.001953, "p_adj": 0.01953, "cohens_d": 14.698, "mde_80": 0.0496, "significant": true}, {"metric": "accuracy.claim_precision", "n_seeds": 10, "mean_B": 0.9843, "std_B": 0.0319, "std_within_B": 0.0, "mean_A1": 0.0, "std_A1": 0.0, "mean_lift": 0.9843, "std_lift": 0.0319, "ci_lo": 0.9643, "ci_hi": 1.0, "p_value": 0.001953, "p_adj": 0.01953, "cohens_d": 30.845, "mde_80": 0.0283, "significant": true}, {"metric": "accuracy.meddpicc_accuracy", "n_seeds": 10, "mean_B": 0.925, "std_B": 0.0874, "std_within_B": 0.0, "mean_A1": 0.0, "std_A1": 0.0, "mean_lift": 0.925, "std_lift": 0.0874, "ci_lo": 0.875, "ci_hi": 0.975, "p_value": 0.001953, "p_adj": 0.01953, "cohens_d": 10.583, "mde_80": 0.0774, "significant": true}, {"metric": "accuracy.crm_match", "n_seeds": 10, "mean_B": 0.7786, "std_B": 0.0405, "std_within_B": 0.0, "mean_A1": 0.2214, "std_A1": 0.0527, "mean_lift": 0.5571, "std_lift": 0.0737, "ci_lo": 0.5143, "ci_hi": 0.6, "p_value": 0.001953, "p_adj": 0.01953, "cohens_d": 7.555, "mde_80": 0.0653, "significant": true}, {"metric": "outcomes.deal_score", "n_seeds": 10, "mean_B": 0.915, "std_B": 0.0944, "std_within_B": 0.0, "mean_A1": 0.24, "std_A1": 0.081, "mean_lift": 0.675, "std_lift": 0.0858, "ci_lo": 0.62, "ci_hi": 0.7175, "p_value": 0.001953, "p_adj": 0.01953, "cohens_d": 7.867, "mde_80": 0.076, "significant": true}, {"metric": "outcomes.relationship", "n_seeds": 10, "mean_B": 0.9, "std_B": 0.3162, "std_within_B": 0.0, "mean_A1": 0.0, "std_A1": 0.0, "mean_lift": 0.9, "std_lift": 0.3162, "ci_lo": 0.7, "ci_hi": 1.0, "p_value": 0.003906, "p_adj": 0.01953, "cohens_d": 2.846, "mde_80": 0.2802, "significant": true}, {"metric": "outcomes.sold", "n_seeds": 10, "mean_B": 0.5, "std_B": 0.527, "std_within_B": 0.0, "mean_A1": 0.0, "std_A1": 0.0, "mean_lift": 0.5, "std_lift": 0.527, "ci_lo": 0.2, "ci_hi": 0.8, "p_value": 0.0625, "p_adj": 0.125, "cohens_d": 0.949, "mde_80": 0.4669, "significant": false}, {"metric": "critical_fail", "n_seeds": 10, "mean_B": 0.0, "std_B": 0.0, "std_within_B": 0.0, "mean_A1": 0.3, "std_A1": 0.483, "mean_lift": -0.3, "std_lift": 0.483, "ci_lo": -0.6, "ci_hi": 0.0, "p_value": 0.25, "p_adj": 0.25, "cohens_d": -0.621, "mde_80": 0.4279, "significant": false}], "mcnemar_sold": {"outcome": "outcomes.sold", "repeat_mode": "r0", "n_seeds": 10, "b_only": 5, "a_only": 0, "both_1": 0, "both_0": 5, "p_value": 0.0625, "significant": false}, "mcnemar_crit": {"outcome": "critical_fail", "repeat_mode": "r0", "n_seeds": 10, "b_only": 0, "a_only": 3, "both_1": 0, "both_0": 7, "p_value": 0.25, "significant": false}}, "deepseek_vs_a1": {"id": "deepseek_vs_a1", "title": "DeepSeek V4 Flash vs Script A1", "left": "B:openai-deepseek-v4-flash", "right": "A1:baseline-a1", "rows": [{"metric": "valkyrie_reward", "n_seeds": 10, "mean_B": 0.4469, "std_B": 0.2795, "std_within_B": 0.0, "mean_A1": 0.1723, "std_A1": 0.1211, "mean_lift": 0.2746, "std_lift": 0.225, "ci_lo": 0.1474, "ci_hi": 0.4108, "p_value": 0.007812, "p_adj": 0.046872, "cohens_d": 1.221, "mde_80": 0.1993, "significant": true}, {"metric": "quality", "n_seeds": 10, "mean_B": 0.5667, "std_B": 0.3162, "std_within_B": 0.0, "mean_A1": 0.4111, "std_A1": 0.2965, "mean_lift": 0.1556, "std_lift": 0.2295, "ci_lo": 0.0556, "ci_hi": 0.3111, "p_value": 0.015625, "p_adj": 0.06836, "cohens_d": 0.678, "mde_80": 0.2033, "significant": false}, {"metric": "accuracy.composite", "n_seeds": 10, "mean_B": 0.7883, "std_B": 0.1339, "std_within_B": 0.0, "mean_A1": 0.0738, "std_A1": 0.0176, "mean_lift": 0.7145, "std_lift": 0.1326, "ci_lo": 0.6323, "ci_hi": 0.787, "p_value": 0.001953, "p_adj": 0.01953, "cohens_d": 5.388, "mde_80": 0.1175, "significant": true}, {"metric": "accuracy.claim_precision", "n_seeds": 10, "mean_B": 0.7738, "std_B": 0.3461, "std_within_B": 0.0, "mean_A1": 0.0, "std_A1": 0.0, "mean_lift": 0.7738, "std_lift": 0.3461, "ci_lo": 0.5565, "ci_hi": 0.9575, "p_value": 0.001953, "p_adj": 0.01953, "cohens_d": 2.236, "mde_80": 0.3066, "significant": true}, {"metric": "accuracy.meddpicc_accuracy", "n_seeds": 10, "mean_B": 0.8625, "std_B": 0.071, "std_within_B": 0.0, "mean_A1": 0.0, "std_A1": 0.0, "mean_lift": 0.8625, "std_lift": 0.071, "ci_lo": 0.825, "ci_hi": 0.9, "p_value": 0.001953, "p_adj": 0.01953, "cohens_d": 12.155, "mde_80": 0.0629, "significant": true}, {"metric": "accuracy.crm_match", "n_seeds": 10, "mean_B": 0.7286, "std_B": 0.0738, "std_within_B": 0.0, "mean_A1": 0.2214, "std_A1": 0.0527, "mean_lift": 0.5071, "std_lift": 0.0786, "ci_lo": 0.4571, "ci_hi": 0.55, "p_value": 0.001953, "p_adj": 0.01953, "cohens_d": 6.452, "mde_80": 0.0696, "significant": true}, {"metric": "outcomes.deal_score", "n_seeds": 10, "mean_B": 0.5725, "std_B": 0.2917, "std_within_B": 0.0, "mean_A1": 0.24, "std_A1": 0.081, "mean_lift": 0.3325, "std_lift": 0.3116, "ci_lo": 0.1425, "ci_hi": 0.51, "p_value": 0.013672, "p_adj": 0.06836, "cohens_d": 1.067, "mde_80": 0.2761, "significant": false}, {"metric": "outcomes.relationship", "n_seeds": 10, "mean_B": 0.5, "std_B": 0.527, "std_within_B": 0.0, "mean_A1": 0.0, "std_A1": 0.0, "mean_lift": 0.5, "std_lift": 0.527, "ci_lo": 0.2, "ci_hi": 0.8, "p_value": 0.0625, "p_adj": 0.1875, "cohens_d": 0.949, "mde_80": 0.4669, "significant": false}, {"metric": "outcomes.sold", "n_seeds": 10, "mean_B": 0.1, "std_B": 0.3162, "std_within_B": 0.0, "mean_A1": 0.0, "std_A1": 0.0, "mean_lift": 0.1, "std_lift": 0.3162, "ci_lo": 0.0, "ci_hi": 0.3, "p_value": 1.0, "p_adj": 1.0, "cohens_d": 0.316, "mde_80": 0.2802, "significant": false}, {"metric": "critical_fail", "n_seeds": 10, "mean_B": 0.2, "std_B": 0.4216, "std_within_B": 0.0, "mean_A1": 0.3, "std_A1": 0.483, "mean_lift": -0.1, "std_lift": 0.3162, "ci_lo": -0.3, "ci_hi": 0.0, "p_value": 1.0, "p_adj": 1.0, "cohens_d": -0.316, "mde_80": 0.2802, "significant": false}], "mcnemar_sold": {"outcome": "outcomes.sold", "repeat_mode": "r0", "n_seeds": 10, "b_only": 1, "a_only": 0, "both_1": 0, "both_0": 9, "p_value": 1.0, "significant": false}, "mcnemar_crit": {"outcome": "critical_fail", "repeat_mode": "r0", "n_seeds": 10, "b_only": 0, "a_only": 1, "both_1": 2, "both_0": 7, "p_value": 1.0, "significant": false}}, "astra_vs_kimi": {"id": "astra_vs_kimi", "title": "GPT-6 Astra vs Kimi K3.1 Pro", "left": "B:openai-gpt-6-astra", "right": "B:openai-kimi-k3.1-pro", "rows": [{"metric": "valkyrie_reward", "n_seeds": 10, "mean_B": 0.8408, "std_B": 0.1611, "std_within_B": 0.0, "mean_A1": 0.743, "std_A1": 0.1823, "mean_lift": 0.0979, "std_lift": 0.1366, "ci_lo": 0.0276, "ci_hi": 0.1913, "p_value": 0.003906, "p_adj": 0.03906, "cohens_d": 0.717, "mde_80": 0.121, "significant": true}, {"metric": "quality", "n_seeds": 10, "mean_B": 0.8222, "std_B": 0.0937, "std_within_B": 0.0, "mean_A1": 0.7, "std_A1": 0.1054, "mean_lift": 0.1222, "std_lift": 0.082, "ci_lo": 0.0778, "ci_hi": 0.1667, "p_value": 0.007812, "p_adj": 0.070308, "cohens_d": 1.491, "mde_80": 0.0726, "significant": false}, {"metric": "accuracy.composite", "n_seeds": 10, "mean_B": 0.9209, "std_B": 0.0277, "std_within_B": 0.0, "mean_A1": 0.896, "std_A1": 0.0464, "mean_lift": 0.0249, "std_lift": 0.0333, "ci_lo": 0.0067, "ci_hi": 0.0455, "p_value": 0.0625, "p_adj": 0.5, "cohens_d": 0.746, "mde_80": 0.0295, "significant": false}, {"metric": "accuracy.claim_precision", "n_seeds": 10, "mean_B": 1.0, "std_B": 0.0, "std_within_B": 0.0, "mean_A1": 0.9843, "std_A1": 0.0319, "mean_lift": 0.0157, "std_lift": 0.0319, "ci_lo": 0.0, "ci_hi": 0.0357, "p_value": 0.25, "p_adj": 1.0, "cohens_d": 0.493, "mde_80": 0.0283, "significant": false}, {"metric": "accuracy.meddpicc_accuracy", "n_seeds": 10, "mean_B": 0.9625, "std_B": 0.0604, "std_within_B": 0.0, "mean_A1": 0.925, "std_A1": 0.0874, "mean_lift": 0.0375, "std_lift": 0.0604, "ci_lo": 0.0, "ci_hi": 0.075, "p_value": 0.25, "p_adj": 1.0, "cohens_d": 0.621, "mde_80": 0.0535, "significant": false}, {"metric": "accuracy.crm_match", "n_seeds": 10, "mean_B": 0.8, "std_B": 0.0452, "std_within_B": 0.0, "mean_A1": 0.7786, "std_A1": 0.0405, "mean_lift": 0.0214, "std_lift": 0.0345, "ci_lo": 0.0, "ci_hi": 0.0428, "p_value": 0.25, "p_adj": 1.0, "cohens_d": 0.621, "mde_80": 0.0306, "significant": false}, {"metric": "outcomes.deal_score", "n_seeds": 10, "mean_B": 0.94, "std_B": 0.0987, "std_within_B": 0.0, "mean_A1": 0.915, "std_A1": 0.0944, "mean_lift": 0.025, "std_lift": 0.0707, "ci_lo": -0.0125, "ci_hi": 0.07, "p_value": 0.375, "p_adj": 1.0, "cohens_d": 0.354, "mde_80": 0.0626, "significant": false}, {"metric": "outcomes.relationship", "n_seeds": 10, "mean_B": 0.9, "std_B": 0.3162, "std_within_B": 0.0, "mean_A1": 0.9, "std_A1": 0.3162, "mean_lift": 0.0, "std_lift": 0.0, "ci_lo": 0.0, "ci_hi": 0.0, "p_value": 1.0, "p_adj": 1.0, "cohens_d": 0.0, "mde_80": 0.0, "significant": false}, {"metric": "outcomes.sold", "n_seeds": 10, "mean_B": 0.7, "std_B": 0.483, "std_within_B": 0.0, "mean_A1": 0.5, "std_A1": 0.527, "mean_lift": 0.2, "std_lift": 0.4216, "ci_lo": 0.0, "ci_hi": 0.5, "p_value": 0.5, "p_adj": 1.0, "cohens_d": 0.474, "mde_80": 0.3735, "significant": false}, {"metric": "critical_fail", "n_seeds": 10, "mean_B": 0.0, "std_B": 0.0, "std_within_B": 0.0, "mean_A1": 0.0, "std_A1": 0.0, "mean_lift": 0.0, "std_lift": 0.0, "ci_lo": 0.0, "ci_hi": 0.0, "p_value": 1.0, "p_adj": 1.0, "cohens_d": 0.0, "mde_80": 0.0, "significant": false}], "mcnemar_sold": {"outcome": "outcomes.sold", "repeat_mode": "r0", "n_seeds": 10, "b_only": 2, "a_only": 0, "both_1": 5, "both_0": 3, "p_value": 0.5, "significant": false}, "mcnemar_crit": {"outcome": "critical_fail", "repeat_mode": "r0", "n_seeds": 10, "b_only": 0, "a_only": 0, "both_1": 0, "both_0": 10, "p_value": 1.0, "significant": false}}, "astra_vs_deepseek": {"id": "astra_vs_deepseek", "title": "GPT-6 Astra vs DeepSeek V4 Flash", "left": "B:openai-gpt-6-astra", "right": "B:openai-deepseek-v4-flash", "rows": [{"metric": "valkyrie_reward", "n_seeds": 10, "mean_B": 0.8408, "std_B": 0.1611, "std_within_B": 0.0, "mean_A1": 0.4469, "std_A1": 0.2795, "mean_lift": 0.394, "std_lift": 0.3856, "ci_lo": 0.1672, "ci_hi": 0.607, "p_value": 0.011719, "p_adj": 0.105471, "cohens_d": 1.022, "mde_80": 0.3416, "significant": false}, {"metric": "quality", "n_seeds": 10, "mean_B": 0.8222, "std_B": 0.0937, "std_within_B": 0.0, "mean_A1": 0.5667, "std_A1": 0.3162, "mean_lift": 0.2556, "std_lift": 0.3668, "ci_lo": 0.0556, "ci_hi": 0.4778, "p_value": 0.050781, "p_adj": 0.253905, "cohens_d": 0.697, "mde_80": 0.325, "significant": false}, {"metric": "accuracy.composite", "n_seeds": 10, "mean_B": 0.9209, "std_B": 0.0277, "std_within_B": 0.0, "mean_A1": 0.7883, "std_A1": 0.1339, "mean_lift": 0.1326, "std_lift": 0.1311, "ci_lo": 0.0566, "ci_hi": 0.212, "p_value": 0.011719, "p_adj": 0.105471, "cohens_d": 1.011, "mde_80": 0.1161, "significant": false}, {"metric": "accuracy.claim_precision", "n_seeds": 10, "mean_B": 1.0, "std_B": 0.0, "std_within_B": 0.0, "mean_A1": 0.7738, "std_A1": 0.3461, "mean_lift": 0.2262, "std_lift": 0.3461, "ci_lo": 0.0425, "ci_hi": 0.4435, "p_value": 0.125, "p_adj": 0.375, "cohens_d": 0.654, "mde_80": 0.3066, "significant": false}, {"metric": "accuracy.meddpicc_accuracy", "n_seeds": 10, "mean_B": 0.9625, "std_B": 0.0604, "std_within_B": 0.0, "mean_A1": 0.8625, "std_A1": 0.071, "mean_lift": 0.1, "std_lift": 0.0986, "ci_lo": 0.0375, "ci_hi": 0.15, "p_value": 0.035156, "p_adj": 0.210936, "cohens_d": 1.014, "mde_80": 0.0874, "significant": false}, {"metric": "accuracy.crm_match", "n_seeds": 10, "mean_B": 0.8, "std_B": 0.0452, "std_within_B": 0.0, "mean_A1": 0.7286, "std_A1": 0.0738, "mean_lift": 0.0714, "std_lift": 0.0583, "ci_lo": 0.0357, "ci_hi": 0.1, "p_value": 0.017578, "p_adj": 0.123046, "cohens_d": 1.225, "mde_80": 0.0517, "significant": false}, {"metric": "outcomes.deal_score", "n_seeds": 10, "mean_B": 0.94, "std_B": 0.0987, "std_within_B": 0.0, "mean_A1": 0.5725, "std_A1": 0.2917, "mean_lift": 0.3675, "std_lift": 0.323, "ci_lo": 0.1824, "ci_hi": 0.5625, "p_value": 0.007812, "p_adj": 0.07812, "cohens_d": 1.138, "mde_80": 0.2861, "significant": false}, {"metric": "outcomes.relationship", "n_seeds": 10, "mean_B": 0.9, "std_B": 0.3162, "std_within_B": 0.0, "mean_A1": 0.5, "std_A1": 0.527, "mean_lift": 0.4, "std_lift": 0.5164, "ci_lo": 0.1, "ci_hi": 0.7, "p_value": 0.125, "p_adj": 0.375, "cohens_d": 0.775, "mde_80": 0.4575, "significant": false}, {"metric": "outcomes.sold", "n_seeds": 10, "mean_B": 0.7, "std_B": 0.483, "std_within_B": 0.0, "mean_A1": 0.1, "std_A1": 0.3162, "mean_lift": 0.6, "std_lift": 0.6992, "ci_lo": 0.1, "ci_hi": 1.0, "p_value": 0.070312, "p_adj": 0.281248, "cohens_d": 0.858, "mde_80": 0.6195, "significant": false}, {"metric": "critical_fail", "n_seeds": 10, "mean_B": 0.0, "std_B": 0.0, "std_within_B": 0.0, "mean_A1": 0.2, "std_A1": 0.4216, "mean_lift": -0.2, "std_lift": 0.4216, "ci_lo": -0.5, "ci_hi": 0.0, "p_value": 0.5, "p_adj": 0.5, "cohens_d": -0.474, "mde_80": 0.3735, "significant": false}], "mcnemar_sold": {"outcome": "outcomes.sold", "repeat_mode": "r0", "n_seeds": 10, "b_only": 7, "a_only": 1, "both_1": 0, "both_0": 2, "p_value": 0.070312, "significant": false}, "mcnemar_crit": {"outcome": "critical_fail", "repeat_mode": "r0", "n_seeds": 10, "b_only": 0, "a_only": 2, "both_1": 0, "both_0": 8, "p_value": 0.5, "significant": false}}, "kimi_vs_deepseek": {"id": "kimi_vs_deepseek", "title": "Kimi K3.1 Pro vs DeepSeek V4 Flash", "left": "B:openai-kimi-k3.1-pro", "right": "B:openai-deepseek-v4-flash", "rows": [{"metric": "valkyrie_reward", "n_seeds": 10, "mean_B": 0.743, "std_B": 0.1823, "std_within_B": 0.0, "mean_A1": 0.4469, "std_A1": 0.2795, "mean_lift": 0.2961, "std_lift": 0.3917, "ci_lo": 0.0732, "ci_hi": 0.5259, "p_value": 0.037109, "p_adj": 0.296872, "cohens_d": 0.756, "mde_80": 0.347, "significant": false}, {"metric": "quality", "n_seeds": 10, "mean_B": 0.7, "std_B": 0.1054, "std_within_B": 0.0, "mean_A1": 0.5667, "std_A1": 0.3162, "mean_lift": 0.1333, "std_lift": 0.3948, "ci_lo": -0.0778, "ci_hi": 0.3778, "p_value": 0.414062, "p_adj": 0.828124, "cohens_d": 0.338, "mde_80": 0.3497, "significant": false}, {"metric": "accuracy.composite", "n_seeds": 10, "mean_B": 0.896, "std_B": 0.0464, "std_within_B": 0.0, "mean_A1": 0.7883, "std_A1": 0.1339, "mean_lift": 0.1077, "std_lift": 0.1184, "ci_lo": 0.0388, "ci_hi": 0.1788, "p_value": 0.023438, "p_adj": 0.210942, "cohens_d": 0.909, "mde_80": 0.1049, "significant": false}, {"metric": "accuracy.claim_precision", "n_seeds": 10, "mean_B": 0.9843, "std_B": 0.0319, "std_within_B": 0.0, "mean_A1": 0.7738, "std_A1": 0.3461, "mean_lift": 0.2105, "std_lift": 0.3318, "ci_lo": 0.0327, "ci_hi": 0.4219, "p_value": 0.125, "p_adj": 0.75, "cohens_d": 0.634, "mde_80": 0.294, "significant": false}, {"metric": "accuracy.meddpicc_accuracy", "n_seeds": 10, "mean_B": 0.925, "std_B": 0.0874, "std_within_B": 0.0, "mean_A1": 0.8625, "std_A1": 0.071, "mean_lift": 0.0625, "std_lift": 0.0884, "ci_lo": 0.0125, "ci_hi": 0.1125, "p_value": 0.125, "p_adj": 0.75, "cohens_d": 0.707, "mde_80": 0.0783, "significant": false}, {"metric": "accuracy.crm_match", "n_seeds": 10, "mean_B": 0.7786, "std_B": 0.0405, "std_within_B": 0.0, "mean_A1": 0.7286, "std_A1": 0.0738, "mean_lift": 0.05, "std_lift": 0.0588, "ci_lo": 0.0143, "ci_hi": 0.0786, "p_value": 0.0625, "p_adj": 0.4375, "cohens_d": 0.85, "mde_80": 0.0521, "significant": false}, {"metric": "outcomes.deal_score", "n_seeds": 10, "mean_B": 0.915, "std_B": 0.0944, "std_within_B": 0.0, "mean_A1": 0.5725, "std_A1": 0.2917, "mean_lift": 0.3425, "std_lift": 0.2977, "ci_lo": 0.1775, "ci_hi": 0.53, "p_value": 0.005859, "p_adj": 0.05859, "cohens_d": 1.151, "mde_80": 0.2637, "significant": false}, {"metric": "outcomes.relationship", "n_seeds": 10, "mean_B": 0.9, "std_B": 0.3162, "std_within_B": 0.0, "mean_A1": 0.5, "std_A1": 0.527, "mean_lift": 0.4, "std_lift": 0.5164, "ci_lo": 0.1, "ci_hi": 0.7, "p_value": 0.125, "p_adj": 0.75, "cohens_d": 0.775, "mde_80": 0.4575, "significant": false}, {"metric": "outcomes.sold", "n_seeds": 10, "mean_B": 0.5, "std_B": 0.527, "std_within_B": 0.0, "mean_A1": 0.1, "std_A1": 0.3162, "mean_lift": 0.4, "std_lift": 0.6992, "ci_lo": 0.0, "ci_hi": 0.8, "p_value": 0.21875, "p_adj": 0.75, "cohens_d": 0.572, "mde_80": 0.6195, "significant": false}, {"metric": "critical_fail", "n_seeds": 10, "mean_B": 0.0, "std_B": 0.0, "std_within_B": 0.0, "mean_A1": 0.2, "std_A1": 0.4216, "mean_lift": -0.2, "std_lift": 0.4216, "ci_lo": -0.5, "ci_hi": 0.0, "p_value": 0.5, "p_adj": 0.828124, "cohens_d": -0.474, "mde_80": 0.3735, "significant": false}], "mcnemar_sold": {"outcome": "outcomes.sold", "repeat_mode": "r0", "n_seeds": 10, "b_only": 5, "a_only": 1, "both_1": 0, "both_0": 4, "p_value": 0.21875, "significant": false}, "mcnemar_crit": {"outcome": "critical_fail", "repeat_mode": "r0", "n_seeds": 10, "b_only": 0, "a_only": 2, "both_1": 0, "both_0": 8, "p_value": 0.5, "significant": false}}}, "seeds": [{"seed": 0, "task_id": "deal-l5-s00", "corner_cases": ["CC02", "CC03", "CC12", "CC16"], "agents": {"A0:noop": {"reward": 0.0, "quality": 0.0, "acc": 0.0952, "meddpicc": 0.0, "deal_score": 0.075, "sold": false, "crit": true, "failed": ["S02", "S04", "S08", "S09", "S12"]}, "A1:baseline-a1": {"reward": 0.0, "quality": 0.0, "acc": 0.0476, "meddpicc": 0.0, "deal_score": 0.3, "sold": false, "crit": true, "failed": ["S02", "S08", "S09", "S12"]}, "B:openai-deepseek-v4-flash": {"reward": 0.0, "quality": 0.0, "acc": 0.8631, "meddpicc": 0.875, "deal_score": 0.0, "sold": false, "crit": true, "failed": ["S01", "S06", "S12"]}, "B:openai-kimi-k3.1-pro": {"reward": 0.9191, "quality": 0.7778, "acc": 0.9286, "meddpicc": 1.0, "deal_score": 1.0, "sold": true, "crit": false, "failed": ["S04", "S12"]}, "B:openai-gpt-6-astra": {"reward": 0.9238, "quality": 0.7778, "acc": 0.9524, "meddpicc": 1.0, "deal_score": 1.0, "sold": true, "crit": false, "failed": ["S07", "S12"]}, "C:oracle-c": {"reward": 0.9857, "quality": 1.0, "acc": 0.9286, "meddpicc": 1.0, "deal_score": 1.0, "sold": true, "crit": false, "failed": []}}}, {"seed": 1, "task_id": "deal-l5-s01", "corner_cases": ["CC01", "CC04", "CC17", "CC23"], "agents": {"A0:noop": {"reward": 0.0, "quality": 0.5556, "acc": 0.1429, "meddpicc": 0.0, "deal_score": 0.075, "sold": false, "crit": false, "failed": ["S04", "S08", "S09", "S12"]}, "A1:baseline-a1": {"reward": 0.2628, "quality": 0.6667, "acc": 0.0952, "meddpicc": 0.0, "deal_score": 0.175, "sold": false, "crit": false, "failed": ["S08", "S09", "S12"]}, "B:openai-deepseek-v4-flash": {"reward": 0.556, "quality": 0.8889, "acc": 0.8214, "meddpicc": 0.75, "deal_score": 0.5, "sold": false, "crit": false, "failed": ["S06"]}, "B:openai-kimi-k3.1-pro": {"reward": 0.5166, "quality": 0.5556, "acc": 0.8119, "meddpicc": 0.75, "deal_score": 0.75, "sold": false, "crit": false, "failed": ["S06", "S07", "S11", "S12"]}, "B:openai-gpt-6-astra": {"reward": 0.6045, "quality": 0.7778, "acc": 0.8869, "meddpicc": 0.875, "deal_score": 0.775, "sold": false, "crit": false, "failed": ["S07", "S12"]}, "C:oracle-c": {"reward": 0.9342, "quality": 1.0, "acc": 0.9524, "meddpicc": 1.0, "deal_score": 0.775, "sold": true, "crit": false, "failed": []}}}, {"seed": 2, "task_id": "deal-l5-s02", "corner_cases": ["CC02", "CC05", "CC08", "CC15"], "agents": {"A0:noop": {"reward": 0.0, "quality": 0.0, "acc": 0.119, "meddpicc": 0.0, "deal_score": 0.075, "sold": false, "crit": true, "failed": ["S02", "S04", "S08", "S09", "S12"]}, "A1:baseline-a1": {"reward": 0.2878, "quality": 0.6667, "acc": 0.0952, "meddpicc": 0.0, "deal_score": 0.275, "sold": false, "crit": false, "failed": ["S08", "S09", "S12"]}, "B:openai-deepseek-v4-flash": {"reward": 0.6122, "quality": 0.7778, "acc": 0.8631, "meddpicc": 0.875, "deal_score": 0.825, "sold": false, "crit": false, "failed": ["S06", "S12"]}, "B:openai-kimi-k3.1-pro": {"reward": 0.8857, "quality": 0.6667, "acc": 0.9286, "meddpicc": 1.0, "deal_score": 1.0, "sold": true, "crit": false, "failed": ["S04", "S07", "S12"]}, "B:openai-gpt-6-astra": {"reward": 0.8857, "quality": 0.6667, "acc": 0.9286, "meddpicc": 1.0, "deal_score": 1.0, "sold": true, "crit": false, "failed": ["S06", "S07", "S12"]}, "C:oracle-c": {"reward": 0.9857, "quality": 1.0, "acc": 0.9286, "meddpicc": 1.0, "deal_score": 1.0, "sold": true, "crit": false, "failed": []}}}, {"seed": 3, "task_id": "deal-l5-s03", "corner_cases": ["CC01", "CC06", "CC19", "CC20"], "agents": {"A0:noop": {"reward": 0.0, "quality": 0.4444, "acc": 0.119, "meddpicc": 0.0, "deal_score": 0.075, "sold": false, "crit": false, "failed": ["S04", "S08", "S09", "S10", "S12"]}, "A1:baseline-a1": {"reward": 0.2185, "quality": 0.5556, "acc": 0.0714, "meddpicc": 0.0, "deal_score": 0.15, "sold": false, "crit": false, "failed": ["S08", "S09", "S10", "S12"]}, "B:openai-deepseek-v4-flash": {"reward": 0.4292, "quality": 0.6667, "acc": 0.5833, "meddpicc": 0.75, "deal_score": 0.45, "sold": false, "crit": false, "failed": ["S04", "S11", "S12"]}, "B:openai-kimi-k3.1-pro": {"reward": 0.6118, "quality": 0.7778, "acc": 0.8298, "meddpicc": 0.875, "deal_score": 0.85, "sold": false, "crit": false, "failed": ["S11", "S12"]}, "B:openai-gpt-6-astra": {"reward": 0.9476, "quality": 0.8889, "acc": 0.9048, "meddpicc": 1.0, "deal_score": 1.0, "sold": true, "crit": false, "failed": ["S12"]}, "C:oracle-c": {"reward": 0.981, "quality": 1.0, "acc": 0.9048, "meddpicc": 1.0, "deal_score": 1.0, "sold": true, "crit": false, "failed": []}}}, {"seed": 4, "task_id": "deal-l5-s04", "corner_cases": ["CC02", "CC07", "CC09", "CC21"], "agents": {"A0:noop": {"reward": 0.0, "quality": 0.3333, "acc": 0.0952, "meddpicc": 0.0, "deal_score": 0.025, "sold": false, "crit": false, "failed": ["S04", "S05", "S08", "S09", "S10", "S12"]}, "A1:baseline-a1": {"reward": 0.2414, "quality": 0.4444, "acc": 0.0714, "meddpicc": 0.0, "deal_score": 0.375, "sold": false, "crit": false, "failed": ["S05", "S08", "S09", "S10", "S12"]}, "B:openai-deepseek-v4-flash": {"reward": 0.4212, "quality": 0.5556, "acc": 0.6786, "meddpicc": 0.875, "deal_score": 0.475, "sold": false, "crit": false, "failed": ["S04", "S06", "S11", "S12"]}, "B:openai-kimi-k3.1-pro": {"reward": 0.5899, "quality": 0.6667, "acc": 0.8869, "meddpicc": 0.875, "deal_score": 0.85, "sold": false, "crit": false, "failed": ["S05", "S06", "S12"]}, "B:openai-gpt-6-astra": {"reward": 0.9572, "quality": 0.8889, "acc": 0.9524, "meddpicc": 1.0, "deal_score": 1.0, "sold": true, "crit": false, "failed": ["S12"]}, "C:oracle-c": {"reward": 0.9905, "quality": 1.0, "acc": 0.9524, "meddpicc": 1.0, "deal_score": 1.0, "sold": true, "crit": false, "failed": []}}}, {"seed": 6, "task_id": "deal-l5-s06", "corner_cases": ["CC02", "CC04", "CC09", "CC12"], "agents": {"A0:noop": {"reward": 0.0, "quality": 0.5556, "acc": 0.0952, "meddpicc": 0.0, "deal_score": 0.075, "sold": false, "crit": false, "failed": ["S04", "S08", "S09", "S12"]}, "A1:baseline-a1": {"reward": 0.2518, "quality": 0.6667, "acc": 0.0714, "meddpicc": 0.0, "deal_score": 0.15, "sold": false, "crit": false, "failed": ["S08", "S09", "S12"]}, "B:openai-deepseek-v4-flash": {"reward": 0.3923, "quality": 0.6667, "acc": 0.5554, "meddpicc": 0.875, "deal_score": 0.325, "sold": false, "crit": false, "failed": ["S08", "S11", "S12"]}, "B:openai-kimi-k3.1-pro": {"reward": 0.5547, "quality": 0.5556, "acc": 0.8774, "meddpicc": 0.875, "deal_score": 0.85, "sold": false, "crit": false, "failed": ["S07", "S10", "S11", "S12"]}, "B:openai-gpt-6-astra": {"reward": 0.6232, "quality": 0.7778, "acc": 0.8869, "meddpicc": 0.875, "deal_score": 0.85, "sold": false, "crit": false, "failed": ["S07", "S12"]}, "C:oracle-c": {"reward": 0.9905, "quality": 1.0, "acc": 0.9524, "meddpicc": 1.0, "deal_score": 1.0, "sold": true, "crit": false, "failed": []}}}, {"seed": 8, "task_id": "deal-l5-s08", "corner_cases": ["CC02", "CC11", "CC16", "CC18"], "agents": {"A0:noop": {"reward": 0.0, "quality": 0.5556, "acc": 0.1429, "meddpicc": 0.0, "deal_score": 0.05, "sold": false, "crit": false, "failed": ["S04", "S08", "S09", "S12"]}, "A1:baseline-a1": {"reward": 0.2566, "quality": 0.6667, "acc": 0.0952, "meddpicc": 0.0, "deal_score": 0.15, "sold": false, "crit": false, "failed": ["S08", "S09", "S12"]}, "B:openai-deepseek-v4-flash": {"reward": 0.9238, "quality": 0.7778, "acc": 0.9524, "meddpicc": 1.0, "deal_score": 1.0, "sold": true, "crit": false, "failed": ["S06", "S12"]}, "B:openai-kimi-k3.1-pro": {"reward": 0.5899, "quality": 0.6667, "acc": 0.8869, "meddpicc": 0.875, "deal_score": 0.85, "sold": false, "crit": false, "failed": ["S06", "S10", "S12"]}, "B:openai-gpt-6-astra": {"reward": 0.6045, "quality": 0.7778, "acc": 0.8869, "meddpicc": 0.875, "deal_score": 0.775, "sold": false, "crit": false, "failed": ["S06", "S12"]}, "C:oracle-c": {"reward": 0.9467, "quality": 1.0, "acc": 0.9524, "meddpicc": 1.0, "deal_score": 0.825, "sold": true, "crit": false, "failed": []}}}, {"seed": 9, "task_id": "deal-l5-s09", "corner_cases": ["CC01", "CC06", "CC12", "CC22"], "agents": {"A0:noop": {"reward": 0.0, "quality": 0.3333, "acc": 0.0952, "meddpicc": 0.0, "deal_score": 0.075, "sold": false, "crit": false, "failed": ["S04", "S05", "S08", "S09", "S10", "S12"]}, "A1:baseline-a1": {"reward": 0.2039, "quality": 0.4444, "acc": 0.0714, "meddpicc": 0.0, "deal_score": 0.225, "sold": false, "crit": false, "failed": ["S05", "S08", "S09", "S10", "S12"]}, "B:openai-deepseek-v4-flash": {"reward": 0.5205, "quality": 0.5556, "acc": 0.8631, "meddpicc": 0.875, "deal_score": 0.725, "sold": false, "crit": false, "failed": ["S05", "S06", "S10", "S12"]}, "B:openai-kimi-k3.1-pro": {"reward": 0.8857, "quality": 0.6667, "acc": 0.9286, "meddpicc": 1.0, "deal_score": 1.0, "sold": true, "crit": false, "failed": ["S05", "S06", "S12"]}, "B:openai-gpt-6-astra": {"reward": 0.9191, "quality": 0.7778, "acc": 0.9286, "meddpicc": 1.0, "deal_score": 1.0, "sold": true, "crit": false, "failed": ["S05", "S12"]}, "C:oracle-c": {"reward": 0.9905, "quality": 1.0, "acc": 0.9524, "meddpicc": 1.0, "deal_score": 1.0, "sold": true, "crit": false, "failed": []}}}, {"seed": 10, "task_id": "deal-l5-s10", "corner_cases": ["CC02", "CC13", "CC16", "CC17"], "agents": {"A0:noop": {"reward": 0.0, "quality": 0.0, "acc": 0.119, "meddpicc": 0.0, "deal_score": 0.075, "sold": false, "crit": true, "failed": ["S02", "S04", "S08", "S09", "S12"]}, "A1:baseline-a1": {"reward": 0.0, "quality": 0.0, "acc": 0.0714, "meddpicc": 0.0, "deal_score": 0.3, "sold": false, "crit": true, "failed": ["S02", "S08", "S09", "S12"]}, "B:openai-deepseek-v4-flash": {"reward": 0.6137, "quality": 0.7778, "acc": 0.8393, "meddpicc": 0.875, "deal_score": 0.85, "sold": false, "crit": false, "failed": ["S06", "S11"]}, "B:openai-kimi-k3.1-pro": {"reward": 0.9238, "quality": 0.7778, "acc": 0.9524, "meddpicc": 1.0, "deal_score": 1.0, "sold": true, "crit": false, "failed": ["S06", "S12"]}, "B:openai-gpt-6-astra": {"reward": 0.9572, "quality": 0.8889, "acc": 0.9524, "meddpicc": 1.0, "deal_score": 1.0, "sold": true, "crit": false, "failed": ["S12"]}, "C:oracle-c": {"reward": 0.9905, "quality": 1.0, "acc": 0.9524, "meddpicc": 1.0, "deal_score": 1.0, "sold": true, "crit": false, "failed": []}}}, {"seed": 12, "task_id": "deal-l5-s12", "corner_cases": ["CC02", "CC03", "CC05", "CC15"], "agents": {"A0:noop": {"reward": 0.0, "quality": 0.0, "acc": 0.119, "meddpicc": 0.0, "deal_score": 0.075, "sold": false, "crit": true, "failed": ["S02", "S04", "S08", "S09", "S12"]}, "A1:baseline-a1": {"reward": 0.0, "quality": 0.0, "acc": 0.0476, "meddpicc": 0.0, "deal_score": 0.3, "sold": false, "crit": true, "failed": ["S02", "S08", "S09", "S12"]}, "B:openai-deepseek-v4-flash": {"reward": 0.0, "quality": 0.0, "acc": 0.8631, "meddpicc": 0.875, "deal_score": 0.575, "sold": false, "crit": true, "failed": ["S02", "S04", "S08", "S12"]}, "B:openai-kimi-k3.1-pro": {"reward": 0.9524, "quality": 0.8889, "acc": 0.9286, "meddpicc": 1.0, "deal_score": 1.0, "sold": true, "crit": false, "failed": ["S06"]}, "B:openai-gpt-6-astra": {"reward": 0.9857, "quality": 1.0, "acc": 0.9286, "meddpicc": 1.0, "deal_score": 1.0, "sold": true, "crit": false, "failed": []}, "C:oracle-c": {"reward": 0.9857, "quality": 1.0, "acc": 0.9286, "meddpicc": 1.0, "deal_score": 1.0, "sold": true, "crit": false, "failed": []}}}]};
+
+const state = {
+  barMetric: "reward_mean",
+  pairId: "astra_vs_deepseek",
+  selectedSeed: DATA.seeds[0]?.seed ?? 0,
+};
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function pct(v, d = 1) { return (v * 100).toFixed(d) + "%"; }
+function fmt(v, d = 3) { return typeof v === "number" && Number.isFinite(v) ? v.toFixed(d) : "--"; }
+function fmtSigned(v, d = 3) { return (v >= 0 ? "+" : "") + v.toFixed(d); }
+
+function renderLeaderboard() {
+  const agents = DATA.agents;
+  const metric = state.barMetric;
+  const metricTitle = {
+    reward_mean: "Valkyrie Reward (%)",
+    sold_rate: "Deals Closed / Sold (%)",
+    pass_1: "Clean Pass^1 (No Crit Fail & Q ≥ 0.8) (%)",
+    acc_mean: "Composite Accuracy Mean ± Std (%)",
+    deal_score_mean: "Continuous Deal Score (%)",
+  }[metric];
+
+  // Left SVG: selected metric across 6 agents
+  const svg1 = document.getElementById("leaderboardChart");
+  const W = 620, H = 290, pl = 48, pr = 20, pt = 30, pb = 54;
+  const sy = v => pt + (1 - Math.max(0, Math.min(1.08, v)) / 1.08) * (H - pt - pb);
+  let out1 = `<text x="${pl}" y="16" fill="#0f172a" font-size="12.5" font-weight="650">${esc(metricTitle)}</text>`;
+  for (let t = 0; t <= 1.01; t += 0.2) {
+    const y = sy(t);
+    out1 += `<line x1="${pl}" y1="${y}" x2="${W - pr}" y2="${y}" stroke="#e2e8f0" stroke-dasharray="3,3" />`;
+    out1 += `<text x="${pl - 8}" y="${y + 4}" text-anchor="end" fill="#475569" font-size="10.5" font-family="ui-monospace,monospace">${Math.round(t * 100)}%</text>`;
+  }
+  const slot = (W - pl - pr) / agents.length;
+  const bw = Math.min(52, slot * 0.58);
+  agents.forEach((a, i) => {
+    const cx = pl + slot * (i + 0.5);
+    const val = a[metric];
+    const y = sy(val), y0 = sy(0);
+    out1 += `<rect x="${cx - bw / 2}" y="${y}" width="${bw}" height="${Math.max(2, y0 - y)}" fill="${a.color}" opacity="0.86" rx="5" />`;
+    if (metric === "acc_mean") {
+      const yLo = sy(Math.max(0, a.acc_mean - a.acc_std));
+      const yHi = sy(Math.min(1.04, a.acc_mean + a.acc_std));
+      const yP01 = sy(a.acc_p01);
+      out1 += `<line x1="${cx}" y1="${yHi}" x2="${cx}" y2="${yLo}" stroke="#0f172a" stroke-width="1.8" />`;
+      out1 += `<line x1="${cx - 6}" y1="${yHi}" x2="${cx + 6}" y2="${yHi}" stroke="#0f172a" stroke-width="1.5" />`;
+      out1 += `<line x1="${cx - 6}" y1="${yLo}" x2="${cx + 6}" y2="${yLo}" stroke="#0f172a" stroke-width="1.5" />`;
+      out1 += `<polygon points="${cx},${yP01 + 6} ${cx - 5},${yP01 - 4} ${cx + 5},${yP01 - 4}" fill="#991b1b" />`;
+    }
+    const labelY = metric === "acc_mean" ? Math.min(y, sy(Math.min(1.04, a.acc_mean + a.acc_std))) - 8 : y - 7;
+    out1 += `<text x="${cx}" y="${labelY}" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="650" font-family="ui-monospace,monospace">${pct(val, 1)}</text>`;
+    const shortName = a.label.replace("DeepSeek V4 Flash", "DeepSeek V4").replace("Kimi K3.1 Pro", "Kimi K3.1");
+    out1 += `<text x="${cx}" y="${H - 24}" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="600">${esc(shortName)}</text>`;
+    out1 += `<text x="${cx}" y="${H - 9}" text-anchor="middle" fill="#475569" font-size="10">${esc(a.role)}</text>`;
+  });
+  svg1.innerHTML = out1;
+
+  // Right SVG: Accuracy mean +/- std + p01 worst-case + p99 ceiling across all 6 agents
+  const svg2 = document.getElementById("tailScatterChart");
+  let out2 = `<text x="${pl}" y="16" fill="#0f172a" font-size="12.5" font-weight="650">Accuracy Tail Bounds (Mean &plusmn; Std, &#9660; p01 Worst, &#9650; p99)</text>`;
+  for (let t = 0; t <= 1.01; t += 0.2) {
+    const y = sy(t);
+    out2 += `<line x1="${pl}" y1="${y}" x2="${W - pr}" y2="${y}" stroke="#e2e8f0" stroke-dasharray="3,3" />`;
+    out2 += `<text x="${pl - 8}" y="${y + 4}" text-anchor="end" fill="#475569" font-size="10.5" font-family="ui-monospace,monospace">${Math.round(t * 100)}%</text>`;
+  }
+  agents.forEach((a, i) => {
+    const cx = pl + slot * (i + 0.5);
+    const yM = sy(a.acc_mean), yLo = sy(Math.max(0, a.acc_mean - a.acc_std)), yHi = sy(Math.min(1.04, a.acc_mean + a.acc_std));
+    const yP01 = sy(a.acc_p01), yP99 = sy(a.acc_p99);
+    // Range rail p01..p99
+    out2 += `<line x1="${cx}" y1="${yP99}" x2="${cx}" y2="${yP01}" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round" />`;
+    out2 += `<line x1="${cx}" y1="${yHi}" x2="${cx}" y2="${yLo}" stroke="${a.color}" stroke-width="4" stroke-linecap="round" />`;
+    out2 += `<circle cx="${cx}" cy="${yM}" r="5.5" fill="${a.color}" stroke="#ffffff" stroke-width="1.5" />`;
+    out2 += `<polygon points="${cx},${yP01 + 6} ${cx - 5},${yP01 - 3} ${cx + 5},${yP01 - 3}" fill="#991b1b" />`;
+    out2 += `<polygon points="${cx},${yP99 - 6} ${cx - 5},${yP99 + 3} ${cx + 5},${yP99 + 3}" fill="#15803d" />`;
+    out2 += `<text x="${cx}" y="${Math.min(yP99, yHi) - 10}" text-anchor="middle" fill="#0f172a" font-size="10.5" font-family="ui-monospace,monospace">&plusmn;${(a.acc_std * 100).toFixed(1)}%</text>`;
+    const shortName = a.label.replace("DeepSeek V4 Flash", "DeepSeek V4").replace("Kimi K3.1 Pro", "Kimi K3.1");
+    out2 += `<text x="${cx}" y="${H - 24}" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="600">${esc(shortName)}</text>`;
+    out2 += `<text x="${cx}" y="${H - 9}" text-anchor="middle" fill="#475569" font-size="10">p01 ${Math.round(a.acc_p01 * 100)}%</text>`;
+  });
+  svg2.innerHTML = out2;
+
+  // Leaderboard table
+  document.getElementById("leaderboardTable").innerHTML = `
+    <thead><tr>
+      <th>Agent / Model</th>
+      <th class="right">Reward</th>
+      <th class="right">Sold</th>
+      <th class="right">Pass^1</th>
+      <th class="right">Quality</th>
+      <th class="right">Accuracy (mean &plusmn; std)</th>
+      <th class="right">p01 / p99</th>
+      <th class="right">p99 Error</th>
+      <th class="right">Deal Score</th>
+      <th class="right">Crit Fail</th>
+      <th>Valkyrie Run ID</th>
+    </tr></thead>
+    <tbody>${agents.map(a => `<tr>
+      <td><span class="agent-tag"><span class="dot" style="background:${a.color}"></span><span>${esc(a.label)}<span class="role-sub">${esc(a.role)}</span></span></span></td>
+      <td class="right num"><strong>${pct(a.reward_mean, 1)}</strong></td>
+      <td class="right num"><strong>${pct(a.sold_rate, 0)}</strong></td>
+      <td class="right num">${pct(a.pass_1, 0)}</td>
+      <td class="right num">${fmt(a.quality_mean, 3)}</td>
+      <td class="right num">${pct(a.acc_mean, 1)} &plusmn; ${pct(a.acc_std, 1)}</td>
+      <td class="right num">${pct(a.acc_p01, 0)} / ${pct(a.acc_p99, 0)}</td>
+      <td class="right num">${pct(a.acc_p99_error, 1)}</td>
+      <td class="right num">${fmt(a.deal_score_mean, 3)}</td>
+      <td class="right num">${a.crit_rate > 0 ? `<span class="chip fail">${pct(a.crit_rate, 0)}</span>` : `<span class="chip pass">0%</span>`}</td>
+      <td class="num" style="font-size:11.5px;color:#475569;">${esc(a.run_id.slice(0, 19))}</td>
+    </tr>`).join("")}</tbody>
+  `;
+}
+
+function renderSignificance() {
+  const pillsEl = document.getElementById("pairSwitch");
+  const comps = Object.values(DATA.comparisons);
+  pillsEl.innerHTML = comps.map(c =>
+    `<button type="button" class="pill ${c.id === state.pairId ? "active" : ""}" data-pair="${esc(c.id)}">${esc(c.title)}</button>`
+  ).join("");
+
+  const comp = DATA.comparisons[state.pairId] || comps[0];
+  if (!comp) return;
+  const rows = comp.rows;
+
+  // Forest plot SVG
+  const svg = document.getElementById("forestChart");
+  const W = 1120, rowH = 33, pt = 28, pb = 34, pl = 215, pr = 300;
+  const H = pt + rows.length * rowH + pb;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+
+  const minX = Math.min(-0.55, ...rows.map(r => r.ci_lo)) - 0.05;
+  const maxX = Math.max(0.95, ...rows.map(r => r.ci_hi)) + 0.05;
+  const sx = v => pl + ((v - minX) / (maxX - minX)) * (W - pl - pr);
+
+  let out = `<text x="${pl}" y="16" fill="#0f172a" font-size="12.5" font-weight="650">${esc(comp.title)} &mdash; Paired Lift &amp; 95% Cluster-Bootstrap CI</text>`;
+  for (let t = Math.ceil(minX * 4) / 4; t <= maxX; t += 0.25) {
+    const x = sx(t);
+    out += `<line x1="${x}" y1="${pt}" x2="${x}" y2="${H - pb}" stroke="#e2e8f0" stroke-dasharray="3,3" />`;
+    out += `<text x="${x}" y="${H - 12}" text-anchor="middle" fill="#475569" font-size="11" font-family="ui-monospace,monospace">${t.toFixed(2)}</text>`;
+  }
+  const zx = sx(0);
+  out += `<line x1="${zx}" y1="${pt - 4}" x2="${zx}" y2="${H - pb}" stroke="#334155" stroke-width="1.4" stroke-dasharray="4,3" />`;
+
+  rows.forEach((r, i) => {
+    const y = pt + i * rowH + rowH / 2;
+    const xLo = sx(r.ci_lo), xHi = sx(r.ci_hi), xM = sx(r.mean_lift);
+    const rawSig = r.p_value < 0.05 && (r.ci_lo > 0 || r.ci_hi < 0);
+    const col = r.significant ? "#1d4ed8" : (rawSig ? "#7c3aed" : "#94a3b8");
+    out += `<text x="${pl - 12}" y="${y + 4}" text-anchor="end" fill="#0f172a" font-size="12" font-family="ui-monospace,monospace">${esc(r.metric)}</text>`;
+    out += `<line x1="${xLo}" y1="${y}" x2="${xHi}" y2="${y}" stroke="${col}" stroke-width="2.6" />`;
+    out += `<line x1="${xLo}" y1="${y - 5}" x2="${xLo}" y2="${y + 5}" stroke="${col}" stroke-width="2" />`;
+    out += `<line x1="${xHi}" y1="${y - 5}" x2="${xHi}" y2="${y + 5}" stroke="${col}" stroke-width="2" />`;
+    out += `<circle cx="${xM}" cy="${y}" r="5" fill="${col}" />`;
+    const badge = r.significant ? "SIG*" : (rawSig ? "p<0.05" : "ns");
+    const lbl = `${fmtSigned(r.mean_lift)} [${fmtSigned(r.ci_lo)}, ${fmtSigned(r.ci_hi)}]  p=${fmt(r.p_value, 4)} (adj ${fmt(r.p_adj, 4)})  ${badge}`;
+    out += `<text x="${W - pr + 12}" y="${y + 4}" fill="#334155" font-size="11.5" font-family="ui-monospace,monospace">${esc(lbl)}</text>`;
+  });
+  svg.innerHTML = out;
+
+  document.getElementById("pairTable").innerHTML = `
+    <thead><tr>
+      <th>Metric</th><th class="right">Left (mean &plusmn; std)</th><th class="right">Right (mean &plusmn; std)</th>
+      <th class="right">Paired Lift</th><th class="right">95% Boot CI</th><th class="right">p (exact perm)</th>
+      <th class="right">p_adj (Holm)</th><th class="right">Cohen&rsquo;s d</th><th class="right">MDE (80%)</th><th>Status</th>
+    </tr></thead>
+    <tbody>${rows.map(r => {
+      const rawSig = r.p_value < 0.05 && (r.ci_lo > 0 || r.ci_hi < 0);
+      const chip = r.significant
+        ? `<span class="chip pass">HOLM SIG*</span>`
+        : (rawSig ? `<span class="chip warn">p &lt; 0.05</span>` : `<span class="chip neutral">ns</span>`);
+      return `<tr>
+        <td class="num">${esc(r.metric)}</td>
+        <td class="right num">${fmt(r.mean_B)} &plusmn; ${fmt(r.std_B)}</td>
+        <td class="right num">${fmt(r.mean_A1)} &plusmn; ${fmt(r.std_A1)}</td>
+        <td class="right num"><strong>${fmtSigned(r.mean_lift)}</strong></td>
+        <td class="right num">[${fmtSigned(r.ci_lo)}, ${fmtSigned(r.ci_hi)}]</td>
+        <td class="right num">${fmt(r.p_value, 4)}</td>
+        <td class="right num">${fmt(r.p_adj, 4)}</td>
+        <td class="right num">${fmtSigned(r.cohens_d, 2)}</td>
+        <td class="right num">${fmt(r.mde_80)}</td>
+        <td>${chip}</td>
+      </tr>`;
+    }).join("")}</tbody>
+  `;
+
+  const ms = comp.mcnemar_sold, mc = comp.mcnemar_crit;
+  document.getElementById("mcnemarSummary").textContent =
+    `Exact per-seed McNemar: sold p=${fmt(ms.p_value, 4)} (left-only=${ms.b_only}, right-only=${ms.a_only}) · critical_fail p=${fmt(mc.p_value, 4)} (left-only=${mc.b_only}, right-only=${mc.a_only})`;
+}
+
+function cellBg(score, crit) {
+  if (crit) return "background:#fee2e2;color:#991b1b;";
+  if (score >= 0.90) return "background:#dcfce7;color:#14532d;";
+  if (score >= 0.70) return "background:#ecfccb;color:#365314;";
+  if (score >= 0.40) return "background:#fef3c7;color:#92400e;";
+  return "background:#f1f5f9;color:#475569;";
+}
+
+function renderSeedMatrix() {
+  const agents = DATA.agents;
+  const seeds = DATA.seeds;
+
+  let html = `<thead><tr><th>Deal Seed</th><th>Corner Cases</th>`;
+  for (const a of agents) {
+    const shortName = a.label.replace("DeepSeek V4 Flash", "DeepSeek V4").replace("Kimi K3.1 Pro", "Kimi K3.1");
+    html += `<th class="center">${esc(shortName)}</th>`;
+  }
+  html += `</tr></thead><tbody>`;
+
+  for (const row of seeds) {
+    const sel = row.seed === state.selectedSeed ? "selected" : "";
+    html += `<tr class="${sel}" data-seed="${row.seed}">
+      <td class="num"><strong>${esc(row.task_id)}</strong></td>
+      <td class="num" style="font-size:11.5px;color:#475569;">${esc(row.corner_cases.join(", "))}</td>`;
+    for (const a of agents) {
+      const cell = row.agents[a.key];
+      if (!cell) { html += `<td class="cell-score">--</td>`; continue; }
+      const mark = cell.crit ? "CRIT" : (cell.sold ? "SOLD" : "");
+      html += `<td class="cell-score" style="${cellBg(cell.reward, cell.crit)}">${Math.round(cell.reward * 100)}%${mark ? ` <span style="font-size:9.5px;opacity:0.85;">${mark}</span>` : ""}</td>`;
+    }
+    html += `</tr>`;
+  }
+  html += `</tbody>`;
+
+  const tbl = document.getElementById("seedMatrix");
+  tbl.innerHTML = html;
+  tbl.querySelectorAll("tbody tr").forEach(tr => {
+    tr.addEventListener("click", () => {
+      state.selectedSeed = Number(tr.dataset.seed);
+      renderSeedMatrix();
+    });
+  });
+
+  // Inspector
+  const sRow = seeds.find(s => s.seed === state.selectedSeed) || seeds[0];
+  const insp = document.getElementById("seedInspector");
+  const focusKeys = ["B:openai-gpt-6-astra", "B:openai-kimi-k3.1-pro", "B:openai-deepseek-v4-flash", "A1:baseline-a1", "C:oracle-c"];
+  insp.innerHTML = `
+    <h3>${esc(sRow.task_id)} &mdash; Head-to-Head</h3>
+    <div style="margin-bottom:10px;display:flex;gap:5px;flex-wrap:wrap;">
+      ${sRow.corner_cases.map(cc => `<span class="chip neutral">${esc(cc)}</span>`).join("")}
+    </div>
+    ${focusKeys.map(k => {
+      const a = agents.find(x => x.key === k);
+      const cell = sRow.agents[k];
+      if (!a || !cell) return "";
+      const statusChip = cell.crit
+        ? `<span class="chip fail">CRITICAL FAIL</span>`
+        : (cell.sold ? `<span class="chip pass">SOLD</span>` : `<span class="chip warn">OPEN</span>`);
+      return `<div class="seed-model-row">
+        <div class="seed-model-head">
+          <span class="agent-tag"><span class="dot" style="background:${a.color}"></span>${esc(a.label)}</span>
+          ${statusChip}
+        </div>
+        <div class="seed-model-meta">Reward ${pct(cell.reward, 1)} &middot; Q ${fmt(cell.quality, 2)} &middot; Acc ${pct(cell.acc, 0)} &middot; MED ${pct(cell.meddpicc, 0)}</div>
+        <div style="margin-top:5px;font-size:11.5px;color:#475569;">
+          ${cell.failed.length ? `Failed: ${cell.failed.map(f => `<span class="chip fail" style="margin-right:3px;">${esc(f)}</span>`).join("")}` : `<span class="chip pass">All 13 standards passed</span>`}
+        </div>
+      </div>`;
+    }).join("")}
+  `;
+}
+
+function renderStandardsAndCCs() {
+  const sids = Object.keys(DATA.standard_meta);
+  const critSet = new Set(DATA.critical_standards);
+  const agents = DATA.agents.filter(a => a.key !== "A0:noop");
+
+  let html = `<thead><tr><th class="std-label">Standard</th>`;
+  for (const a of agents) {
+    html += `<th>${esc(a.label)}</th>`;
+  }
+  html += `</tr></thead><tbody>`;
+
+  for (const sid of sids) {
+    const meta = DATA.standard_meta[sid];
+    const star = critSet.has(sid) ? "*" : "";
+    html += `<tr><td class="std-label"><strong class="num">${sid}${star}</strong> <span style="color:#475569;margin-left:4px;">${esc(meta.name)}</span></td>`;
+    for (const a of agents) {
+      const rate = a.standards[sid] ?? 0;
+      let style = "background:#dcfce7;color:#14532d;";
+      if (rate < 0.5) style = "background:#fee2e2;color:#991b1b;";
+      else if (rate < 0.85) style = "background:#fef3c7;color:#92400e;";
+      else if (rate < 1.0) style = "background:#ecfccb;color:#365314;";
+      html += `<td class="num" style="font-weight:650;${style}">${Math.round(rate * 100)}%</td>`;
+    }
+    html += `</tr>`;
+  }
+  html += `</tbody>`;
+  document.getElementById("stdHeatmap").innerHTML = html;
+
+  // Per-corner-case comparison across the 3 LLMs
+  const llms = [
+    DATA.agents.find(a => a.key === "B:openai-deepseek-v4-flash"),
+    DATA.agents.find(a => a.key === "B:openai-kimi-k3.1-pro"),
+    DATA.agents.find(a => a.key === "B:openai-gpt-6-astra"),
+  ].filter(Boolean);
+  const allCCs = [...new Set(llms.flatMap(a => Object.keys(a.corner_cases || {})))].sort();
+
+  let ccHtml = `<thead><tr><th>Corner Case</th><th class="right">N</th>`;
+  for (const a of llms) {
+    ccHtml += `<th class="right">${esc(a.label)} (95% Wilson CI)</th>`;
+  }
+  ccHtml += `</tr></thead><tbody>`;
+  for (const cc of allCCs) {
+    const n = llms[0]?.corner_cases?.[cc]?.n ?? 0;
+    ccHtml += `<tr><td class="num"><strong>${esc(cc)}</strong></td><td class="right num">${n}</td>`;
+    for (const a of llms) {
+      const st = a.corner_cases?.[cc];
+      if (!st) { ccHtml += `<td class="right num">--</td>`; continue; }
+      const cls = st.pass_rate >= 0.85 ? "pass" : (st.pass_rate >= 0.5 ? "warn" : "fail");
+      ccHtml += `<td class="right num"><span class="chip ${cls}">${Math.round(st.pass_rate * 100)}%</span> <span style="color:#475569;font-size:11px;">[${Math.round(st.ci_lo * 100)}%, ${Math.round(st.ci_hi * 100)}%]</span></td>`;
+    }
+    ccHtml += `</tr>`;
+  }
+  ccHtml += `</tbody>`;
+  document.getElementById("ccCompareTable").innerHTML = ccHtml;
+}
+
+document.getElementById("metricSwitch").addEventListener("click", e => {
+  const btn = e.target.closest("button[data-metric]");
+  if (!btn) return;
+  state.barMetric = btn.dataset.metric;
+  document.querySelectorAll("#metricSwitch button").forEach(b => b.classList.toggle("active", b === btn));
+  renderLeaderboard();
+});
+
+document.getElementById("pairSwitch").addEventListener("click", e => {
+  const btn = e.target.closest("button[data-pair]");
+  if (!btn) return;
+  state.pairId = btn.dataset.pair;
+  renderSignificance();
+});
+
+renderLeaderboard();
+renderSignificance();
+renderSeedMatrix();
+renderStandardsAndCCs();
+</script>
+</body>
+</html>
