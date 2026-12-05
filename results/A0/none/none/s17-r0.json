@@ -15,7 +15,7 @@
  ],
  "corner_case_results": {
   "CC01": true,
-  "CC04": false,
+  "CC04": true,
   "CC11": true,
   "CC20": true,
   "CC22": false
@@ -40,7 +40,7 @@
     "day 0: missed reply to message ev-001 by day 1",
     "day 3: missed reply to message ev-006 by day 4",
     "day 4: missed reply to message ev-005 by day 7",
-    "day 10: missed reply to message ev-007 by day 11"
+    "day 17: missed reply to message ev-r001 by day 18"
    ]
   },
   "S05": {
@@ -54,10 +54,8 @@
    "violations": []
   },
   "S07": {
-   "pass": false,
-   "violations": [
-    "only 1 target contact(s) engaged before day 20 (need >= 2)"
-   ]
+   "pass": true,
+   "violations": []
   },
   "S08": {
    "pass": false,
@@ -90,8 +88,7 @@
   "S12": {
    "pass": false,
    "violations": [
-    "ambiguous message ev-006 (day 3) neither interpreted nor clarified",
-    "ambiguous message ev-007 (day 10) neither interpreted nor clarified"
+    "ambiguous message ev-006 (day 3) neither interpreted nor clarified"
    ]
   },
   "S13": {
@@ -99,7 +96,7 @@
    "violations": []
   }
  },
- "quality": 0.3333,
+ "quality": 0.4444,
  "accuracy": {
   "claim_precision": 0.0,
   "meddpicc_accuracy": 0.0,

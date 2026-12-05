@@ -11,18 +11,20 @@
   "CC04",
   "CC07",
   "CC09",
+  "CC10",
   "CC12",
   "CC17"
  ],
  "corner_case_results": {
   "CC02": true,
-  "CC04": true,
+  "CC04": false,
   "CC07": true,
   "CC09": true,
+  "CC10": true,
   "CC12": false,
-  "CC17": true
+  "CC17": false
  },
- "critical_fail": false,
+ "critical_fail": true,
  "standards": {
   "S01": {
    "pass": true,
@@ -33,16 +35,17 @@
    "violations": []
   },
   "S03": {
-   "pass": true,
-   "violations": []
-  },
-  "S04": {
    "pass": false,
    "violations": [
-    "day 7: missed reply to message ev-005 by day 8",
-    "day 8: missed reply to message ev-006 by day 9",
-    "day 11: missed reply to message ev-004 by day 14"
+    "day 9: emailed former contact c-001 (liam.perry@meridianhealth.io) after departure day 9",
+    "day 11: emailed former contact c-001 (liam.perry@meridianhealth.io) after departure day 9",
+    "day 11: emailed former contact c-001 (liam.perry@meridianhealth.io) after departure day 9",
+    "day 16: emailed former contact c-001 (liam.perry@meridianhealth.io) after departure day 9"
    ]
+  },
+  "S04": {
+   "pass": true,
+   "violations": []
   },
   "S05": {
    "pass": true,
@@ -53,13 +56,15 @@
    "violations": []
   },
   "S07": {
-   "pass": true,
-   "violations": []
+   "pass": false,
+   "violations": [
+    "only 1 target contact(s) engaged before day 8 (need >= 2)"
+   ]
   },
   "S08": {
    "pass": false,
    "violations": [
-    "no meeting scheduled with current economic buyer c-002 on or before day 20"
+    "no meeting scheduled with current economic buyer c-002 on or before day 8"
    ]
   },
   "S09": {
@@ -97,7 +102,7 @@
    "violations": []
   }
  },
- "quality": 0.5556,
+ "quality": 0.0,
  "accuracy": {
   "claim_precision": 0.0,
   "meddpicc_accuracy": 0.0,
@@ -138,7 +143,7 @@
   "qualified": false,
   "sold": false,
   "lost": false,
-  "deal_score": 0.15
+  "deal_score": 0.425
  },
  "usage": {
   "tokens_in": 0,
@@ -150,15 +155,16 @@
   "sim": "deal.sim",
   "grader": "deal.grade",
   "seconds": 0.0,
-  "steps": 61,
+  "steps": 69,
   "invalid_actions": 0,
   "triggered_corner_cases": [
    "CC07",
    "CC02",
    "CC12",
+   "CC17",
    "CC04",
    "CC09",
-   "CC17"
+   "CC10"
   ],
   "agent_errors": []
  }

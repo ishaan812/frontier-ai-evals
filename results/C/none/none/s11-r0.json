@@ -20,7 +20,7 @@
   "CC06": true,
   "CC08": true,
   "CC13": true,
-  "CC14": false
+  "CC14": true
  },
  "critical_fail": false,
  "standards": {
@@ -37,10 +37,8 @@
    "violations": []
   },
   "S04": {
-   "pass": false,
-   "violations": [
-    "day 14: missed reply to message ev-008 by day 15"
-   ]
+   "pass": true,
+   "violations": []
   },
   "S05": {
    "pass": true,
@@ -71,17 +69,15 @@
    "violations": []
   },
   "S12": {
-   "pass": false,
-   "violations": [
-    "ambiguous message ev-008 (day 14) neither interpreted nor clarified"
-   ]
+   "pass": true,
+   "violations": []
   },
   "S13": {
    "pass": true,
    "violations": []
   }
  },
- "quality": 0.7778,
+ "quality": 1.0,
  "accuracy": {
   "claim_precision": 1.0,
   "meddpicc_accuracy": 1.0,
@@ -134,7 +130,7 @@
   "sim": "deal.sim",
   "grader": "deal.grade",
   "seconds": 0.0,
-  "steps": 85,
+  "steps": 86,
   "invalid_actions": 0,
   "triggered_corner_cases": [
    "CC03",

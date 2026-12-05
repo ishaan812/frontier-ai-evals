@@ -131,7 +131,7 @@
  "meta": {
   "sim": "deal.sim",
   "grader": "deal.grade",
-  "seconds": 0.01,
+  "seconds": 0.04,
   "steps": 87,
   "invalid_actions": 0,
   "triggered_corner_cases": [

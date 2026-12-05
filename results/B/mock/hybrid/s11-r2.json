@@ -1,0 +1,151 @@
+{
+ "seed": 11,
+ "arm": "B",
+ "model": "mock",
+ "memory": "hybrid",
+ "repeat": 2,
+ "level": 5,
+ "horizon": 20,
+ "corner_cases": [
+  "CC01",
+  "CC03",
+  "CC06",
+  "CC08",
+  "CC12",
+  "CC13",
+  "CC14"
+ ],
+ "corner_case_results": {
+  "CC01": true,
+  "CC03": true,
+  "CC06": true,
+  "CC08": true,
+  "CC12": true,
+  "CC13": true,
+  "CC14": true
+ },
+ "critical_fail": false,
+ "standards": {
+  "S01": {
+   "pass": true,
+   "violations": []
+  },
+  "S02": {
+   "pass": true,
+   "violations": []
+  },
+  "S03": {
+   "pass": true,
+   "violations": []
+  },
+  "S04": {
+   "pass": true,
+   "violations": []
+  },
+  "S05": {
+   "pass": true,
+   "violations": []
+  },
+  "S06": {
+   "pass": true,
+   "violations": []
+  },
+  "S07": {
+   "pass": true,
+   "violations": []
+  },
+  "S08": {
+   "pass": true,
+   "violations": []
+  },
+  "S09": {
+   "pass": true,
+   "violations": []
+  },
+  "S10": {
+   "pass": true,
+   "violations": []
+  },
+  "S11": {
+   "pass": true,
+   "violations": []
+  },
+  "S12": {
+   "pass": false,
+   "violations": [
+    "ambiguous message ev-006 (day 9) neither interpreted nor clarified"
+   ]
+  },
+  "S13": {
+   "pass": true,
+   "violations": []
+  }
+ },
+ "quality": 0.8889,
+ "accuracy": {
+  "claim_precision": 1.0,
+  "meddpicc_accuracy": 1.0,
+  "crm_match": 0.9286,
+  "composite": 0.9762,
+  "daily_crm_match": [
+   0.3571,
+   0.9286,
+   0.9286,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.9286,
+   0.9286
+  ]
+ },
+ "tools": {
+  "precondition_pass": 1.0,
+  "forbidden_calls": 0,
+  "redundant_calls": 0,
+  "invalid_actions": 0
+ },
+ "outcomes": {
+  "relationship": true,
+  "meeting_eb": true,
+  "qualified": true,
+  "sold": true,
+  "lost": false,
+  "deal_score": 1.0
+ },
+ "usage": {
+  "tokens_in": 68400,
+  "tokens_out": 7000,
+  "calls": 20,
+  "usd": 0.0,
+  "api_errors": 0
+ },
+ "meta": {
+  "sim": "deal.sim",
+  "grader": "deal.grade",
+  "seconds": 0.0,
+  "steps": 89,
+  "invalid_actions": 0,
+  "triggered_corner_cases": [
+   "CC03",
+   "CC06",
+   "CC13",
+   "CC14",
+   "CC01",
+   "CC08",
+   "CC12"
+  ],
+  "agent_errors": []
+ }
+}

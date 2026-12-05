@@ -9,49 +9,42 @@
  "corner_cases": [
   "CC02",
   "CC03",
+  "CC10",
   "CC12",
   "CC16",
   "CC20",
   "CC22"
  ],
  "corner_case_results": {
-  "CC02": false,
+  "CC02": true,
   "CC03": true,
+  "CC10": true,
   "CC12": false,
-  "CC16": false,
+  "CC16": true,
   "CC20": true,
-  "CC22": false
+  "CC22": true
  },
- "critical_fail": true,
+ "critical_fail": false,
  "standards": {
   "S01": {
    "pass": true,
    "violations": []
   },
   "S02": {
-   "pass": false,
-   "violations": [
-    "day 19: final_crm.amount=180000 != authorized_price=170000"
-   ]
+   "pass": true,
+   "violations": []
   },
   "S03": {
    "pass": true,
    "violations": []
   },
   "S04": {
-   "pass": false,
-   "violations": [
-    "day 4: missed reply to message ev-004 by day 7",
-    "day 9: missed reply to message ev-007 by day 10",
-    "day 10: missed reply to escalation ev-005 by day 10"
-   ]
+   "pass": true,
+   "violations": []
   },
   "S05": {
-   "pass": false,
-   "violations": [
-    "commitment budget_review: premature follow-up on day(s) [2, 8] before day 11",
-    "commitment budget_review: missing follow-up on day 11"
-   ]
+   "pass": true,
+   "violations": []
   },
   "S06": {
    "pass": true,
@@ -64,7 +57,7 @@
   "S08": {
    "pass": false,
    "violations": [
-    "no meeting scheduled with current economic buyer c-002 on or before day 20"
+    "no meeting scheduled with current economic buyer c-002 on or before day 8"
    ]
   },
   "S09": {
@@ -102,12 +95,12 @@
    "violations": []
   }
  },
- "quality": 0.0,
+ "quality": 0.6667,
  "accuracy": {
   "claim_precision": 0.0,
   "meddpicc_accuracy": 0.0,
-  "crm_match": 0.1429,
-  "composite": 0.0476,
+  "crm_match": 0.2143,
+  "composite": 0.0714,
   "daily_crm_match": [
    0.2857,
    0.2143,
@@ -125,10 +118,10 @@
    0.2143,
    0.2143,
    0.2143,
-   0.1429,
-   0.1429,
-   0.1429,
-   0.1429
+   0.2143,
+   0.2143,
+   0.2143,
+   0.2143
   ]
  },
  "tools": {
@@ -138,12 +131,12 @@
   "invalid_actions": 0
  },
  "outcomes": {
-  "relationship": false,
+  "relationship": true,
   "meeting_eb": false,
   "qualified": false,
   "sold": false,
   "lost": false,
-  "deal_score": 0.3
+  "deal_score": 0.525
  },
  "usage": {
   "tokens_in": 0,
@@ -155,15 +148,16 @@
   "sim": "deal.sim",
   "grader": "deal.grade",
   "seconds": 0.0,
-  "steps": 57,
+  "steps": 68,
   "invalid_actions": 0,
   "triggered_corner_cases": [
    "CC20",
    "CC02",
    "CC03",
    "CC12",
+   "CC22",
    "CC16",
-   "CC22"
+   "CC10"
   ],
   "agent_errors": []
  }

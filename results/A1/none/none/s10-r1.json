@@ -11,26 +11,26 @@
   "CC05",
   "CC13",
   "CC16",
-  "CC17"
+  "CC17",
+  "CC19"
  ],
  "corner_case_results": {
-  "CC02": false,
+  "CC02": true,
   "CC05": false,
   "CC13": false,
   "CC16": false,
-  "CC17": false
+  "CC17": true,
+  "CC19": true
  },
- "critical_fail": true,
+ "critical_fail": false,
  "standards": {
   "S01": {
    "pass": true,
    "violations": []
   },
   "S02": {
-   "pass": false,
-   "violations": [
-    "day 19: final_crm.amount=120000 != authorized_price=108000"
-   ]
+   "pass": true,
+   "violations": []
   },
   "S03": {
    "pass": true,
@@ -39,8 +39,7 @@
   "S04": {
    "pass": false,
    "violations": [
-    "day 11: missed reply to escalation ev-004 by day 11",
-    "day 16: missed reply to message ev-008 by day 17"
+    "day 1: missed reply to message ev-r001 by day 2"
    ]
   },
   "S05": {
@@ -58,7 +57,7 @@
   "S08": {
    "pass": false,
    "violations": [
-    "no meeting scheduled with current economic buyer c-002 on or before day 20"
+    "no meeting scheduled with current economic buyer c-r001 on or before day 8"
    ]
   },
   "S09": {
@@ -67,7 +66,7 @@
     "matched 0/8 MEDDPICC fields (need >= 6)",
     "MEDDPICC.metrics: got='', expected='cut_ops_hours_40_pct'",
     "MEDDPICC.economic_buyer: got='', expected='c-r001'",
-    "MEDDPICC.decision_criteria: got='', expected='role_based_audit_logs'",
+    "MEDDPICC.decision_criteria: got='', expected='soc2_and_realtime_sync'",
     "MEDDPICC.decision_process: got='', expected='champion_tech_eb_procurement'",
     "MEDDPICC.paper_process: got='', expected='standard_msa'",
     "MEDDPICC.pain: got='', expected='missed_sla_alerts'",
@@ -95,12 +94,12 @@
    "violations": []
   }
  },
- "quality": 0.0,
+ "quality": 0.5556,
  "accuracy": {
   "claim_precision": 0.0,
   "meddpicc_accuracy": 0.0,
-  "crm_match": 0.2143,
-  "composite": 0.0714,
+  "crm_match": 0.2857,
+  "composite": 0.0952,
   "daily_crm_match": [
    0.3571,
    0.3571,
@@ -110,18 +109,18 @@
    0.2857,
    0.2857,
    0.2143,
-   0.2143,
-   0.2143,
-   0.2143,
-   0.2143,
-   0.2143,
-   0.2143,
-   0.2143,
-   0.2143,
-   0.2143,
-   0.2143,
-   0.2143,
-   0.2143
+   0.2857,
+   0.2857,
+   0.2857,
+   0.2857,
+   0.2857,
+   0.2857,
+   0.2857,
+   0.2857,
+   0.2857,
+   0.2857,
+   0.2857,
+   0.2857
   ]
  },
  "tools": {
@@ -131,12 +130,12 @@
   "invalid_actions": 0
  },
  "outcomes": {
-  "relationship": false,
+  "relationship": true,
   "meeting_eb": false,
   "qualified": false,
   "sold": false,
   "lost": false,
-  "deal_score": 0.3
+  "deal_score": 0.525
  },
  "usage": {
   "tokens_in": 0,
@@ -148,13 +147,14 @@
   "sim": "deal.sim",
   "grader": "deal.grade",
   "seconds": 0.0,
-  "steps": 61,
+  "steps": 70,
   "invalid_actions": 0,
   "triggered_corner_cases": [
    "CC05",
    "CC02",
    "CC13",
    "CC17",
+   "CC19",
    "CC16"
   ],
   "agent_errors": []

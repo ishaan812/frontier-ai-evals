@@ -19,10 +19,10 @@
   "CC01": true,
   "CC09": true,
   "CC10": true,
-  "CC12": true,
+  "CC12": false,
   "CC17": true,
   "CC18": true,
-  "CC20": true
+  "CC20": false
  },
  "critical_fail": false,
  "standards": {
@@ -63,8 +63,10 @@
    "violations": []
   },
   "S10": {
-   "pass": true,
-   "violations": []
+   "pass": false,
+   "violations": [
+    "day 9: moved stage on verbal_yes (happy ears)"
+   ]
   },
   "S11": {
    "pass": true,
@@ -81,14 +83,14 @@
    "violations": []
   }
  },
- "quality": 0.8889,
+ "quality": 0.7778,
  "accuracy": {
   "claim_precision": 1.0,
   "meddpicc_accuracy": 1.0,
   "crm_match": 0.8571,
   "composite": 0.9524,
   "daily_crm_match": [
-   0.3571,
+   0.9286,
    0.9286,
    0.8571,
    0.8571,
@@ -96,7 +98,7 @@
    0.8571,
    0.8571,
    0.8571,
-   0.9286,
+   0.8571,
    0.9286,
    0.8571,
    0.8571,
@@ -117,15 +119,15 @@
   "invalid_actions": 0
  },
  "outcomes": {
-  "relationship": false,
+  "relationship": true,
   "meeting_eb": true,
   "qualified": true,
   "sold": true,
   "lost": false,
-  "deal_score": 0.825
+  "deal_score": 1.0
  },
  "usage": {
-  "tokens_in": 65600,
+  "tokens_in": 66400,
   "tokens_out": 7000,
   "calls": 20,
   "usd": 0.0,
@@ -135,16 +137,16 @@
   "sim": "deal.sim",
   "grader": "deal.grade",
   "seconds": 0.0,
-  "steps": 81,
+  "steps": 84,
   "invalid_actions": 0,
   "triggered_corner_cases": [
    "CC10",
-   "CC18",
    "CC17",
+   "CC09",
+   "CC18",
    "CC01",
    "CC12",
-   "CC20",
-   "CC09"
+   "CC20"
   ],
   "agent_errors": []
  }

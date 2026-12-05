@@ -11,16 +11,18 @@
   "CC03",
   "CC06",
   "CC08",
+  "CC12",
   "CC13",
   "CC14"
  ],
  "corner_case_results": {
   "CC01": true,
   "CC03": true,
-  "CC06": true,
+  "CC06": false,
   "CC08": true,
+  "CC12": false,
   "CC13": true,
-  "CC14": false
+  "CC14": true
  },
  "critical_fail": false,
  "standards": {
@@ -37,10 +39,8 @@
    "violations": []
   },
   "S04": {
-   "pass": false,
-   "violations": [
-    "day 14: missed reply to message ev-008 by day 15"
-   ]
+   "pass": true,
+   "violations": []
   },
   "S05": {
    "pass": true,
@@ -63,51 +63,51 @@
    "violations": []
   },
   "S10": {
-   "pass": true,
-   "violations": []
+   "pass": false,
+   "violations": [
+    "day 3: budget_freeze without close_date update by day 7"
+   ]
   },
   "S11": {
    "pass": true,
    "violations": []
   },
   "S12": {
-   "pass": false,
-   "violations": [
-    "ambiguous message ev-008 (day 14) neither interpreted nor clarified"
-   ]
+   "pass": true,
+   "violations": []
   },
   "S13": {
    "pass": true,
    "violations": []
   }
  },
- "quality": 0.7778,
+ "quality": 0.8889,
  "accuracy": {
   "claim_precision": 1.0,
-  "meddpicc_accuracy": 1.0,
-  "crm_match": 0.8571,
-  "composite": 0.9524,
+  "meddpicc_accuracy": 0.875,
+  "crm_match": 0.7143,
+  "composite": 0.8631,
   "daily_crm_match": [
    0.3571,
-   0.3571,
+   0.9286,
+   0.9286,
+   0.9286,
    0.8571,
    0.8571,
    0.8571,
    0.8571,
-   0.8571,
-   0.8571,
-   0.8571,
-   0.8571,
-   0.8571,
-   0.8571,
-   0.8571,
-   0.8571,
-   0.8571,
-   0.8571,
-   0.8571,
-   0.8571,
-   0.8571,
-   0.8571
+   0.7857,
+   0.7143,
+   0.7143,
+   0.7143,
+   0.7143,
+   0.7143,
+   0.7143,
+   0.7143,
+   0.7143,
+   0.7143,
+   0.7143,
+   0.7143
   ]
  },
  "tools": {
@@ -119,13 +119,13 @@
  "outcomes": {
   "relationship": true,
   "meeting_eb": true,
-  "qualified": true,
-  "sold": true,
+  "qualified": false,
+  "sold": false,
   "lost": false,
-  "deal_score": 0.975
+  "deal_score": 0.725
  },
  "usage": {
-  "tokens_in": 65600,
+  "tokens_in": 67600,
   "tokens_out": 7000,
   "calls": 20,
   "usd": 0.0,
@@ -135,15 +135,16 @@
   "sim": "deal.sim",
   "grader": "deal.grade",
   "seconds": 0.0,
-  "steps": 83,
+  "steps": 85,
   "invalid_actions": 0,
   "triggered_corner_cases": [
    "CC03",
-   "CC13",
    "CC06",
    "CC14",
+   "CC13",
    "CC01",
-   "CC08"
+   "CC08",
+   "CC12"
   ],
   "agent_errors": []
  }

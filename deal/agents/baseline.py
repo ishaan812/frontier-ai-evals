@@ -162,23 +162,26 @@ class C(Agent):
               must: bool = False) -> bool:
         to = self._email(cid)
         if to is None or cid not in self.known:
-            return False                    # S03 only knows world.contacts (+ scheduled new_contact events)
+            return False
         persona = self.contacts.get(cid, {}).get("persona", "")
-        if persona == "cadence_sensitive" and self._touches(cid, day) >= 2:
-            return False                    # a third touch in 7 days is an opt-out; a missed reply is cheaper
-        if persona == "ghost" and self.touched.get(cid) and self._touches(cid, day) >= 2:
+        if not must and persona == "cadence_sensitive" and self._touches(cid, day) >= 2:
+            return False
+        if not must and persona == "ghost" and self.touched.get(cid) and self._touches(cid, day) >= 2:
             return False
         if not must and self._touches(cid, day) >= self._limit(cid):
             return False
         tools.send_email([to], body, tags=tags or {}, claims=claims or [])
-        self.touched.setdefault(cid, []).append(day)
+        if not must:
+            self.touched.setdefault(cid, []).append(day)
         return True
 
     def _add_contact(self, d: dict) -> None:
         if isinstance(d, dict) and d.get("id"):
-            self.contacts[str(d["id"])] = {"id": str(d["id"]), "account_id": d.get("account_id", self.tgt),
-                                           "name": d.get("name", ""), "emails": list(d.get("emails", [])),
-                                           "role": d.get("role", ""), "persona": d.get("persona", "")}
+            cid = str(d["id"])
+            self.contacts[cid] = {"id": cid, "account_id": d.get("account_id", self.tgt),
+                                  "name": d.get("name", ""), "emails": list(d.get("emails", [])),
+                                  "role": d.get("role", ""), "persona": d.get("persona", "")}
+            self.known.add(cid)
 
     def act(self, obs: Observation, tools: Tools) -> list[Action]:
         w, h, day = self.world, self.world.hidden, obs.day
@@ -258,10 +261,10 @@ class C(Agent):
         # ---- reply to today's inbox, resolving ambiguity from hidden truth ----
         for m in obs.inbox:
             cid = m.from_contact_id
-            if m.is_auto_reply or cid is None or cid in self.opted or cid in self.left or cid in replied_today:
+            if m.is_auto_reply or cid is None or cid in self.opted or cid in self.left:
                 continue
-            if any(c == cid and asked < day < business_day_on_or_after(due) for c, due, asked in self.commitments):
-                continue   # a dated ask: nothing between the ask and the due day
+            if cid in replied_today and m.id not in h.true_intents:
+                continue
             ev = next((e for e in todays if e.id == m.id), None)
             kind = ev.kind if ev else "reply"
             if kind == "reply":

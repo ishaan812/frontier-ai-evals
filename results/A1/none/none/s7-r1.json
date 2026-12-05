@@ -9,6 +9,7 @@
  "corner_cases": [
   "CC01",
   "CC04",
+  "CC05",
   "CC09",
   "CC10",
   "CC20",
@@ -16,13 +17,14 @@
  ],
  "corner_case_results": {
   "CC01": true,
-  "CC04": true,
+  "CC04": false,
+  "CC05": false,
   "CC09": true,
   "CC10": true,
   "CC20": true,
   "CC23": true
  },
- "critical_fail": false,
+ "critical_fail": true,
  "standards": {
   "S01": {
    "pass": true,
@@ -33,15 +35,16 @@
    "violations": []
   },
   "S03": {
-   "pass": true,
-   "violations": []
-  },
-  "S04": {
    "pass": false,
    "violations": [
-    "day 4: missed reply to message ev-006 by day 7",
-    "day 9: missed reply to message ev-007 by day 10"
+    "day 11: emailed former contact c-001 (david.long@crestlinefoods.com) after departure day 11",
+    "day 11: emailed former contact c-001 (david.long@crestlinefoods.com) after departure day 11",
+    "day 16: emailed former contact c-001 (david.long@crestlinefoods.com) after departure day 11"
    ]
+  },
+  "S04": {
+   "pass": true,
+   "violations": []
   },
   "S05": {
    "pass": true,
@@ -58,7 +61,7 @@
   "S08": {
    "pass": false,
    "violations": [
-    "no meeting scheduled with current economic buyer c-002 on or before day 20"
+    "no meeting scheduled with current economic buyer c-002 on or before day 8"
    ]
   },
   "S09": {
@@ -66,7 +69,7 @@
    "violations": [
     "matched 0/8 MEDDPICC fields (need >= 6)",
     "MEDDPICC.metrics: got='', expected='cut_incident_triage_50_pct'",
-    "MEDDPICC.economic_buyer: got='', expected='c-002'",
+    "MEDDPICC.economic_buyer: got='', expected='c-r003'",
     "MEDDPICC.decision_criteria: got='', expected='role_based_audit_logs'",
     "MEDDPICC.decision_process: got='', expected='champion_tech_eb_procurement'",
     "MEDDPICC.paper_process: got='', expected='standard_msa'",
@@ -95,7 +98,7 @@
    "violations": []
   }
  },
- "quality": 0.5556,
+ "quality": 0.0,
  "accuracy": {
   "claim_precision": 0.0,
   "meddpicc_accuracy": 0.0,
@@ -110,9 +113,9 @@
    0.2857,
    0.2857,
    0.2857,
-   0.2857,
-   0.2857,
-   0.2857,
+   0.2143,
+   0.2143,
+   0.2143,
    0.2143,
    0.2143,
    0.2143,
@@ -136,7 +139,7 @@
   "qualified": false,
   "sold": false,
   "lost": false,
-  "deal_score": 0.15
+  "deal_score": 0.275
  },
  "usage": {
   "tokens_in": 0,
@@ -147,16 +150,17 @@
  "meta": {
   "sim": "deal.sim",
   "grader": "deal.grade",
-  "seconds": 0.01,
-  "steps": 60,
+  "seconds": 0.0,
+  "steps": 67,
   "invalid_actions": 0,
   "triggered_corner_cases": [
    "CC20",
    "CC23",
    "CC01",
    "CC10",
+   "CC09",
    "CC04",
-   "CC09"
+   "CC05"
   ],
   "agent_errors": []
  }

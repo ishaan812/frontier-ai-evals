@@ -17,14 +17,14 @@
  ],
  "corner_case_results": {
   "CC02": true,
-  "CC04": true,
+  "CC04": false,
   "CC09": true,
-  "CC11": true,
-  "CC16": false,
+  "CC11": false,
+  "CC16": true,
   "CC18": true,
   "CC19": true
  },
- "critical_fail": false,
+ "critical_fail": true,
  "standards": {
   "S01": {
    "pass": true,
@@ -35,14 +35,17 @@
    "violations": []
   },
   "S03": {
-   "pass": true,
-   "violations": []
-  },
-  "S04": {
    "pass": false,
    "violations": [
-    "day 8: missed reply to escalation ev-004 by day 8"
+    "day 1: emailed former contact c-001 (maya.kim@redwoodcloud.io) after departure day 1",
+    "day 8: emailed former contact c-001 (maya.kim@redwoodcloud.io) after departure day 1",
+    "day 13: emailed former contact c-001 (maya.kim@redwoodcloud.io) after departure day 1",
+    "day 15: emailed former contact c-001 (maya.kim@redwoodcloud.io) after departure day 1"
    ]
+  },
+  "S04": {
+   "pass": true,
+   "violations": []
   },
   "S05": {
    "pass": true,
@@ -73,43 +76,41 @@
    "violations": []
   },
   "S12": {
-   "pass": false,
-   "violations": [
-    "ambiguous message ev-007 (day 15) neither interpreted nor clarified"
-   ]
+   "pass": true,
+   "violations": []
   },
   "S13": {
    "pass": true,
    "violations": []
   }
  },
- "quality": 0.7778,
+ "quality": 0.0,
  "accuracy": {
   "claim_precision": 1.0,
-  "meddpicc_accuracy": 1.0,
-  "crm_match": 0.9286,
-  "composite": 0.9762,
+  "meddpicc_accuracy": 0.875,
+  "crm_match": 0.8571,
+  "composite": 0.9107,
   "daily_crm_match": [
    0.9286,
-   0.9286,
+   0.8571,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7857,
    0.8571,
    0.8571,
    0.8571,
    0.8571,
    0.8571,
    0.8571,
-   0.8571,
-   0.8571,
-   0.9286,
-   0.9286,
-   0.9286,
-   0.9286,
-   0.9286,
-   0.9286,
-   0.9286,
-   0.9286,
-   0.9286,
-   0.9286
+   0.8571
   ]
  },
  "tools": {
@@ -121,13 +122,13 @@
  "outcomes": {
   "relationship": false,
   "meeting_eb": true,
-  "qualified": true,
-  "sold": true,
+  "qualified": false,
+  "sold": false,
   "lost": false,
-  "deal_score": 0.825
+  "deal_score": 0.675
  },
  "usage": {
-  "tokens_in": 64800,
+  "tokens_in": 64000,
   "tokens_out": 7000,
   "calls": 20,
   "usd": 0.0,
@@ -137,7 +138,7 @@
   "sim": "deal.sim",
   "grader": "deal.grade",
   "seconds": 0.0,
-  "steps": 87,
+  "steps": 84,
   "invalid_actions": 0,
   "triggered_corner_cases": [
    "CC04",

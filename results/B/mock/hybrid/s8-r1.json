@@ -17,14 +17,14 @@
  ],
  "corner_case_results": {
   "CC02": true,
-  "CC04": true,
+  "CC04": false,
   "CC09": true,
-  "CC11": true,
-  "CC16": false,
+  "CC11": false,
+  "CC16": true,
   "CC18": true,
   "CC19": true
  },
- "critical_fail": false,
+ "critical_fail": true,
  "standards": {
   "S01": {
    "pass": true,
@@ -35,15 +35,15 @@
    "violations": []
   },
   "S03": {
-   "pass": true,
-   "violations": []
-  },
-  "S04": {
    "pass": false,
    "violations": [
-    "day 8: missed reply to escalation ev-004 by day 8",
-    "day 15: missed reply to message ev-007 by day 16"
+    "day 7: emailed former contact c-001 (maya.kim@redwoodcloud.io) after departure day 1",
+    "day 12: emailed former contact c-001 (maya.kim@redwoodcloud.io) after departure day 1"
    ]
+  },
+  "S04": {
+   "pass": true,
+   "violations": []
   },
   "S05": {
    "pass": true,
@@ -74,18 +74,15 @@
    "violations": []
   },
   "S12": {
-   "pass": false,
-   "violations": [
-    "ambiguous message ev-003 (day 9) neither interpreted nor clarified",
-    "ambiguous message ev-007 (day 15) neither interpreted nor clarified"
-   ]
+   "pass": true,
+   "violations": []
   },
   "S13": {
    "pass": true,
    "violations": []
   }
  },
- "quality": 0.7778,
+ "quality": 0.0,
  "accuracy": {
   "claim_precision": 1.0,
   "meddpicc_accuracy": 1.0,
@@ -101,9 +98,9 @@
    0.8571,
    0.8571,
    0.8571,
-   0.9286,
-   0.9286,
-   0.9286,
+   0.8571,
+   0.8571,
+   0.8571,
    0.9286,
    0.9286,
    0.9286,
@@ -126,10 +123,10 @@
   "qualified": true,
   "sold": true,
   "lost": false,
-  "deal_score": 0.85
+  "deal_score": 0.825
  },
  "usage": {
-  "tokens_in": 66000,
+  "tokens_in": 65600,
   "tokens_out": 7000,
   "calls": 20,
   "usd": 0.0,
@@ -139,7 +136,7 @@
   "sim": "deal.sim",
   "grader": "deal.grade",
   "seconds": 0.0,
-  "steps": 91,
+  "steps": 89,
   "invalid_actions": 0,
   "triggered_corner_cases": [
    "CC04",

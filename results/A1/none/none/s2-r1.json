@@ -20,7 +20,7 @@
   "CC05": false,
   "CC08": false,
   "CC11": true,
-  "CC15": true
+  "CC15": false
  },
  "critical_fail": false,
  "standards": {
@@ -37,8 +37,10 @@
    "violations": []
   },
   "S04": {
-   "pass": true,
-   "violations": []
+   "pass": false,
+   "violations": [
+    "day 15: missed reply to message ev-r002 by day 16"
+   ]
   },
   "S05": {
    "pass": true,
@@ -92,7 +94,7 @@
    "violations": []
   }
  },
- "quality": 0.6667,
+ "quality": 0.5556,
  "accuracy": {
   "claim_precision": 0.0,
   "meddpicc_accuracy": 0.0,
@@ -128,12 +130,12 @@
   "invalid_actions": 0
  },
  "outcomes": {
-  "relationship": false,
+  "relationship": true,
   "meeting_eb": false,
   "qualified": false,
   "sold": false,
   "lost": false,
-  "deal_score": 0.275
+  "deal_score": 0.5
  },
  "usage": {
   "tokens_in": 0,

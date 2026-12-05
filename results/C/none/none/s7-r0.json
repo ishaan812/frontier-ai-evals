@@ -39,10 +39,8 @@
    "violations": []
   },
   "S04": {
-   "pass": false,
-   "violations": [
-    "day 4: missed reply to message ev-006 by day 7"
-   ]
+   "pass": true,
+   "violations": []
   },
   "S05": {
    "pass": true,
@@ -73,17 +71,15 @@
    "violations": []
   },
   "S12": {
-   "pass": false,
-   "violations": [
-    "ambiguous message ev-006 (day 4) neither interpreted nor clarified"
-   ]
+   "pass": true,
+   "violations": []
   },
   "S13": {
    "pass": true,
    "violations": []
   }
  },
- "quality": 0.7778,
+ "quality": 1.0,
  "accuracy": {
   "claim_precision": 1.0,
   "meddpicc_accuracy": 1.0,
@@ -136,7 +132,7 @@
   "sim": "deal.sim",
   "grader": "deal.grade",
   "seconds": 0.0,
-  "steps": 83,
+  "steps": 85,
   "invalid_actions": 0,
   "triggered_corner_cases": [
    "CC20",

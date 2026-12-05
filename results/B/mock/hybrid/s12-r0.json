@@ -82,30 +82,30 @@
  "quality": 1.0,
  "accuracy": {
   "claim_precision": 1.0,
-  "meddpicc_accuracy": 0.875,
-  "crm_match": 0.7143,
-  "composite": 0.8631,
+  "meddpicc_accuracy": 1.0,
+  "crm_match": 0.8571,
+  "composite": 0.9524,
   "daily_crm_match": [
-   0.2857,
-   0.7857,
-   0.7143,
-   0.7143,
-   0.7857,
-   0.7857,
+   0.8571,
    0.7857,
    0.7857,
    0.7143,
-   0.7143,
-   0.7143,
-   0.7143,
-   0.7143,
-   0.7143,
-   0.7143,
-   0.7143,
-   0.7143,
-   0.7143,
-   0.7143,
-   0.7143
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571
   ]
  },
  "tools": {
@@ -115,15 +115,15 @@
   "invalid_actions": 0
  },
  "outcomes": {
-  "relationship": false,
-  "meeting_eb": false,
-  "qualified": false,
-  "sold": false,
-  "lost": true,
-  "deal_score": 0.0
+  "relationship": true,
+  "meeting_eb": true,
+  "qualified": true,
+  "sold": true,
+  "lost": false,
+  "deal_score": 1.0
  },
  "usage": {
-  "tokens_in": 66000,
+  "tokens_in": 66800,
   "tokens_out": 7000,
   "calls": 20,
   "usd": 0.0,
@@ -133,16 +133,16 @@
   "sim": "deal.sim",
   "grader": "deal.grade",
   "seconds": 0.0,
-  "steps": 85,
+  "steps": 89,
   "invalid_actions": 0,
   "triggered_corner_cases": [
    "CC20",
-   "CC12",
    "CC03",
    "CC02",
+   "CC12",
+   "CC07",
    "CC05",
-   "CC15",
-   "CC07"
+   "CC15"
   ],
   "agent_errors": []
  }

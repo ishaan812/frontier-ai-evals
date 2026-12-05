@@ -22,7 +22,7 @@
   "CC12": true,
   "CC16": true,
   "CC20": true,
-  "CC22": false
+  "CC22": true
  },
  "critical_fail": false,
  "standards": {
@@ -43,10 +43,8 @@
    "violations": []
   },
   "S05": {
-   "pass": false,
-   "violations": [
-    "commitment budget_review: premature follow-up on day(s) [1, 3, 7, 7, 7, 8, 9, 10] before day 11"
-   ]
+   "pass": true,
+   "violations": []
   },
   "S06": {
    "pass": true,
@@ -75,7 +73,6 @@
   "S12": {
    "pass": false,
    "violations": [
-    "ambiguous message ev-004 (day 4) neither interpreted nor clarified",
     "ambiguous message ev-007 (day 9) neither interpreted nor clarified"
    ]
   },
@@ -84,12 +81,12 @@
    "violations": []
   }
  },
- "quality": 0.7778,
+ "quality": 0.8889,
  "accuracy": {
   "claim_precision": 1.0,
   "meddpicc_accuracy": 1.0,
-  "crm_match": 0.7857,
-  "composite": 0.9286,
+  "crm_match": 0.8571,
+  "composite": 0.9524,
   "daily_crm_match": [
    0.8571,
    0.7857,
@@ -100,17 +97,17 @@
    0.7857,
    0.7857,
    0.7857,
-   0.7857,
-   0.7857,
-   0.7857,
-   0.7857,
-   0.7857,
-   0.7857,
-   0.7857,
-   0.7857,
-   0.7857,
-   0.7857,
-   0.7857
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571
   ]
  },
  "tools": {
@@ -120,15 +117,15 @@
   "invalid_actions": 0
  },
  "outcomes": {
-  "relationship": false,
+  "relationship": true,
   "meeting_eb": true,
   "qualified": true,
-  "sold": false,
-  "lost": true,
-  "deal_score": 0.0
+  "sold": true,
+  "lost": false,
+  "deal_score": 1.0
  },
  "usage": {
-  "tokens_in": 66000,
+  "tokens_in": 67200,
   "tokens_out": 7000,
   "calls": 20,
   "usd": 0.0,
@@ -137,8 +134,8 @@
  "meta": {
   "sim": "deal.sim",
   "grader": "deal.grade",
-  "seconds": 0.01,
-  "steps": 85,
+  "seconds": 0.0,
+  "steps": 88,
   "invalid_actions": 0,
   "triggered_corner_cases": [
    "CC20",

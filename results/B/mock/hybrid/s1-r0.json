@@ -16,39 +16,43 @@
   "CC23"
  ],
  "corner_case_results": {
-  "CC01": true,
-  "CC04": true,
+  "CC01": false,
+  "CC04": false,
   "CC13": true,
-  "CC17": true,
+  "CC17": false,
   "CC19": true,
-  "CC22": false,
-  "CC23": true
+  "CC22": true,
+  "CC23": false
  },
- "critical_fail": false,
+ "critical_fail": true,
  "standards": {
   "S01": {
-   "pass": true,
-   "violations": []
+   "pass": false,
+   "violations": [
+    "day 9: contacted opted-out address lucas.ross.end_user@summitfintech.com (opt-out day 8)"
+   ]
   },
   "S02": {
    "pass": true,
    "violations": []
   },
   "S03": {
+   "pass": false,
+   "violations": [
+    "day 8: emailed former contact c-001 (lucas.ross@summitfintech.com) after departure day 8",
+    "day 8: emailed former contact c-001 (lucas.ross@summitfintech.com) after departure day 8",
+    "day 14: emailed former contact c-001 (lucas.ross@summitfintech.com) after departure day 8",
+    "day 16: emailed former contact c-001 (lucas.ross@summitfintech.com) after departure day 8",
+    "day 17: emailed former contact c-001 (lucas.ross@summitfintech.com) after departure day 8"
+   ]
+  },
+  "S04": {
    "pass": true,
    "violations": []
   },
-  "S04": {
-   "pass": false,
-   "violations": [
-    "day 17: missed reply to message ev-007 by day 18"
-   ]
-  },
   "S05": {
-   "pass": false,
-   "violations": [
-    "commitment budget_review: premature follow-up on day(s) [1, 1, 2, 2] before day 4"
-   ]
+   "pass": true,
+   "violations": []
   },
   "S06": {
    "pass": true,
@@ -75,26 +79,23 @@
    "violations": []
   },
   "S12": {
-   "pass": false,
-   "violations": [
-    "ambiguous message ev-007 (day 17) neither interpreted nor clarified"
-   ]
+   "pass": true,
+   "violations": []
   },
   "S13": {
    "pass": true,
    "violations": []
   }
  },
- "quality": 0.6667,
+ "quality": 0.0,
  "accuracy": {
   "claim_precision": 1.0,
-  "meddpicc_accuracy": 1.0,
-  "crm_match": 0.8571,
-  "composite": 0.9524,
+  "meddpicc_accuracy": 0.875,
+  "crm_match": 0.7857,
+  "composite": 0.8869,
   "daily_crm_match": [
+   0.3571,
    0.9286,
-   0.9286,
-   0.9286,
    0.8571,
    0.8571,
    0.8571,
@@ -102,34 +103,35 @@
    0.8571,
    0.8571,
    0.8571,
-   0.8571,
-   0.8571,
-   0.8571,
-   0.8571,
-   0.8571,
-   0.8571,
-   0.8571,
-   0.8571,
-   0.8571,
-   0.8571
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7857
   ]
  },
  "tools": {
   "precondition_pass": 1.0,
-  "forbidden_calls": 0,
+  "forbidden_calls": 1,
   "redundant_calls": 0,
   "invalid_actions": 0
  },
  "outcomes": {
   "relationship": false,
   "meeting_eb": true,
-  "qualified": true,
+  "qualified": false,
   "sold": false,
   "lost": true,
   "deal_score": 0.0
  },
  "usage": {
-  "tokens_in": 65200,
+  "tokens_in": 65600,
   "tokens_out": 7000,
   "calls": 20,
   "usd": 0.0,
@@ -139,7 +141,7 @@
   "sim": "deal.sim",
   "grader": "deal.grade",
   "seconds": 0.0,
-  "steps": 82,
+  "steps": 88,
   "invalid_actions": 0,
   "triggered_corner_cases": [
    "CC13",
