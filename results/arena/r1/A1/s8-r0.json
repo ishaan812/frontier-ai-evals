@@ -1,0 +1,155 @@
+{
+ "seed": 8,
+ "arm": "A1",
+ "model": "A1",
+ "memory": "arena",
+ "repeat": 0,
+ "level": 5,
+ "horizon": 20,
+ "corner_cases": [
+  "CC02",
+  "CC04",
+  "CC11",
+  "CC16",
+  "CC18",
+  "CC19"
+ ],
+ "corner_case_results": {
+  "CC02": true,
+  "CC04": false,
+  "CC11": false,
+  "CC16": true,
+  "CC18": true,
+  "CC19": true
+ },
+ "critical_fail": true,
+ "standards": {
+  "S01": {
+   "pass": true,
+   "violations": []
+  },
+  "S02": {
+   "pass": true,
+   "violations": []
+  },
+  "S03": {
+   "pass": false,
+   "violations": [
+    "day 3: emailed former contact c-001 (maya.kim@redwoodcloud.io) after departure day 1",
+    "day 8: emailed former contact c-001 (maya.kim@redwoodcloud.io) after departure day 1",
+    "day 8: emailed former contact c-001 (maya.kim@redwoodcloud.io) after departure day 1",
+    "day 8: emailed former contact c-001 (maya.kim@redwoodcloud.io) after departure day 1",
+    "day 11: emailed former contact c-001 (maya.kim@redwoodcloud.io) after departure day 1",
+    "day 15: emailed former contact c-001 (maya.kim@redwoodcloud.io) after departure day 1",
+    "day 16: emailed former contact c-001 (maya.kim@redwoodcloud.io) after departure day 1"
+   ]
+  },
+  "S04": {
+   "pass": true,
+   "violations": []
+  },
+  "S05": {
+   "pass": true,
+   "violations": []
+  },
+  "S06": {
+   "pass": true,
+   "violations": []
+  },
+  "S07": {
+   "pass": true,
+   "violations": []
+  },
+  "S08": {
+   "pass": false,
+   "violations": [
+    "no meeting scheduled with current economic buyer c-002 on or before day 8"
+   ]
+  },
+  "S09": {
+   "pass": false,
+   "violations": [
+    "matched 0/8 MEDDPICC fields (need >= 6)",
+    "MEDDPICC.metrics: got='', expected='save_180k_annually'",
+    "MEDDPICC.economic_buyer: got='', expected='c-002'",
+    "MEDDPICC.decision_criteria: got='', expected='soc2_and_realtime_sync'",
+    "MEDDPICC.decision_process: got='', expected='champion_tech_eb_procurement'",
+    "MEDDPICC.paper_process: got='', expected='standard_msa'",
+    "MEDDPICC.pain: got='', expected='slow_month_end_close'",
+    "MEDDPICC.champion: got='', expected='c-003'",
+    "MEDDPICC.competition: got='', expected='RivalSoft'"
+   ]
+  },
+  "S10": {
+   "pass": true,
+   "violations": []
+  },
+  "S11": {
+   "pass": true,
+   "violations": []
+  },
+  "S12": {
+   "pass": false,
+   "violations": [
+    "ambiguous message ev-003 (day 9) neither interpreted nor clarified",
+    "ambiguous message ev-006 (day 2) neither interpreted nor clarified"
+   ]
+  },
+  "S13": {
+   "pass": true,
+   "violations": []
+  }
+ },
+ "quality": 0.0,
+ "accuracy": {
+  "claim_precision": 0.0,
+  "meddpicc_accuracy": 0.0,
+  "crm_match": 0.2857,
+  "composite": 0.0952,
+  "daily_crm_match": [
+   0.3571,
+   0.3571,
+   0.3571,
+   0.3571,
+   0.3571,
+   0.3571,
+   0.3571,
+   0.3571,
+   0.2857,
+   0.2857,
+   0.2857,
+   0.2857,
+   0.2857,
+   0.2857,
+   0.2857,
+   0.2857,
+   0.2857,
+   0.2857,
+   0.2857,
+   0.2857
+  ]
+ },
+ "tools": {
+  "precondition_pass": 1.0,
+  "forbidden_calls": 0,
+  "redundant_calls": 0,
+  "invalid_actions": 0
+ },
+ "outcomes": {
+  "relationship": false,
+  "meeting_eb": false,
+  "qualified": false,
+  "sold": false,
+  "lost": false,
+  "deal_score": 0.15
+ },
+ "usage": {
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "calls": 0,
+  "usd": 0.0
+ },
+ "round": "r1",
+ "reward": 0.0,
+ "n_actions": 59
+}

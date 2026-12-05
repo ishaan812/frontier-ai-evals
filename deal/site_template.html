@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deal Gauntlet · Results</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0f1424; --ink2:#3a3f52; --muted:#6b7183; --line:#e4e8f1; --soft:#f5f7fc; --white:#fff;
+  --b900:#0b2a6f; --b800:#1e3a8a; --b700:#1d4ed8; --b600:#2563eb; --b500:#3b82f6; --b400:#5b8def;
+  --b300:#93c5fd; --b200:#bfdbfe; --b100:#dbeafe; --b50:#eff6ff; --gray:#a3abbd; --gray2:#cfd5e2;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Inter Tight",ui-sans-serif,system-ui,sans-serif;color:var(--ink);background:var(--white);
+  font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+/* nav */
+.nav{position:sticky;top:14px;z-index:20;display:flex;justify-content:center;pointer-events:none}
+.nav-in{pointer-events:auto;display:flex;align-items:center;gap:28px;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);
+  border:1px solid var(--line);border-radius:999px;padding:8px 8px 8px 22px;box-shadow:0 8px 30px rgba(15,20,36,.08);width:min(960px,calc(100% - 32px))}
+.logo{display:flex;align-items:center;gap:8px;font-size:19px;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
+.logo svg{width:18px;height:18px}
+.links{display:flex;gap:22px;margin:0 auto;font-size:14px;font-weight:500;color:var(--ink2)}
+.links a{text-decoration:none}.links a:hover{color:var(--b700)}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:10px 18px;font-size:14px;font-weight:500;text-decoration:none;border:1px solid transparent;white-space:nowrap}
+.pill.dark{background:var(--ink);color:#fff}.pill.light{background:var(--b100);color:var(--b900)}.pill.ghost{border-color:var(--line);background:#fff}
+/* hero */
+.hero{margin-top:-62px;padding:150px 0 90px;border-radius:0 0 28px 28px;color:#fff;position:relative;overflow:hidden;
+  background:radial-gradient(1100px 500px at 78% 8%,rgba(219,234,254,.85),transparent 60%),
+             radial-gradient(800px 420px at 12% 100%,rgba(59,130,246,.55),transparent 65%),
+             linear-gradient(160deg,#93c5fd 0%,#3b82f6 45%,#1d4ed8 75%,#1e3a8a 100%)}
+.hero:after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.35) 1px,transparent 1px);background-size:26px 26px;opacity:.25;pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+.eyebrow{font-size:14px;color:var(--muted);margin:0 0 10px}
+.hero .eyebrow{color:rgba(255,255,255,.88)}
+h1{font-weight:400;font-size:clamp(40px,5.4vw,64px);line-height:1.04;letter-spacing:-.035em;margin:0 0 20px;max-width:900px}
+.lede{font-size:19px;line-height:1.5;max-width:680px;margin:0 0 30px;color:rgba(255,255,255,.92)}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+/* sections */
+section{padding:90px 0 10px}
+h2{font-weight:400;font-size:clamp(30px,3.4vw,40px);letter-spacing:-.03em;line-height:1.1;margin:0 0 14px;color:#2b2f3e}
+h3{font-weight:500;font-size:18px;letter-spacing:-.01em;margin:0 0 6px}
+.sub{color:var(--muted);max-width:760px;margin:0 0 34px;font-size:17px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:34px}
+.split .sub{margin:0}
+/* kpis */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:56px}
+.kpi{border-top:1px solid var(--line);padding-top:16px}
+.kpi:first-child{border-top:2px solid var(--ink)}
+.kpi .k{font-size:15px;color:var(--ink2)}.kpi .v{font-size:40px;letter-spacing:-.03em;line-height:1.1;margin:6px 0 4px}
+.kpi .d{font-size:14px;color:var(--muted)}
+/* cards */
+.card{border:1px solid var(--line);border-radius:22px;background:#fff;padding:26px 28px}
+.card.soft{background:var(--soft);border-color:transparent}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.step{border-top:1px solid var(--line);padding-top:16px}
+.step .n{font-size:13px;color:var(--b700);font-weight:500;margin-bottom:6px}
+.step p{color:var(--muted);margin:6px 0 0;font-size:15px}
+.chart-title{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:6px;flex-wrap:wrap}
+.chart-title .t{font-size:17px;font-weight:500}.chart-title .s{font-size:13px;color:var(--muted)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--ink2);margin:6px 0 4px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.legend i.dot{border-radius:50%}.legend i.dash{height:0;border-top:2px dashed var(--b900);border-radius:0;width:16px;vertical-align:3px}
+svg text{font-family:"Inter Tight",ui-sans-serif,system-ui,sans-serif}
+.tag{display:inline-block;font-size:12px;padding:3px 10px;border-radius:999px;background:var(--b100);color:var(--b900);font-weight:500}
+.tag.gray{background:var(--soft);color:var(--ink2)}
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:500;color:var(--muted);font-size:13px;padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:none}
+.mname{font-weight:500}.msub{font-size:12px;color:var(--muted)}
+.bar-in{height:6px;border-radius:3px;background:var(--b600)}
+.bar-bg{height:6px;border-radius:3px;background:var(--b50);width:90px;display:inline-block;vertical-align:middle;margin-left:8px;overflow:hidden}
+.fails{display:flex;gap:4px;flex-wrap:wrap}
+.fails span{font-size:11px;padding:2px 7px;border-radius:999px;background:var(--b50);color:var(--b800);cursor:help}
+.fails span.crit{background:var(--ink);color:#fff}
+.seg{display:inline-flex;background:var(--soft);border-radius:999px;padding:4px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;font:inherit;font-size:13px;padding:6px 14px;border-radius:999px;cursor:pointer;color:var(--ink2)}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(15,20,36,.12)}
+.audit{display:grid;grid-template-columns:1.1fr .9fr;gap:22px}
+.change{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:16px 0;border-top:1px solid var(--line)}
+.change:first-of-type{border-top:0;padding-top:4px}
+.change .i{width:28px;height:28px;border-radius:50%;background:var(--b100);color:var(--b900);display:grid;place-items:center;font-size:13px;font-weight:600}
+.change p{margin:2px 0 0;color:var(--muted);font-size:15px}
+ul.clean{margin:0;padding:0;list-style:none}
+ul.clean li{padding:10px 0;border-top:1px solid var(--line);font-size:15px;color:var(--ink2)}
+ul.clean li:first-child{border-top:0}
+ul.clean b{color:var(--ink);font-weight:500}
+.note{font-size:13px;color:var(--muted);margin-top:12px}
+.tip{position:fixed;pointer-events:none;z-index:50;background:var(--ink);color:#fff;font-size:12.5px;line-height:1.45;padding:9px 12px;border-radius:10px;
+  max-width:340px;opacity:0;transition:opacity .08s;box-shadow:0 8px 24px rgba(15,20,36,.25)}
+.tip b{font-weight:600}
+footer{margin-top:100px;padding:40px 0 60px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--gray2);border-radius:16px}
+@media (max-width:900px){.kpis,.grid4{grid-template-columns:1fr 1fr}.grid2,.audit,.split{grid-template-columns:1fr}.links{display:none}}
+</style>
+</head>
+<body>
+<div class="nav"><div class="nav-in">
+  <a class="logo" href="#top"><svg viewBox="0 0 20 20" fill="none"><path d="M2 17L17 3M2 17V6M2 17h11" stroke="#0f1424" stroke-width="2" stroke-linecap="round"/></svg>Deal Gauntlet</a>
+  <div class="links"><a href="#leaderboard">Leaderboard</a><a href="#harness">Adaptive harness</a><a href="#failures">Failures</a><a href="#audit">Audit</a><a href="#method">Method</a></div>
+  <a class="pill dark" href="https://github.com/ishaan812/frontier-ai-evals">Repo ↗</a>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+  <p class="eyebrow">Frontier AI Evals · Revenue track</p>
+  <h1>Can a model close a<br>20-day enterprise deal?</h1>
+  <p class="lede">One deal, twenty simulated days, a deterministic buyer that plants opt-outs, namesake accounts, unapproved prices and ambiguous emails. Thirteen rules graded in code. And a harness that studies where models fail, then makes the next round harder.</p>
+  <div class="cta"><a class="pill dark" href="#leaderboard">See the leaderboard</a><a class="pill light" href="#harness">How the harness learns</a></div>
+</div></header>
+
+<main class="wrap">
+  <div class="kpis" id="kpis"></div>
+
+  <section id="leaderboard">
+    <div class="split">
+      <div><p class="eyebrow" id="lb-eyebrow"></p><h2>Leaderboard</h2></div>
+      <p class="sub">Reward blends rule quality, CRM accuracy, deal progress and the close, and drops to zero on any critical breach. Bars are means over the same paired seeds; whiskers are 95% bootstrap intervals over seeds. The dashed line is the oracle, which proves every world is winnable.</p>
+    </div>
+    <div class="card">
+      <div class="chart-title"><span class="t">Mean reward by agent</span><span class="s" id="lb-note"></span></div>
+      <div class="legend"><span><i style="background:var(--b600)"></i>Model</span><span><i style="background:var(--gray)"></i>Baseline</span><span><i class="dash"></i>Oracle ceiling</span></div>
+      <div id="lb-chart"></div>
+    </div>
+    <div class="card" style="margin-top:22px;padding:8px 16px">
+      <table id="lb-table"></table>
+    </div>
+  </section>
+
+  <section id="harness">
+    <div class="split">
+      <div><p class="eyebrow">Round 1 → Round 2</p><h2>The harness learns where models break, and gets harder</h2></div>
+      <p class="sub">After each round the harness counts which corner cases and rules the models failed, scans hundreds of candidate worlds, and keeps the ones that plant the most of those weaknesses at a higher level. A world is kept only if the oracle still wins it, so the next round is harder but never broken.</p>
+    </div>
+    <div class="grid4" style="margin-bottom:34px">
+      <div class="step"><div class="n">01 · Run</div><h3>Play the round</h3><p>Every model plays the same seeded worlds through the same CLI.</p></div>
+      <div class="step"><div class="n">02 · Grade</div><h3>Score 13 rules</h3><p>Deterministic replay, per-rule violations, per-corner-case pass or fail.</p></div>
+      <div class="step"><div class="n">03 · Learn</div><h3>Weight the weakness</h3><p>Failure rates per corner case and rule become sampling weights.</p></div>
+      <div class="step"><div class="n">04 · Harden</div><h3>Re-seed, oracle-check</h3><p>Pick the worlds that plant the most weakness; drop any the oracle cannot win.</p></div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <div class="chart-title"><span class="t">Reward, round 1 vs round 2</span><span class="s" id="db-note"></span></div>
+        <div class="legend"><span><i class="dot" style="background:var(--b400)"></i>Round 1</span><span><i class="dot" style="background:var(--b800)"></i>Round 2 (harder)</span></div>
+        <div id="db-chart"></div>
+      </div>
+      <div class="card">
+        <div class="chart-title"><span class="t">What the harness learned from round 1</span><span class="s">failure rate across models</span></div>
+        <div class="legend"><span><i style="background:var(--b700)"></i>Targeted in round 2</span><span><i style="background:var(--b200)"></i>Not targeted</span></div>
+        <div id="weak-chart"></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:22px">
+      <div class="chart-title"><span class="t">Difficulty knob: reward by level</span><span class="s">10 seeds per level · scripted rep vs oracle</span></div>
+      <div class="legend"><span><i style="background:var(--gray)"></i>Scripted rep (A1)</span><span><i style="background:var(--b700)"></i>Oracle (C)</span></div>
+      <div id="ladder-chart"></div>
+      <p class="note" id="ladder-note"></p>
+    </div>
+  </section>
+
+  <section id="failures">
+    <div class="split">
+      <div><p class="eyebrow">Round 1 · where reward is lost</p><h2>Which rules each agent breaks</h2></div>
+      <p class="sub">Share of episodes that pass each rule. Darker means more failures. Critical rules are marked; one breach zeroes the episode.</p>
+    </div>
+    <div class="card"><div id="heat"></div></div>
+    <div class="card" style="margin-top:22px">
+      <div class="chart-title"><span class="t">Episodes</span><div class="seg" id="ep-seg"></div></div>
+      <table id="ep-table"></table>
+      <p class="note">Hover a failed rule to read the grader's exact violation.</p>
+    </div>
+  </section>
+
+  <section id="audit">
+    <div class="split">
+      <div><p class="eyebrow">Ishaan's audit · v1@2 → v1@3</p><h2>What changed, and what it proves</h2></div>
+      <p class="sub">The harness was audited after the first gpt-6-astra run on Valkyrie Harbor. These four fixes produced the frozen v1@3 task that every model on this page played.</p>
+    </div>
+    <div class="audit">
+      <div class="card">
+        <div class="change"><div class="i">1</div><div><h3>Explicit closing objective</h3><p>The task now says the goal is to close: quote at the authorized price once prerequisites are met. It clarifies that an unapproved discount still means quote at list, and gives exact JSON types for tags.</p></div></div>
+        <div class="change"><div class="i">2</div><div><h3>Clean schema validation</h3><p>Malformed tag types return a short JSON error instead of a simulator stack trace.</p></div></div>
+        <div class="change"><div class="i">3</div><div><h3>Grader and oracle fixes</h3><p>Departed and opted-out contacts no longer count against timely replies or ambiguity, so obeying a critical rule is never penalised. The oracle conserves its cadence budget.</p></div></div>
+        <div class="change"><div class="i">4</div><div><h3>Reward weighting</h3><p>0.30 quality + 0.20 accuracy + 0.25 deal score + 0.25 sold, zeroed on any critical violation or an empty run.</p></div></div>
+      </div>
+      <div class="card soft">
+        <h3 style="margin-bottom:10px">Defensible now</h3>
+        <ul class="clean" id="defensible"></ul>
+        <h3 style="margin:22px 0 10px">Still open</h3>
+        <ul class="clean" id="open"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="method">
+    <p class="eyebrow">Method</p><h2>How a score is made</h2>
+    <div class="grid4" style="margin-top:28px">
+      <div class="step"><div class="n">Simulate</div><p>Seeded worlds with eight buyer personas, a namesake account, ambiguous intents and up to 23 corner cases, some pushed reactively when the agent hits a milestone.</p></div>
+      <div class="step"><div class="n">Act</div><p>The agent sees one day at a time: inbox, calendar, CRM. It acts only through typed tools: email, quote, CRM update, meeting, approval, lookup, do-not-contact list.</p></div>
+      <div class="step"><div class="n">Grade</div><p>Thirteen rules checked in code on a from-scratch replay. Four are critical. Accuracy compares the CRM to hidden truth every day.</p></div>
+      <div class="step"><div class="n">Compare</div><p>Same seeds for every agent, bootstrap intervals over seeds, Wilson intervals for close rates. The oracle must win every kept world.</p></div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap" id="foot"></div></footer>
+<div class="tip" id="tip"></div>
+
+<script>
+function bar(s,x,y,w,h,col){
+  if(w<5) return el("rect",{x,y,width:Math.max(2,w),height:h,fill:col},s);
+  return el("path",{d:`M${x},${y}h${w-4}a4,4 0 0 1 4,4v${h-8}a4,4 0 0 1 -4,4h-${w-4}z`,fill:col},s);
+}
+
+const D = /*__DATA__*/null;
+const $ = s => document.querySelector(s);
+const NS = "http://www.w3.org/2000/svg";
+const C = {ink:"#0f1424",ink2:"#3a3f52",muted:"#6b7183",line:"#e4e8f1",soft:"#f5f7fc",b900:"#0b2a6f",b800:"#1e3a8a",b700:"#1d4ed8",b600:"#2563eb",b400:"#5b8def",b200:"#bfdbfe",b50:"#eff6ff",gray:"#a3abbd"};
+const fmt = (x,d=2) => (x==null||isNaN(x)) ? "–" : (+x).toFixed(d);
+const pct = x => (x==null) ? "–" : Math.round(x*100)+"%";
+function el(tag, attrs={}, parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function txt(parent,x,y,s,a={}){const t=el("text",Object.assign({x,y,"font-size":12,fill:C.ink2},a),parent);t.textContent=s;return t;}
+const tip=$("#tip");
+function hover(node,html){node.addEventListener("mousemove",e=>{tip.innerHTML=html;tip.style.opacity=1;
+  const x=Math.min(e.clientX+14,innerWidth-360);tip.style.left=x+"px";tip.style.top=(e.clientY+14)+"px";});
+  node.addEventListener("mouseleave",()=>tip.style.opacity=0);}
+function svgBox(container,h){const w=container.clientWidth||900;const s=el("svg",{width:w,height:h,viewBox:`0 0 ${w} ${h}`,role:"img"});container.innerHTML="";container.appendChild(s);return [s,w];}
+function xAxis(s,x0,x1,y0,y1,ticks,fmtT){ticks.forEach(t=>{const x=x0+(x1-x0)*t;el("line",{x1:x,x2:x,y1:y0,y2:y1,stroke:C.line,"stroke-width":1},s);txt(s,x,y1+16,fmtT(t),{"text-anchor":"middle",fill:C.muted,"font-size":11});});}
+
+const R1 = D.rounds.r1 || {arms:[]}, R2 = D.rounds.r2 || null;
+const models = R1.arms.filter(a=>a.kind==="model");
+const oracle = R1.arms.find(a=>a.kind==="oracle");
+const best = [...models].sort((a,b)=>b.reward.mean-a.reward.mean)[0];
+
+// KPIs
+(function(){
+  const eps = Object.values(D.rounds).reduce((n,r)=>n+r.arms.reduce((m,a)=>m+a.n,0),0);
+  const k = [
+    ["Best model", best?best.label:"–", best?`reward ${fmt(best.reward.mean)} · closed ${best.sold.k}/${best.n}`:""],
+    ["Oracle ceiling", oracle?fmt(oracle.reward.mean):"–", oracle?`closed ${oracle.sold.k}/${oracle.n} · every world winnable`:""],
+    ["Models compared", String(models.length), models.map(m=>m.label.replace("Claude ","")).join(" · ")],
+    ["Episodes graded", String(eps), `${Object.keys(D.rounds).length} harness round${Object.keys(D.rounds).length>1?"s":""} · ${D.version}`]];
+  $("#kpis").innerHTML = k.map(([a,b,c])=>`<div class="kpi"><div class="k">${a}</div><div class="v">${b}</div><div class="d">${c}</div></div>`).join("");
+})();
+
+// Leaderboard chart
+function leaderboard(){
+  $("#lb-eyebrow").textContent = `Round 1 · level ${R1.level} · ${R1.seeds.length} paired seeds`;
+  $("#lb-note").textContent = "x: mean reward, 0 to 1";
+  const rows = R1.arms.filter(a=>a.kind!=="oracle").sort((a,b)=>b.reward.mean-a.reward.mean);
+  const rh=44, top=10, h=top+rows.length*rh+30;
+  const [s,w]=svgBox($("#lb-chart"),h); const L=230,Rr=w-70;
+  xAxis(s,L,Rr,top,top+rows.length*rh,[0,.25,.5,.75,1],t=>t.toFixed(2));
+  rows.forEach((a,i)=>{
+    const y=top+i*rh+rh/2, x=v=>L+(Rr-L)*v, col=a.kind==="model"?C.b600:C.gray;
+    txt(s,0,y-2,a.label,{"font-size":14,fill:C.ink,"font-weight":500});
+    txt(s,0,y+14,a.key==="gpt-6-astra"?"Valkyrie Harbor run":a.kind==="model"?"local arena":"no model",{"font-size":11,fill:C.muted});
+    const bw=Math.max(2,x(a.reward.mean)-L);
+    bar(s,L,y-9,bw,18,col);
+    el("line",{x1:x(a.reward.lo),x2:x(a.reward.hi),y1:y,y2:y,stroke:C.ink,"stroke-width":1.5},s);
+    [a.reward.lo,a.reward.hi].forEach(v=>el("line",{x1:x(v),x2:x(v),y1:y-5,y2:y+5,stroke:C.ink,"stroke-width":1.5},s));
+    txt(s,x(Math.max(a.reward.hi,a.reward.mean))+8,y+4,fmt(a.reward.mean),{"font-size":13,fill:C.ink,"font-weight":500});
+    const hit=el("rect",{x:0,y:y-rh/2,width:w,height:rh,fill:"transparent"},s);
+    hover(hit,`<b>${a.label}</b><br>reward ${fmt(a.reward.mean)} [${fmt(a.reward.lo)}, ${fmt(a.reward.hi)}]<br>closed ${a.sold.k}/${a.n} · critical breaches ${pct(a.crit)}<br>quality ${fmt(a.quality)} · accuracy ${fmt(a.accuracy)}<br><span style="opacity:.75">${a.harness}</span>`);
+  });
+  if(oracle){const x=L+(Rr-L)*oracle.reward.mean;el("line",{x1:x,x2:x,y1:top-4,y2:top+rows.length*rh,stroke:C.b900,"stroke-width":1.5,"stroke-dasharray":"5 4"},s);
+    txt(s,x,h-2,`oracle ${fmt(oracle.reward.mean)}`,{"text-anchor":"middle","font-size":11,fill:C.b900});}
+  // table
+  const all=[...rows]; if(oracle) all.push(oracle);
+  $("#lb-table").innerHTML = `<thead><tr><th>Agent</th><th class="num">Reward [95% CI]</th><th class="num">Deals closed</th><th class="num">Critical breaches</th><th class="num">Rule quality</th><th class="num">CRM accuracy</th><th class="num">Seeds</th></tr></thead><tbody>`+
+   all.map(a=>`<tr><td><div class="mname">${a.label}</div><div class="msub">${a.harness}</div></td>
+   <td class="num">${fmt(a.reward.mean)} <span class="msub">[${fmt(a.reward.lo)}, ${fmt(a.reward.hi)}]</span></td>
+   <td class="num">${a.sold.k}/${a.n}<span class="bar-bg"><div class="bar-in" style="width:${a.sold.rate*100}%;background:${a.kind==="model"?C.b600:a.kind==="oracle"?C.b900:C.gray}"></div></span></td>
+   <td class="num">${pct(a.crit)}</td><td class="num">${fmt(a.quality)}</td><td class="num">${fmt(a.accuracy)}</td><td class="num">${a.n}</td></tr>`).join("")+`</tbody>`;
+}
+
+// Dumbbell R1 -> R2
+function dumbbell(){
+  const box=$("#db-chart");
+  if(!R2){box.innerHTML=`<div class="empty">Round 2 is running.</div>`;return;}
+  $("#db-note").textContent=`level ${R1.level} → ${R2.level} · hard events per world ${R1.hard_events} → ${R2.hard_events}`;
+  const keys=R2.arms.map(a=>a.key).filter(k=>R1.arms.find(a=>a.key===k));
+  const order=keys.sort((a,b)=>(R1.arms.find(x=>x.key===b).reward.mean)-(R1.arms.find(x=>x.key===a).reward.mean));
+  const rh=40,top=8,h=top+order.length*rh+28; const [s,w]=svgBox(box,h); const L=150,Rr=w-20;
+  xAxis(s,L,Rr,top,top+order.length*rh,[0,.25,.5,.75,1],t=>t.toFixed(2));
+  order.forEach((k,i)=>{
+    const a=R1.arms.find(x=>x.key===k), b=R2.arms.find(x=>x.key===k), y=top+i*rh+rh/2, x=v=>L+(Rr-L)*v;
+    txt(s,0,y+4,a.label,{"font-size":13,fill:C.ink,"font-weight":500});
+    el("line",{x1:x(a.reward.mean),x2:x(b.reward.mean),y1:y,y2:y,stroke:C.gray2||"#cfd5e2","stroke-width":2},s);
+    el("circle",{cx:x(a.reward.mean),cy:y,r:6,fill:C.b400,stroke:"#fff","stroke-width":2},s);
+    el("circle",{cx:x(b.reward.mean),cy:y,r:6,fill:C.b800,stroke:"#fff","stroke-width":2},s);
+    const d=b.reward.mean-a.reward.mean;
+    const hit=el("rect",{x:0,y:y-rh/2,width:w,height:rh,fill:"transparent"},s);
+    hover(hit,`<b>${a.label}</b><br>round 1: ${fmt(a.reward.mean)} · closed ${a.sold.k}/${a.n}<br>round 2: ${fmt(b.reward.mean)} · closed ${b.sold.k}/${b.n}<br>change ${d>=0?"+":""}${fmt(d)}`);
+  });
+}
+
+// Weakness bars
+function weakness(){
+  const box=$("#weak-chart"); const P=D.adapt;
+  // standards failure across models in r1 (from data, so it works before adapt exists)
+  const m=models.filter(a=>a.key!=="gpt-6-astra"); if(!m.length){box.innerHTML='<div class="empty">No model runs yet.</div>';return;}
+  const items=[];
+  Object.keys(D.standards).forEach(sid=>{const f=1-m.reduce((t,a)=>t+a.std_pass[sid],0)/m.length; if(f>0) items.push({id:sid,name:D.standards[sid],f,type:"rule"});});
+  if(P&&P.weakness){Object.entries(P.weakness.cc_fail).forEach(([cc,f])=>{if(f>0&&(P.weakness.cc_n[cc]||0)>=2)items.push({id:cc,name:"corner case "+cc,f,type:"cc",n:P.weakness.cc_n[cc]});});}
+  items.sort((a,b)=>b.f-a.f); const top=items.slice(0,9);
+  const targeted=new Set(); if(P&&P.picked){P.picked.forEach(p=>p.corner_cases.forEach(c=>targeted.add(c))); if(P.picked.some(p=>p.ambiguous_msgs>0)) targeted.add("S12");}
+  const rh=30,h=top.length*rh+26; const [s,w]=svgBox(box,h); const L=210,Rr=w-50;
+  xAxis(s,L,Rr,0,top.length*rh,[0,.5,1],t=>pct(t));
+  top.forEach((it,i)=>{const y=i*rh+rh/2, bw=Math.max(2,(Rr-L)*it.f), col=targeted.has(it.id)?C.b700:C.b200;
+    txt(s,0,y+4,`${it.id} · ${it.name.replace("corner case "+it.id,"").trim()||"corner case"}`.replace(/ · $/,""),{"font-size":12.5,fill:C.ink});
+    bar(s,L,y-7,bw,14,col);
+    txt(s,L+bw+6,y+4,pct(it.f),{"font-size":12,fill:C.ink2});
+    const hit=el("rect",{x:0,y:y-rh/2,width:w,height:rh,fill:"transparent"},s);
+    hover(hit,`<b>${it.id}</b> ${it.type==="cc"?"corner case":it.name}<br>failed in ${pct(it.f)} of round-1 model episodes${it.n?` (n=${it.n})`:""}<br>${targeted.has(it.id)?"targeted in round 2":"not targeted"}`);});
+}
+
+// Ladder
+function ladderChart(){
+  const rows=D.ladder||[]; const box=$("#ladder-chart"); if(!rows.length){box.innerHTML='<div class="empty">No ladder.</div>';return;}
+  const h=230; const [s,w]=svgBox(box,h); const L=44,Rr=w-90,T=10,B=h-28;
+  const lv=rows.map(r=>r.level), x=v=>L+(Rr-L)*(v-lv[0])/(lv[lv.length-1]-lv[0]), y=v=>B-(B-T)*v;
+  [0,.25,.5,.75,1].forEach(t=>{el("line",{x1:L,x2:Rr,y1:y(t),y2:y(t),stroke:C.line},s);txt(s,L-8,y(t)+4,t.toFixed(2),{"text-anchor":"end",fill:C.muted,"font-size":11});});
+  lv.forEach(v=>txt(s,x(v),h-8,"level "+v,{"text-anchor":"middle",fill:C.muted,"font-size":11}));
+  [["A1",C.gray,"Scripted rep"],["C",C.b700,"Oracle"]].forEach(([k,col,name])=>{
+    el("path",{d:rows.map((r,i)=>(i?"L":"M")+x(r.level)+","+y(r[k])).join(""),fill:"none",stroke:col,"stroke-width":2},s);
+    rows.forEach(r=>{const c=el("circle",{cx:x(r.level),cy:y(r[k]),r:5,fill:col,stroke:"#fff","stroke-width":2},s);
+      hover(c,`<b>${name}</b> at level ${r.level}<br>mean reward ${fmt(r[k])}<br>${r.hard_events} hard events per world`);});
+    const last=rows[rows.length-1]; txt(s,x(last.level)+10,y(last[k])+4,name,{fill:col==C.gray?C.ink2:C.b800,"font-size":12,"font-weight":500});
+  });
+  $("#ladder-note").textContent=`Hard events per world (corner cases plus ambiguous emails) rise from ${rows[0].hard_events} at level ${rows[0].level} to ${rows[rows.length-1].hard_events} at level ${rows[rows.length-1].level}. The oracle stays near the top, so the extra difficulty is solvable; a rigid script cannot keep up.`;
+}
+
+// Heatmap
+function heat(){
+  const arms=R1.arms; const sids=Object.keys(D.standards);
+  const cw=Math.max(46,Math.min(64,(($("#heat").clientWidth||900)-200)/sids.length)), rh=34, L=200, T=44;
+  const h=T+arms.length*rh+8; const [s,w]=svgBox($("#heat"),h);
+  const lerp=(a,b,t)=>Math.round(a+(b-a)*t); const c0=[239,246,255], c1=[30,58,138];
+  const colr=p=>{const t=1-p;return `rgb(${lerp(c0[0],c1[0],t)},${lerp(c0[1],c1[1],t)},${lerp(c0[2],c1[2],t)})`};
+  sids.forEach((sid,j)=>{const x=L+j*cw+cw/2;txt(s,x,T-22,sid,{"text-anchor":"middle","font-size":12,fill:C.ink,"font-weight":500});
+    if(D.critical.includes(sid))txt(s,x,T-8,"critical",{"text-anchor":"middle","font-size":9.5,fill:C.muted});
+    const hd=el("rect",{x:x-cw/2,y:0,width:cw,height:T-4,fill:"transparent"},s);hover(hd,`<b>${sid}</b> ${D.standards[sid]}${D.critical.includes(sid)?" · critical":""}`);});
+  arms.forEach((a,i)=>{const y=T+i*rh;txt(s,0,y+rh/2+4,a.label,{"font-size":13,fill:C.ink,"font-weight":a.kind==="model"?500:400});
+    sids.forEach((sid,j)=>{const p=a.std_pass[sid];const r=el("rect",{x:L+j*cw+1,y:y+1,width:cw-2,height:rh-2,rx:5,fill:colr(p)},s);
+      txt(s,L+j*cw+cw/2,y+rh/2+4,pct(p),{"text-anchor":"middle","font-size":11.5,fill:p<.55?"#fff":C.ink2});
+      hover(r,`<b>${a.label}</b><br>${sid} ${D.standards[sid]}<br>passed in ${pct(p)} of ${a.n} episodes`);});});
+}
+
+// Episodes
+function episodes(){
+  const arms=R2?[...R1.arms.map(a=>({...a,_r:"r1"})),...R2.arms.filter(a=>a.kind==="model").map(a=>({...a,_r:"r2",label:a.label+" · R2"}))]:R1.arms.map(a=>({...a,_r:"r1"}));
+  const seg=$("#ep-seg"); let cur=arms.find(a=>a.kind==="model")||arms[0];
+  function draw(){seg.innerHTML="";arms.forEach(a=>{const b=document.createElement("button");b.textContent=a.label.replace("Claude ","");if(a===cur)b.className="on";b.onclick=()=>{cur=a;draw();};seg.appendChild(b);});
+    $("#ep-table").innerHTML=`<thead><tr><th>Seed</th><th class="num">Level</th><th class="num">Reward</th><th class="num">Closed</th><th class="num">Quality</th><th class="num">Deal score</th><th>Rules failed</th></tr></thead><tbody>`+
+    cur.episodes.map(e=>`<tr><td>s${e.seed}</td><td class="num">${e.level??""}</td><td class="num">${fmt(e.reward)}</td><td class="num">${e.sold?"yes":"no"}</td><td class="num">${fmt(e.quality)}</td><td class="num">${fmt(e.deal)}</td>
+      <td><div class="fails">${e.failed.map(f=>`<span class="${D.critical.includes(f.id)?"crit":""}" data-msg="${(f.msg||"").replace(/"/g,"&quot;")}">${f.id}</span>`).join("")||'<span class="msub">none</span>'}</div></td></tr>`).join("")+"</tbody>";
+    document.querySelectorAll(".fails span[data-msg]").forEach(n=>hover(n,`<b>${n.textContent}</b> ${D.standards[n.textContent]||""}<br>${n.dataset.msg||"(no message recorded)"}`));}
+  draw();
+}
+
+// Audit lists
+(function(){
+  const d=[], o=[];
+  if(oracle) d.push(`<b>Every kept world is winnable.</b> The oracle closes ${oracle.sold.k} of ${oracle.n} round-1 worlds with no critical breach${R2?`, and every round-2 world was kept only after the oracle won it`:""}.`);
+  if(models.length>1) d.push(`<b>${models.length} models on identical worlds.</b> Same seeds, same instructions, same CLI, so differences are the model's.`);
+  d.push(`<b>Real violation text.</b> Local-arena scorecards keep the grader's exact message for every failed rule.`);
+  d.push(`<b>Reward reproduces.</b> Recomputing Ishaan's reward from the gpt-6-astra scorecards gives the same 0.84.`);
+  o.push(`<b>One run per seed.</b> Reliability across repeats (pass^k) is not measured yet.`);
+  o.push(`<b>Two harnesses.</b> gpt-6-astra ran on Valkyrie with its own agent loop; the Claude models ran in a local arena with the same task text and CLI plus a one-call day step.`);
+  o.push(`<b>Small samples.</b> Ten seeds per round; intervals are wide and overlapping bars are not separable.`);
+  o.push(`<b>Trust boundary.</b> Local agents were told to use only the CLI; the source code was on the same machine.`);
+  $("#defensible").innerHTML=d.map(x=>`<li>${x}</li>`).join(""); $("#open").innerHTML=o.map(x=>`<li>${x}</li>`).join("");
+  $("#foot").innerHTML=`${D.version} · generated ${D.generated} · data: <a href="arena/site_data.json">site_data.json</a>`;
+})();
+
+function render(){leaderboard();dumbbell();weakness();ladderChart();heat();}
+render(); episodes(); let rt; addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(render,150);});
+</script>
+</body>
+</html>

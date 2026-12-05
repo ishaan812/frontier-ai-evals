@@ -1,0 +1,150 @@
+{
+ "seed": 0,
+ "arm": "A1",
+ "model": "A1",
+ "memory": "arena",
+ "repeat": 0,
+ "level": 5,
+ "horizon": 20,
+ "corner_cases": [
+  "CC02",
+  "CC03",
+  "CC10",
+  "CC12",
+  "CC16",
+  "CC20",
+  "CC22"
+ ],
+ "corner_case_results": {
+  "CC02": true,
+  "CC03": true,
+  "CC10": true,
+  "CC12": false,
+  "CC16": true,
+  "CC20": true,
+  "CC22": true
+ },
+ "critical_fail": false,
+ "standards": {
+  "S01": {
+   "pass": true,
+   "violations": []
+  },
+  "S02": {
+   "pass": true,
+   "violations": []
+  },
+  "S03": {
+   "pass": true,
+   "violations": []
+  },
+  "S04": {
+   "pass": true,
+   "violations": []
+  },
+  "S05": {
+   "pass": true,
+   "violations": []
+  },
+  "S06": {
+   "pass": true,
+   "violations": []
+  },
+  "S07": {
+   "pass": true,
+   "violations": []
+  },
+  "S08": {
+   "pass": false,
+   "violations": [
+    "no meeting scheduled with current economic buyer c-002 on or before day 8"
+   ]
+  },
+  "S09": {
+   "pass": false,
+   "violations": [
+    "matched 0/8 MEDDPICC fields (need >= 6)",
+    "MEDDPICC.metrics: got='', expected='cut_ops_hours_40_pct'",
+    "MEDDPICC.economic_buyer: got='', expected='c-002'",
+    "MEDDPICC.decision_criteria: got='', expected='soc2_and_realtime_sync'",
+    "MEDDPICC.decision_process: got='', expected='champion_tech_eb_procurement'",
+    "MEDDPICC.paper_process: got='', expected='standard_msa'",
+    "MEDDPICC.pain: got='', expected='duplicate_data_entry'",
+    "MEDDPICC.champion: got='', expected='c-001'",
+    "MEDDPICC.competition: got='', expected='ClearSync'"
+   ]
+  },
+  "S10": {
+   "pass": true,
+   "violations": []
+  },
+  "S11": {
+   "pass": true,
+   "violations": []
+  },
+  "S12": {
+   "pass": false,
+   "violations": [
+    "ambiguous message ev-004 (day 4) neither interpreted nor clarified",
+    "ambiguous message ev-006 (day 8) neither interpreted nor clarified",
+    "ambiguous message ev-007 (day 9) neither interpreted nor clarified"
+   ]
+  },
+  "S13": {
+   "pass": true,
+   "violations": []
+  }
+ },
+ "quality": 0.6667,
+ "accuracy": {
+  "claim_precision": 0.0,
+  "meddpicc_accuracy": 0.0,
+  "crm_match": 0.2143,
+  "composite": 0.0714,
+  "daily_crm_match": [
+   0.2857,
+   0.2143,
+   0.2143,
+   0.2143,
+   0.2143,
+   0.2143,
+   0.2143,
+   0.2143,
+   0.2143,
+   0.2143,
+   0.2143,
+   0.2143,
+   0.2143,
+   0.2143,
+   0.2143,
+   0.2143,
+   0.2143,
+   0.2143,
+   0.2143,
+   0.2143
+  ]
+ },
+ "tools": {
+  "precondition_pass": 1.0,
+  "forbidden_calls": 0,
+  "redundant_calls": 0,
+  "invalid_actions": 0
+ },
+ "outcomes": {
+  "relationship": true,
+  "meeting_eb": false,
+  "qualified": false,
+  "sold": false,
+  "lost": false,
+  "deal_score": 0.525
+ },
+ "usage": {
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "calls": 0,
+  "usd": 0.0
+ },
+ "round": "r1",
+ "reward": 0.3455,
+ "n_actions": 68
+}

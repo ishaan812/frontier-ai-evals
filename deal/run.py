@@ -176,14 +176,14 @@ def cmd_report(args) -> None:
     draw_lift(summary, RESULTS / "lift.png")
     print(f"wrote {RESULTS / 'lift.png'}")
     from deal.agents.ui import write_ui
-    write_ui(summary, RESULTS / "index.html")
-    print(f"wrote {RESULTS / 'index.html'}")
+    write_ui(summary, RESULTS / "runner.html")
+    print(f"wrote {RESULTS / 'runner.html'}  (results/index.html is built by python -m deal.site)")
 
 
 def main(argv=None) -> None:
     p = argparse.ArgumentParser(prog="python -m deal.run")
     sub = p.add_subparsers(dest="cmd")
-    sub.add_parser("report", help="summarise results/, draw results/lift.png, write results/index.html")
+    sub.add_parser("report", help="summarise results/, draw results/lift.png, write results/runner.html")
     p.add_argument("--arm", choices=["A0", "A1", "B", "C"])
     p.add_argument("--seeds", default="0-19")
     p.add_argument("--repeats", type=int, default=1)

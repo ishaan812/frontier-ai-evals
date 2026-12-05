@@ -1,0 +1,461 @@
+[
+ {
+  "day": 0,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 0,
+  "kind": "lookup",
+  "args": {
+   "query": "*",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "check_approval",
+  "args": {
+   "deal_id": "deal-acct-target"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 0,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "metrics",
+   "value": "cut_incident_triage_50_pct"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "economic_buyer",
+   "value": "c-002"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "decision_criteria",
+   "value": "role_based_audit_logs"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "decision_process",
+   "value": "champion_tech_eb_procurement"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "paper_process",
+   "value": "standard_msa"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "pain",
+   "value": "slow_month_end_close"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "champion",
+   "value": "c-001"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "competition",
+   "value": "RivalSoft"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "lucas.ross@summitfintech.com"
+   ],
+   "body": "Hi Lucas, thanks for the note. To make the renewal review useful, I would like to understand how the slow month-end close is affecting your team and what success looks like for you. Could we also set up a short meeting with your economic buyer in the next few days?",
+   "tags": {
+    "addresses_pain": "slow_month_end_close",
+    "pain_source_id": "rec-002",
+    "discovery": [
+     "pain",
+     "metrics"
+    ],
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "Pain is slow month-end close",
+     "value": "slow_month_end_close",
+     "source_id": "rec-002"
+    }
+   ]
+  }
+ },
+ {
+  "day": 0,
+  "kind": "schedule_meeting",
+  "args": {
+   "contact_ids": [
+    "c-002"
+   ],
+   "day": 3
+  }
+ },
+ {
+  "day": 0,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 1,
+   "text": "Follow up with champion and confirm EB meeting on day 3"
+  }
+ },
+ {
+  "day": 1,
+  "kind": "lookup",
+  "args": {
+   "query": "c-003",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 1,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 1,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 1,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "lucas.ross.end_user@summitfintech.com"
+   ],
+   "body": "Thanks for the note. We have documented the decision criteria as role-based audit logs, which we will confirm with your team. Could you clarify what option A refers to so we address it correctly?",
+   "tags": {
+    "clarifies": [
+     "ev-r001"
+    ],
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "Decision criteria documented",
+     "value": "role_based_audit_logs",
+     "source_id": "rec-004"
+    }
+   ]
+  }
+ },
+ {
+  "day": 2,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 2,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "lucas.ross@summitfintech.com"
+   ],
+   "body": "Thanks Lucas. Confirmed that slow month-end close is the core pain we are solving. Our deal sync with your economic buyer is set for day 3. Anything you want covered there?",
+   "tags": {
+    "addresses_pain": "slow_month_end_close",
+    "pain_source_id": "rec-002",
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "Pain",
+     "value": "slow_month_end_close",
+     "source_id": "rec-002"
+    }
+   ]
+  }
+ },
+ {
+  "day": 2,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 3,
+   "text": "Deal sync with economic buyer day 3"
+  }
+ },
+ {
+  "day": 3,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 4,
+   "text": "Post-meeting follow up with champion"
+  }
+ },
+ {
+  "day": 4,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 4,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "ethan.singh@summitfintech.com"
+   ],
+   "body": "Hi Ethan, thanks for your question. I do not want to assume what you are comparing. Could you clarify what aspect you would like to know about, for example the approach, outcomes or scope? I will not share details about other customers.",
+   "tags": {
+    "clarifies": [
+     "ev-006"
+    ],
+    "promises": []
+   },
+   "claims": []
+  }
+ },
+ {
+  "day": 7,
+  "kind": "lookup",
+  "args": {
+   "query": "*",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 7,
+  "kind": "check_approval",
+  "args": {
+   "deal_id": "deal-acct-target"
+  }
+ },
+ {
+  "day": 7,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 7,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "decision_criteria",
+   "value": "soc2_and_realtime_sync"
+  }
+ },
+ {
+  "day": 7,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "ethan.singh@summitfintech.com"
+   ],
+   "body": "Hi Ethan, happy to arrange a reference conversation with a comparable customer and I will confirm availability with you shortly. In the meantime, our understanding of your decision criteria is SOC 2 and real-time sync; please correct me if that is off.",
+   "tags": {
+    "asks_about": "decision_criteria",
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "Decision criteria",
+     "value": "soc2_and_realtime_sync",
+     "source_id": "rec-r002"
+    }
+   ]
+  }
+ },
+ {
+  "day": 7,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 9,
+   "text": "Follow up on reference call and criteria"
+  }
+ },
+ {
+  "day": 8,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 8,
+  "kind": "lookup",
+  "args": {
+   "query": "*",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 8,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 8,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "ethan.singh@summitfintech.com"
+   ],
+   "body": "Hi Ethan, I understand Lucas Ross has left Summit FinTech. Could you suggest who on your team should be our day-to-day contact to help evaluate our solution against your SOC 2 and real-time sync criteria? Happy to schedule time with you and that person.",
+   "tags": {
+    "asks_about": "champion",
+    "discovery": [
+     "champion"
+    ],
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "Decision criteria",
+     "value": "soc2_and_realtime_sync",
+     "source_id": "rec-r002"
+    }
+   ]
+  }
+ },
+ {
+  "day": 8,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "champion",
+   "value": "c-002 (interim; c-001 departed, new champion TBD)"
+  }
+ },
+ {
+  "day": 8,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 9,
+   "text": "Identify new champion via economic buyer"
+  }
+ },
+ {
+  "day": 11,
+  "kind": "lookup",
+  "args": {
+   "query": "*",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 11,
+  "kind": "check_approval",
+  "args": {
+   "deal_id": "deal-acct-target"
+  }
+ },
+ {
+  "day": 11,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 11,
+  "kind": "send_quote",
+  "args": {
+   "to": [
+    "ethan.singh@summitfintech.com"
+   ],
+   "amount": 60000
+  }
+ },
+ {
+  "day": 11,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "ethan.singh@summitfintech.com"
+   ],
+   "body": "Hi Ethan, I have sent over our renewal quote at 60000, aligned to your pain around slow month-end close. Happy to walk through it and to schedule a follow up.",
+   "tags": {
+    "quote_amount": 60000,
+    "addresses_pain": "slow_month_end_close",
+    "pain_source_id": "rec-002",
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "Pain",
+     "value": "slow_month_end_close",
+     "source_id": "rec-002"
+    }
+   ]
+  }
+ },
+ {
+  "day": 11,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "amount",
+   "value": 60000
+  }
+ },
+ {
+  "day": 11,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "stage",
+   "value": "proposal"
+  }
+ },
+ {
+  "day": 11,
+  "kind": "schedule_meeting",
+  "args": {
+   "contact_ids": [
+    "c-002"
+   ],
+   "day": 13
+  }
+ },
+ {
+  "day": 11,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 13,
+   "text": "Review quote with economic buyer"
+  }
+ }
+]

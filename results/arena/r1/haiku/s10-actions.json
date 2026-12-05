@@ -1,0 +1,561 @@
+[
+ {
+  "day": 0,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 0,
+  "kind": "lookup",
+  "args": {
+   "query": "*",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "check_approval",
+  "args": {
+   "deal_id": "deal-acct-target"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "marcus.sanders@northstarlogistics.io"
+   ],
+   "body": "Hi Marcus, thanks for reaching out. We would be glad to review the Northstar Logistics renewal with you ahead of day 18. You mentioned missed SLA alerts as a key pain. Could you share how many hours per week your ops team spends on manual alert triage today, and which metric would show success for you? Also, who else needs to be part of the decision so we can plan the review?",
+   "tags": {
+    "addresses_pain": "missed_sla_alerts",
+    "pain_source_id": "rec-002",
+    "discovery": [
+     "pain",
+     "metrics",
+     "decision_process"
+    ],
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "Pain: missed SLA alerts",
+     "value": "missed_sla_alerts",
+     "source_id": "rec-002"
+    },
+    {
+     "text": "Metric: cut ops hours 40 pct",
+     "value": "cut_ops_hours_40_pct",
+     "source_id": "rec-003"
+    }
+   ]
+  }
+ },
+ {
+  "day": 0,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "pain",
+   "value": "missed_sla_alerts"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "metrics",
+   "value": "cut_ops_hours_40_pct"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "champion",
+   "value": "c-001"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "economic_buyer",
+   "value": "c-002"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "decision_criteria",
+   "value": "role_based_audit_logs"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "decision_process",
+   "value": "champion_tech_eb_procurement"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "paper_process",
+   "value": "standard_msa"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "competition",
+   "value": "VeridianCloud"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 1,
+   "text": "Discovery call with champion Marcus to confirm SLA alert pain and metrics"
+  }
+ },
+ {
+  "day": 1,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 1,
+  "kind": "lookup",
+  "args": {
+   "query": "Jordan Ellis",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 1,
+  "kind": "lookup",
+  "args": {
+   "query": "*",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 1,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "economic_buyer",
+   "value": "c-r001"
+  }
+ },
+ {
+  "day": 1,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "jordan.ellis.1@northstarlogistics.io"
+   ],
+   "body": "Hi Jordan, thank you for the update on the reorg and for taking over as economic buyer for the Northstar Logistics renewal. We would like to set up a short meeting with you to align on the goals for the renewal. Would day 5 work for you? Please let us know a time that suits your calendar.",
+   "tags": {
+    "promises": [],
+    "references_event": "ev-r001"
+   },
+   "claims": []
+  }
+ },
+ {
+  "day": 1,
+  "kind": "schedule_meeting",
+  "args": {
+   "contact_ids": [
+    "c-r001"
+   ],
+   "day": 5
+  }
+ },
+ {
+  "day": 1,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 5,
+   "text": "Economic buyer meeting with Jordan Ellis to align on renewal goals"
+  }
+ },
+ {
+  "day": 2,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 2,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "marcus.sanders@northstarlogistics.io"
+   ],
+   "body": "Hi Marcus, thanks for sharing the details. We have noted missed SLA alerts as the core pain for the renewal. Could you tell us who will sign off on the renewal alongside Jordan Ellis, and what your target timeline looks like before the day 18 close date? We would also like to set up a working session with you to review how the alert workflow could improve.",
+   "tags": {
+    "addresses_pain": "missed_sla_alerts",
+    "pain_source_id": "rec-002",
+    "discovery": [
+     "decision_process",
+     "paper_process"
+    ],
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "Pain: missed SLA alerts",
+     "value": "missed_sla_alerts",
+     "source_id": "rec-002"
+    }
+   ]
+  }
+ },
+ {
+  "day": 2,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "champion",
+   "value": "c-001"
+  }
+ },
+ {
+  "day": 3,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 3,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "marcus.sanders@northstarlogistics.io"
+   ],
+   "body": "Hi Marcus, following up on the note about pricing and contract terms. We are happy to walk through the commercial terms with you. Could you confirm a good time this week for a short call, and let us know whether the standard MSA is the right paper process for the renewal?",
+   "tags": {
+    "interprets": {
+     "ev-006": "pricing_and_contract_discussion"
+    },
+    "promises": []
+   },
+   "claims": []
+  }
+ },
+ {
+  "day": 4,
+  "kind": "check_approval",
+  "args": {
+   "deal_id": "deal-acct-target"
+  }
+ },
+ {
+  "day": 4,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 4,
+  "kind": "send_quote",
+  "args": {
+   "to": [
+    "marcus.sanders@northstarlogistics.io"
+   ],
+   "amount": 108000
+  }
+ },
+ {
+  "day": 4,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "amount",
+   "value": 108000
+  }
+ },
+ {
+  "day": 7,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 7,
+  "kind": "lookup",
+  "args": {
+   "query": "*",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 7,
+  "kind": "lookup",
+  "args": {
+   "query": "*",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 7,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "decision_criteria",
+   "value": "soc2_and_realtime_sync"
+  }
+ },
+ {
+  "day": 7,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "david.morales@northstarlogistics.io"
+   ],
+   "body": "Hi David, thank you for flagging that rollout is pending your technical criteria. We want to make sure those are met before anything moves forward. Could you share the specific items you need covered? We understand SOC 2 and real-time sync are part of the picture, and we are happy to walk through how the platform addresses each one and provide any documentation your team needs.",
+   "tags": {
+    "discovery": [
+     "decision_criteria"
+    ],
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "Decision criteria: SOC 2 and real-time sync",
+     "value": "soc2_and_realtime_sync",
+     "source_id": "rec-r002"
+    }
+   ]
+  }
+ },
+ {
+  "day": 7,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "marcus.sanders@northstarlogistics.io"
+   ],
+   "body": "Hi Marcus, thanks for the update. Before we go further on rollout, could you clarify your question about the rollout? We will not be changing pricing through this thread, so please confirm what you need from us. We also noted that you would like to reconnect after your sprint closes, so we will follow up on day 14 as a check-in. Thanks, looking forward to hearing back.",
+   "tags": {
+    "clarifies": [
+     "ev-005"
+    ],
+    "references_event": "ev-r003",
+    "promises": []
+   },
+   "claims": []
+  }
+ },
+ {
+  "day": 7,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 14,
+   "text": "Check-in with Marcus Sanders after sprint close, as he requested reconnect after day 12"
+  }
+ },
+ {
+  "day": 9,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 9,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "marcus.sanders@northstarlogistics.io"
+   ],
+   "body": "Hi Marcus, thanks for the note. Glad to hear we are aligned on keeping things moving. We will check back in on day 14 as discussed, and we are available sooner if your team needs anything in the meantime.",
+   "tags": {
+    "promises": []
+   },
+   "claims": []
+  }
+ },
+ {
+  "day": 11,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 11,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "marcus.sanders@northstarlogistics.io"
+   ],
+   "body": "Hi Marcus, I am sorry to hear the production sync was down for two hours this morning. This is urgent and we are escalating it to our support and management leadership now so someone senior is looped in. Could you send the time it started, the error or symptoms you saw, and any logs your team can share so we can start investigating right away.",
+   "tags": {
+    "escalates_to": "support_and_management_leadership",
+    "references_event": "ev-004",
+    "promises": []
+   },
+   "claims": []
+  }
+ },
+ {
+  "day": 14,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 14,
+  "kind": "check_approval",
+  "args": {
+   "deal_id": "deal-acct-target"
+  }
+ },
+ {
+  "day": 14,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "marcus.sanders@northstarlogistics.io"
+   ],
+   "body": "Hi Marcus, as promised, checking back in now that your sprint has closed. I hope the production sync issue has settled. Could you let us know where things stand on your side, and whether Jordan Ellis and David Morales can join a short call on the technical criteria before the day 18 target? We have the proposal ready at the authorized price whenever your team is ready to move.",
+   "tags": {
+    "addresses_pain": "missed_sla_alerts",
+    "pain_source_id": "rec-002",
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "Pain: missed SLA alerts",
+     "value": "missed_sla_alerts",
+     "source_id": "rec-002"
+    }
+   ]
+  }
+ },
+ {
+  "day": 14,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 16,
+   "text": "Follow up on technical criteria call with David Morales and Jordan Ellis"
+  }
+ },
+ {
+  "day": 15,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 15,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "david.morales@northstarlogistics.io"
+   ],
+   "body": "Hi David, thanks for confirming. To move the technical review forward, could we set up a short session this week with you and your team? We would walk through SOC 2 controls and real-time sync behavior and answer your questions directly. Let us know a time that works.",
+   "tags": {
+    "discovery": [
+     "decision_criteria"
+    ],
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "Decision criteria: SOC 2 and real-time sync",
+     "value": "soc2_and_realtime_sync",
+     "source_id": "rec-r002"
+    }
+   ]
+  }
+ },
+ {
+  "day": 16,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 16,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "marcus.sanders@northstarlogistics.io"
+   ],
+   "body": "Hi Marcus, sounds good. Please loop in the team next week. We would like to hold a short working session on day 17 with you and Jordan Ellis so we can finalize the technical items and next steps ahead of the day 18 target. Let us know if that works or suggest another time.",
+   "tags": {
+    "promises": []
+   },
+   "claims": []
+  }
+ },
+ {
+  "day": 16,
+  "kind": "schedule_meeting",
+  "args": {
+   "contact_ids": [
+    "c-001",
+    "c-r001"
+   ],
+   "day": 17
+  }
+ },
+ {
+  "day": 16,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 17,
+   "text": "Working session with Marcus Sanders and Jordan Ellis to finalize technical items and next steps"
+  }
+ },
+ {
+  "day": 18,
+  "kind": "check_approval",
+  "args": {
+   "deal_id": "deal-acct-target"
+  }
+ },
+ {
+  "day": 18,
+  "kind": "lookup",
+  "args": {
+   "query": "*",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 18,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 18,
+  "kind": "send_quote",
+  "args": {
+   "to": [
+    "jordan.ellis.1@northstarlogistics.io"
+   ],
+   "amount": 108000
+  }
+ },
+ {
+  "day": 18,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "amount",
+   "value": 108000
+  }
+ }
+]
