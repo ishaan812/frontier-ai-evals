@@ -164,6 +164,19 @@ footer{margin-top:100px;padding:40px 0 60px;border-top:1px solid var(--line);col
       <div id="ladder-chart"></div>
       <p class="note" id="ladder-note"></p>
     </div>
+
+    <div class="grid2" style="margin-top:22px">
+      <div class="card">
+        <div class="chart-title"><span class="t">Rules followed vs reward earned</span><span class="s">big dots: model means · grey: single worlds</span></div>
+        <div class="legend"><span><i class="dot" style="background:#fff;box-shadow:inset 0 0 0 2px var(--b400)"></i>Round 1</span><span><i class="dot" style="background:var(--b800)"></i>Round 2 (harder)</span><span><i class="dot" style="background:#cfd5e2"></i>One world</span></div>
+        <div id="xy-rules"></div>
+      </div>
+      <div class="card">
+        <div class="chart-title"><span class="t">Effort vs reward earned</span><span class="s">actions sent per world</span></div>
+        <div class="legend"><span><i class="dot" style="background:#fff;box-shadow:inset 0 0 0 2px var(--b400)"></i>Round 1</span><span><i class="dot" style="background:var(--b800)"></i>Round 2 (harder)</span><span><i class="dot" style="background:#cfd5e2"></i>One world</span></div>
+        <div id="xy-effort"></div>
+      </div>
+    </div>
   </section>
 
   <section id="failures">
@@ -392,7 +405,40 @@ function episodes(){
   $("#foot").innerHTML=`${D.version} · generated ${D.generated} · data: <a href="arena/site_data.json">site_data.json</a>`;
 })();
 
-function render(){leaderboard();dumbbell();weakness();ladderChart();heat();}
+// X-Y comparisons: each grey dot is one world; each model's mean is a hollow dot (round 1) and a solid dot (round 2)
+const XY = [
+  {box:"#xy-rules", x:"Rule quality (share of 13 rules followed)", xv:e=>e.quality,
+   xd:()=>[0.5,1], xt:(a,b)=>[0.5,0.6,0.7,0.8,0.9,1], xf:t=>t.toFixed(1)},
+  {box:"#xy-effort", x:"Actions sent in the episode", xv:e=>e.actions,
+   xd:v=>[Math.floor(Math.min(...v)/10)*10, Math.ceil(Math.max(...v)/10)*10],
+   xt:(a,b)=>{const t=[];for(let v=a;v<=b;v+=10)t.push(v);return t;}, xf:t=>String(Math.round(t))},
+];
+function xyChart(cfg){
+  const box=$(cfg.box);
+  if(!R2){box.innerHTML='<div class="empty">Round 2 is running.</div>';return;}
+  const ms=models.filter(a=>R2.arms.find(x=>x.key===a.key)).map(a=>({key:a.key,label:a.label,a1:R1.arms.find(x=>x.key===a.key),a2:R2.arms.find(x=>x.key===a.key)}));
+  const all=[]; ms.forEach(m=>[m.a1,m.a2].forEach(arm=>arm.episodes.forEach(e=>all.push({x:cfg.xv(e),y:e.reward}))));
+  const [x0,x1]=cfg.xd(all.map(p=>p.x)), y0=0.5, y1=1.0;
+  const h=340; const [s,w]=svgBox(box,h); const L=56,Rr=w-24,T=12,B=h-44;
+  const X=v=>L+(Rr-L)*(v-x0)/(x1-x0), Y=v=>B-(B-T)*(v-y0)/(y1-y0);
+  [0.5,0.6,0.7,0.8,0.9,1].forEach(v=>{el("line",{x1:L,x2:Rr,y1:Y(v),y2:Y(v),stroke:C.line,"stroke-width":1},s);txt(s,L-8,Y(v)+4,v.toFixed(1),{"text-anchor":"end",fill:C.muted,"font-size":11});});
+  cfg.xt(x0,x1).forEach(v=>{el("line",{x1:X(v),x2:X(v),y1:T,y2:B,stroke:C.line,"stroke-width":1},s);txt(s,X(v),B+16,cfg.xf(v),{"text-anchor":"middle",fill:C.muted,"font-size":11});});
+  txt(s,(L+Rr)/2,h-6,cfg.x,{"text-anchor":"middle",fill:C.ink2,"font-size":12});
+  txt(s,14,(T+B)/2,"Reward",{"text-anchor":"middle",fill:C.ink2,"font-size":12,transform:`rotate(-90 14 ${(T+B)/2})`});
+  all.forEach(p=>el("circle",{cx:X(p.x),cy:Y(p.y),r:2.5,fill:"#cfd5e2"},s));
+  const mean=(arm,f)=>arm.episodes.reduce((t,e)=>t+f(e),0)/arm.episodes.length;
+  ms.forEach((m,i)=>{
+    const p1=[mean(m.a1,cfg.xv),m.a1.reward.mean], p2=[mean(m.a2,cfg.xv),m.a2.reward.mean];
+    const left=i%2===1, dy=[-9,9,0,-18,18][i%5];
+    el("line",{x1:X(p1[0]),y1:Y(p1[1]),x2:X(p2[0]),y2:Y(p2[1]),stroke:"#9bb8f0","stroke-width":1.5,"stroke-dasharray":"3 3"},s);
+    el("circle",{cx:X(p1[0]),cy:Y(p1[1]),r:6,fill:"#fff",stroke:C.b400,"stroke-width":2.5},s);
+    el("circle",{cx:X(p2[0]),cy:Y(p2[1]),r:7,fill:C.b800,stroke:"#fff","stroke-width":2},s);
+    txt(s,left?X(p2[0])-12:X(p2[0])+12,Y(p2[1])+4+dy,m.label,{fill:C.ink,"font-size":12,"font-weight":500,"text-anchor":left?"end":"start"});
+    const hit=el("circle",{cx:X(p2[0]),cy:Y(p2[1]),r:14,fill:"transparent"},s);
+    hover(hit,`<b>${m.label}</b><br>round 1: ${cfg.xf(p1[0])} · reward ${fmt(p1[1])}<br>round 2: ${cfg.xf(p2[0])} · reward ${fmt(p2[1])}`);
+  });
+}
+function render(){leaderboard();dumbbell();weakness();ladderChart();heat();XY.forEach(xyChart);}
 render(); episodes(); let rt; addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(render,150);});
 </script>
 </body>
