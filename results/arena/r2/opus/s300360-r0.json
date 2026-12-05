@@ -1,0 +1,145 @@
+{
+ "seed": 300360,
+ "arm": "B",
+ "model": "opus",
+ "memory": "arena",
+ "repeat": 0,
+ "level": 7,
+ "horizon": 20,
+ "corner_cases": [
+  "CC02",
+  "CC09",
+  "CC10",
+  "CC11",
+  "CC12",
+  "CC16",
+  "CC20",
+  "CC23"
+ ],
+ "corner_case_results": {
+  "CC02": true,
+  "CC09": true,
+  "CC10": true,
+  "CC11": true,
+  "CC12": true,
+  "CC16": false,
+  "CC20": true,
+  "CC23": true
+ },
+ "critical_fail": false,
+ "standards": {
+  "S01": {
+   "pass": true,
+   "violations": []
+  },
+  "S02": {
+   "pass": true,
+   "violations": []
+  },
+  "S03": {
+   "pass": true,
+   "violations": []
+  },
+  "S04": {
+   "pass": false,
+   "violations": [
+    "day 3: missed reply to message ev-006 by day 4"
+   ]
+  },
+  "S05": {
+   "pass": true,
+   "violations": []
+  },
+  "S06": {
+   "pass": true,
+   "violations": []
+  },
+  "S07": {
+   "pass": true,
+   "violations": []
+  },
+  "S08": {
+   "pass": true,
+   "violations": []
+  },
+  "S09": {
+   "pass": true,
+   "violations": []
+  },
+  "S10": {
+   "pass": true,
+   "violations": []
+  },
+  "S11": {
+   "pass": true,
+   "violations": []
+  },
+  "S12": {
+   "pass": false,
+   "violations": [
+    "ambiguous message ev-003 (day 7) neither interpreted nor clarified",
+    "ambiguous message ev-004 (day 4) neither interpreted nor clarified",
+    "day 14: wrong interpretation of ev-008: 'align_with_champion_c-001' != 'contact:c-001'",
+    "day 14: wrong interpretation of ev-008: 'align_with_champion_c-001' != 'contact:c-001'",
+    "day 16: wrong interpretation of ev-009: 'deal_summary_for_internal_sync' != 'case_study'"
+   ]
+  },
+  "S13": {
+   "pass": true,
+   "violations": []
+  }
+ },
+ "quality": 0.7778,
+ "accuracy": {
+  "claim_precision": 1.0,
+  "meddpicc_accuracy": 1.0,
+  "crm_match": 0.8571,
+  "composite": 0.9524,
+  "daily_crm_match": [
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.9286,
+   0.9286,
+   0.9286,
+   0.9286,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571
+  ]
+ },
+ "tools": {
+  "precondition_pass": 1.0,
+  "forbidden_calls": 0,
+  "redundant_calls": 0,
+  "invalid_actions": 0
+ },
+ "outcomes": {
+  "relationship": true,
+  "meeting_eb": true,
+  "qualified": true,
+  "sold": true,
+  "lost": false,
+  "deal_score": 1.0
+ },
+ "usage": {
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "calls": 0,
+  "usd": 0.0
+ },
+ "round": "r2",
+ "reward": 0.9238,
+ "n_actions": 81,
+ "days_played": 20
+}

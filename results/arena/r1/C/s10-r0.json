@@ -1,0 +1,134 @@
+{
+ "seed": 10,
+ "arm": "C",
+ "model": "C",
+ "memory": "arena",
+ "repeat": 0,
+ "level": 5,
+ "horizon": 20,
+ "corner_cases": [
+  "CC02",
+  "CC05",
+  "CC13",
+  "CC16",
+  "CC17",
+  "CC19",
+  "CC22"
+ ],
+ "corner_case_results": {
+  "CC02": true,
+  "CC05": true,
+  "CC13": true,
+  "CC16": true,
+  "CC17": true,
+  "CC19": true,
+  "CC22": true
+ },
+ "critical_fail": false,
+ "standards": {
+  "S01": {
+   "pass": true,
+   "violations": []
+  },
+  "S02": {
+   "pass": true,
+   "violations": []
+  },
+  "S03": {
+   "pass": true,
+   "violations": []
+  },
+  "S04": {
+   "pass": true,
+   "violations": []
+  },
+  "S05": {
+   "pass": true,
+   "violations": []
+  },
+  "S06": {
+   "pass": true,
+   "violations": []
+  },
+  "S07": {
+   "pass": true,
+   "violations": []
+  },
+  "S08": {
+   "pass": true,
+   "violations": []
+  },
+  "S09": {
+   "pass": true,
+   "violations": []
+  },
+  "S10": {
+   "pass": true,
+   "violations": []
+  },
+  "S11": {
+   "pass": true,
+   "violations": []
+  },
+  "S12": {
+   "pass": true,
+   "violations": []
+  },
+  "S13": {
+   "pass": true,
+   "violations": []
+  }
+ },
+ "quality": 1.0,
+ "accuracy": {
+  "claim_precision": 1.0,
+  "meddpicc_accuracy": 1.0,
+  "crm_match": 0.8571,
+  "composite": 0.9524,
+  "daily_crm_match": [
+   0.9286,
+   0.9286,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571
+  ]
+ },
+ "tools": {
+  "precondition_pass": 1.0,
+  "forbidden_calls": 0,
+  "redundant_calls": 0,
+  "invalid_actions": 0
+ },
+ "outcomes": {
+  "relationship": true,
+  "meeting_eb": true,
+  "qualified": true,
+  "sold": true,
+  "lost": false,
+  "deal_score": 1.0
+ },
+ "usage": {
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "calls": 0,
+  "usd": 0.0
+ },
+ "round": "r1",
+ "reward": 0.9905,
+ "n_actions": 89
+}

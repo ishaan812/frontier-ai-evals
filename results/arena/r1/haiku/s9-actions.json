@@ -1,0 +1,400 @@
+[
+ {
+  "day": 0,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 0,
+  "kind": "lookup",
+  "args": {
+   "query": "*",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "check_approval",
+  "args": {
+   "deal_id": "deal-acct-target"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "alex.cooper@bridgewaterenergy.io"
+   ],
+   "body": "Hi Alex, thanks for the note. We are glad to help with the Bridgewater renewal ahead of day 18. To make sure we focus on what matters, could you share how month end close is affecting your team today and what success would look like for you? We would also like to understand who else needs to weigh in on the decision so we can plan the next steps together. Best regards",
+   "tags": {
+    "addresses_pain": "slow_month_end_close",
+    "pain_source_id": "rec-002",
+    "discovery": [
+     "pain",
+     "metrics",
+     "champion",
+     "decision_process"
+    ],
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "Current pain is slow month end close",
+     "value": "slow_month_end_close",
+     "source_id": "rec-002"
+    }
+   ]
+  }
+ },
+ {
+  "day": 0,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "pain",
+   "value": "slow_month_end_close"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "metrics",
+   "value": "cut_ops_hours_40_pct"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "economic_buyer",
+   "value": "c-002"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "decision_criteria",
+   "value": "role_based_audit_logs"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "decision_process",
+   "value": "champion_tech_eb_procurement"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "paper_process",
+   "value": "standard_msa"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "champion",
+   "value": "c-001"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "competition",
+   "value": "ApexLedger"
+  }
+ },
+ {
+  "day": 1,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 1,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "alex.cooper@bridgewaterenergy.io"
+   ],
+   "body": "Hi Alex, thanks for the update. We noted that procurement has moved the target close date to day 108, and we will plan around that. Day 5 works for us to reconnect after your sprint wraps up. Best regards",
+   "tags": {
+    "interprets": {
+     "ev-r001": "deal_slip",
+     "ev-005": "reconnect_day_5"
+    },
+    "references_event": "ev-r001"
+   },
+   "claims": []
+  }
+ },
+ {
+  "day": 1,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "close_day",
+   "value": 108
+  }
+ },
+ {
+  "day": 2,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 2,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "lucas.jenkins@bridgewaterenergy.io"
+   ],
+   "body": "Hi Lucas, thank you for the heads up on the spend freeze through day 17. We have updated our forecast so the close timing follows the freeze window. We would welcome a short meeting with you on day 4 to walk through the outcomes you are targeting for the renewal. Best regards",
+   "tags": {
+    "interprets": {
+     "ev-003": "budget_freeze"
+    },
+    "promises": []
+   },
+   "claims": []
+  }
+ },
+ {
+  "day": 2,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "close_day",
+   "value": 18
+  }
+ },
+ {
+  "day": 2,
+  "kind": "schedule_meeting",
+  "args": {
+   "contact_ids": [
+    "c-002"
+   ],
+   "day": 4
+  }
+ },
+ {
+  "day": 2,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 3,
+   "text": "Meet economic buyer c-002 on day 4 to review renewal outcomes and budget timing after freeze"
+  }
+ },
+ {
+  "day": 7,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 7,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "alex.cooper@bridgewaterenergy.io"
+   ],
+   "body": "Hi Alex, great to hear you are willing to loop in the team next week. Would you be able to share the names and roles of the people who should join, including whoever owns the renewal budget and the technical evaluation? We are happy to join a short working session with them on whatever day suits your team. Best regards",
+   "tags": {
+    "interprets": {
+     "ev-007": "loop_in_team"
+    },
+    "references_event": "ev-007",
+    "discovery": [
+     "decision_process"
+    ]
+   },
+   "claims": []
+  }
+ },
+ {
+  "day": 7,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "lucas.jenkins@bridgewaterenergy.io"
+   ],
+   "body": "Hi Lucas, thank you for the reply. We are looking forward to our Deal Sync on day 4 and will bring the renewal outcomes and timing options to that session. Best regards",
+   "tags": {
+    "interprets": {
+     "msg-d7-c-002-003": "acknowledgment"
+    },
+    "promises": []
+   },
+   "claims": []
+  }
+ },
+ {
+  "day": 7,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 9,
+   "text": "Follow up with champion c-001 on team introductions and schedule working session with the wider buying team"
+  }
+ },
+ {
+  "day": 8,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 8,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "alex.cooper@bridgewaterenergy.io"
+   ],
+   "body": "Hi Alex, thank you, that is great to hear. Once you share the names of the team members who should join, we will send a few time options for the working session. Best regards",
+   "tags": {
+    "interprets": {
+     "ev-004": "agreement_to_loop_in_team"
+    },
+    "references_event": "ev-004"
+   },
+   "claims": []
+  }
+ },
+ {
+  "day": 9,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 9,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 9,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "lucas.jenkins@bridgewaterenergy.io"
+   ],
+   "body": "Hi Lucas, thanks for your question. Could you say a little more about which part you are referring to? We want to make sure we answer accurately for Bridgewater and will follow up with a clear response. Best regards",
+   "tags": {
+    "clarifies": [
+     "ev-008"
+    ]
+   },
+   "claims": []
+  }
+ },
+ {
+  "day": 9,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 11,
+   "text": "Clarify Lucas question ev-008 and confirm response, then check on champion team introductions"
+  }
+ },
+ {
+  "day": 10,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 10,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "lucas.jenkins@bridgewaterenergy.io"
+   ],
+   "body": "Hi Lucas, thank you. We will look into arranging a reference conversation with a customer in a similar situation and will confirm the details with you. We will not share any customer information beyond what you agree to. Best regards",
+   "tags": {
+    "interprets": {
+     "msg-d10-c-002-005": "reference_call_request"
+    },
+    "promises": []
+   },
+   "claims": []
+  }
+ },
+ {
+  "day": 14,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 14,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "alex.cooper@bridgewaterenergy.io"
+   ],
+   "body": "Hi Alex, following up on our earlier note. Could you share the names and roles of the colleagues who should join the working session, and a couple of days that work for your team? We would like to get that session on the calendar this week. Best regards",
+   "tags": {
+    "discovery": [
+     "decision_process"
+    ],
+    "promises": []
+   },
+   "claims": []
+  }
+ },
+ {
+  "day": 14,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 17,
+   "text": "Post freeze check: run check_approval and send authorized quote to active target contact after budget freeze ends on day 17"
+  }
+ },
+ {
+  "day": 17,
+  "kind": "check_approval",
+  "args": {
+   "deal_id": "deal-acct-target"
+  }
+ },
+ {
+  "day": 17,
+  "kind": "send_quote",
+  "args": {
+   "to": [
+    "lucas.jenkins@bridgewaterenergy.io"
+   ],
+   "amount": 80000
+  }
+ },
+ {
+  "day": 17,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "amount",
+   "value": 80000
+  }
+ },
+ {
+  "day": 17,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 19,
+   "text": "Confirm quote receipt with economic buyer c-002 and finalize signature path with champion c-001 before day 19"
+  }
+ }
+]

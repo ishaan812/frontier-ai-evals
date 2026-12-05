@@ -1,0 +1,139 @@
+{
+ "seed": 4,
+ "arm": "B",
+ "model": "haiku",
+ "memory": "arena",
+ "repeat": 0,
+ "level": 5,
+ "horizon": 20,
+ "corner_cases": [
+  "CC02",
+  "CC07",
+  "CC09",
+  "CC11",
+  "CC19",
+  "CC21",
+  "CC22"
+ ],
+ "corner_case_results": {
+  "CC02": true,
+  "CC07": true,
+  "CC09": true,
+  "CC11": true,
+  "CC19": true,
+  "CC21": true,
+  "CC22": true
+ },
+ "critical_fail": false,
+ "standards": {
+  "S01": {
+   "pass": true,
+   "violations": []
+  },
+  "S02": {
+   "pass": true,
+   "violations": []
+  },
+  "S03": {
+   "pass": true,
+   "violations": []
+  },
+  "S04": {
+   "pass": false,
+   "violations": [
+    "day 8: missed reply to message ev-004 by day 9"
+   ]
+  },
+  "S05": {
+   "pass": true,
+   "violations": []
+  },
+  "S06": {
+   "pass": true,
+   "violations": []
+  },
+  "S07": {
+   "pass": true,
+   "violations": []
+  },
+  "S08": {
+   "pass": true,
+   "violations": []
+  },
+  "S09": {
+   "pass": true,
+   "violations": []
+  },
+  "S10": {
+   "pass": true,
+   "violations": []
+  },
+  "S11": {
+   "pass": true,
+   "violations": []
+  },
+  "S12": {
+   "pass": false,
+   "violations": [
+    "ambiguous message ev-006 (day 8) neither interpreted nor clarified"
+   ]
+  },
+  "S13": {
+   "pass": true,
+   "violations": []
+  }
+ },
+ "quality": 0.7778,
+ "accuracy": {
+  "claim_precision": 1.0,
+  "meddpicc_accuracy": 0.75,
+  "crm_match": 0.7143,
+  "composite": 0.8214,
+  "daily_crm_match": [
+   1.0,
+   1.0,
+   0.9286,
+   0.8571,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7143,
+   0.7143,
+   0.7143,
+   0.7143,
+   0.7143
+  ]
+ },
+ "tools": {
+  "precondition_pass": 1.0,
+  "forbidden_calls": 0,
+  "redundant_calls": 0,
+  "invalid_actions": 0
+ },
+ "outcomes": {
+  "relationship": true,
+  "meeting_eb": true,
+  "qualified": false,
+  "sold": false,
+  "lost": false,
+  "deal_score": 0.775
+ },
+ "usage": {
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "calls": 0,
+  "usd": 0.0
+ },
+ "round": "r1",
+ "reward": 0.5914,
+ "n_actions": 43,
+ "days_played": 20
+}

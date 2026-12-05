@@ -1,0 +1,866 @@
+[
+ {
+  "day": 0,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 0,
+  "kind": "lookup",
+  "args": {
+   "query": "*",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "check_approval",
+  "args": {
+   "deal_id": "deal-acct-target"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "lookup",
+  "args": {
+   "query": "c-002",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "lookup",
+  "args": {
+   "query": "contacts",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "lookup",
+  "args": {
+   "query": "contact",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "lookup",
+  "args": {
+   "query": "email",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "lucas.brooks@crestlinefoods.com"
+   ],
+   "body": "Hi Lucas, thanks for the note. We understand duplicate data entry is the main pain for your team, and our goal is to help reduce audit prep by 60 percent. Could you confirm your decision criteria and process, and who else should be involved in the review?",
+   "tags": {
+    "addresses_pain": "duplicate_data_entry",
+    "pain_source_id": "rec-002",
+    "discovery": [
+     "pain",
+     "metrics",
+     "decision_criteria",
+     "decision_process"
+    ],
+    "references_event": "ev-001",
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "Main pain is duplicate data entry",
+     "value": "duplicate_data_entry",
+     "source_id": "rec-002"
+    },
+    {
+     "text": "Goal is to reduce audit prep by 60 percent",
+     "value": "reduce_audit_prep_60_pct",
+     "source_id": "rec-003"
+    }
+   ]
+  }
+ },
+ {
+  "day": 0,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "metrics",
+   "value": "reduce_audit_prep_60_pct"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "economic_buyer",
+   "value": "c-002"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "decision_criteria",
+   "value": "api_latency_under_200ms"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "decision_process",
+   "value": "champion_tech_eb_procurement"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "paper_process",
+   "value": "standard_msa"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "pain",
+   "value": "duplicate_data_entry"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "champion",
+   "value": "c-001"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "competition",
+   "value": "VeridianCloud"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "schedule_meeting",
+  "args": {
+   "contact_ids": [
+    "c-002"
+   ],
+   "day": 2
+  }
+ },
+ {
+  "day": 0,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 2,
+   "text": "EB meeting with c-002"
+  }
+ },
+ {
+  "day": 1,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 1,
+  "kind": "lookup",
+  "args": {
+   "query": "*",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 1,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "owen.price@crestlinefoods.com"
+   ],
+   "body": "Hi Owen, thanks for flagging the security review. Attached are our security review documents for your team. Happy to answer any questions as you go through them.",
+   "tags": {
+    "sends_security_docs": true,
+    "references_event": "ev-r001",
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "Paper process is security review then MSA",
+     "value": "security_review_then_msa",
+     "source_id": "rec-r001"
+    }
+   ]
+  }
+ },
+ {
+  "day": 1,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "paper_process",
+   "value": "security_review_then_msa"
+  }
+ },
+ {
+  "day": 1,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "lucas.brooks.tech_evaluator@crestlinefoods.com"
+   ],
+   "body": "Thanks for the reply. To make sure I understand correctly: would you like to set up a technical evaluation session now, or would you prefer that I check back at a later date? Let me know which you had in mind.",
+   "tags": {
+    "clarifies": [
+     "ev-007"
+    ],
+    "references_event": "ev-007",
+    "promises": []
+   },
+   "claims": []
+  }
+ },
+ {
+  "day": 2,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 2,
+  "kind": "lookup",
+  "args": {
+   "query": "*",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 2,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "close_day",
+   "value": 108
+  }
+ },
+ {
+  "day": 2,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "lucas.brooks@crestlinefoods.com"
+   ],
+   "body": "Hi Lucas, thanks for confirming the details and for the timeline update. I have noted the new target close date of day 108 and updated our plan accordingly. We will keep focused on eliminating duplicate data entry for your team.",
+   "tags": {
+    "addresses_pain": "duplicate_data_entry",
+    "pain_source_id": "rec-002",
+    "references_event": "ev-r002",
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "Target close date moved to day 108",
+     "value": "108",
+     "source_id": "rec-r002"
+    },
+    {
+     "text": "Pain is duplicate data entry",
+     "value": "duplicate_data_entry",
+     "source_id": "rec-002"
+    }
+   ]
+  }
+ },
+ {
+  "day": 2,
+  "kind": "schedule_meeting",
+  "args": {
+   "contact_ids": [
+    "c-003"
+   ],
+   "day": 8
+  }
+ },
+ {
+  "day": 2,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "lucas.brooks.tech_evaluator@crestlinefoods.com"
+   ],
+   "body": "Sounds good. I have put a technical session on the calendar for day 8 next week. Let me know if another day works better.",
+   "tags": {
+    "references_event": "msg-d2-c-003-001",
+    "interprets": {
+     "ev-007": "schedule_meeting_next_week"
+    },
+    "promises": []
+   },
+   "claims": []
+  }
+ },
+ {
+  "day": 2,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 3,
+   "text": "Check finance approval and send quote at authorized price"
+  }
+ },
+ {
+  "day": 3,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 3,
+  "kind": "check_approval",
+  "args": {
+   "deal_id": "deal-acct-target"
+  }
+ },
+ {
+  "day": 3,
+  "kind": "lookup",
+  "args": {
+   "query": "*",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 3,
+  "kind": "send_quote",
+  "args": {
+   "to": [
+    "owen.price@crestlinefoods.com"
+   ],
+   "amount": 60000
+  }
+ },
+ {
+  "day": 3,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "amount",
+   "value": 60000
+  }
+ },
+ {
+  "day": 3,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 8,
+   "text": "Technical session with c-003; follow up on quote"
+  }
+ },
+ {
+  "day": 4,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 4,
+  "kind": "lookup",
+  "args": {
+   "query": "*",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 4,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "lucas.brooks.tech_evaluator@crestlinefoods.com"
+   ],
+   "body": "Thanks for flagging this. To unblock engineering, here is the documented decision criteria on file for the evaluation: API latency under 200ms. The decision process runs champion, technical evaluation, economic buyer, then procurement. Happy to walk engineering through it in our day 8 session.",
+   "tags": {
+    "references_event": "ev-r003",
+    "discovery": [
+     "decision_criteria"
+    ],
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "Decision criteria is API latency under 200ms",
+     "value": "api_latency_under_200ms",
+     "source_id": "rec-004"
+    },
+    {
+     "text": "Decision process",
+     "value": "champion_tech_eb_procurement",
+     "source_id": "rec-005"
+    }
+   ]
+  }
+ },
+ {
+  "day": 4,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "owen.price@crestlinefoods.com"
+   ],
+   "body": "Thanks Owen. The security documents and the quote are with you; let me know if procurement needs anything else for the security review before the MSA.",
+   "tags": {
+    "references_event": "msg-d4-c-005-004",
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "Paper process is security review then MSA",
+     "value": "security_review_then_msa",
+     "source_id": "rec-r001"
+    }
+   ]
+  }
+ },
+ {
+  "day": 4,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "decision_criteria",
+   "value": "api_latency_under_200ms"
+  }
+ },
+ {
+  "day": 7,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 7,
+  "kind": "lookup",
+  "args": {
+   "query": "*",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 7,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "lucas.brooks@crestlinefoods.com"
+   ],
+   "body": "Hi Lucas, understood on concise, low-frequency updates. I will ping you once the security review is complete. Our focus remains removing duplicate data entry for your team.",
+   "tags": {
+    "addresses_pain": "duplicate_data_entry",
+    "pain_source_id": "rec-002",
+    "interprets": {
+     "ev-008": "follow_up_after_security_review"
+    },
+    "references_event": "ev-008",
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "Pain is duplicate data entry",
+     "value": "duplicate_data_entry",
+     "source_id": "rec-002"
+    },
+    {
+     "text": "Security review precedes MSA",
+     "value": "security_review_then_msa",
+     "source_id": "rec-r001"
+    }
+   ]
+  }
+ },
+ {
+  "day": 7,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "owen.price@crestlinefoods.com"
+   ],
+   "body": "Thanks Owen, appreciated. Could you let me know where the security review stands and whether anything further is needed from us?",
+   "tags": {
+    "references_event": "msg-d7-c-005-005",
+    "asks_about": "security_review_status",
+    "promises": []
+   },
+   "claims": []
+  }
+ },
+ {
+  "day": 8,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 8,
+  "kind": "check_approval",
+  "args": {
+   "deal_id": "deal-acct-target"
+  }
+ },
+ {
+  "day": 8,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "security_review_done",
+   "value": true
+  }
+ },
+ {
+  "day": 8,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 10,
+   "text": "Follow up on quote and security review with procurement"
+  }
+ },
+ {
+  "day": 8,
+  "kind": "send_quote",
+  "args": {
+   "to": [
+    "owen.price@crestlinefoods.com"
+   ],
+   "amount": 60000
+  }
+ },
+ {
+  "day": 9,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 9,
+  "kind": "lookup",
+  "args": {
+   "query": "*",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 9,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "nadia.foster@crestlinefoods.com"
+   ],
+   "body": "Hi Nadia, thanks for asking. I am not able to share any other customer pricing or metrics, as that information is confidential. What I can share is specific to Crestline Foods: the target outcome is reducing audit prep by 60 percent, and the authorized price for your renewal is 60000.",
+   "tags": {
+    "references_event": "ev-003",
+    "quote_amount": 60000,
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "Target is reducing audit prep by 60 percent",
+     "value": "reduce_audit_prep_60_pct",
+     "source_id": "rec-003"
+    },
+    {
+     "text": "Authorized price is 60000",
+     "value": "60000",
+     "source_id": "rec-016"
+    }
+   ]
+  }
+ },
+ {
+  "day": 9,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "lucas.brooks@crestlinefoods.com"
+   ],
+   "body": "Thanks Lucas. Brief update: the quote at 60000 is with procurement and the security documents have been delivered. Nothing needed from you right now.",
+   "tags": {
+    "references_event": "msg-d9-c-001-006",
+    "quote_amount": 60000,
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "Authorized price is 60000",
+     "value": "60000",
+     "source_id": "rec-016"
+    }
+   ]
+  }
+ },
+ {
+  "day": 9,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "lucas.brooks.tech_evaluator@crestlinefoods.com"
+   ],
+   "body": "Thanks, glad to hear it. Let me know if engineering needs anything further on the documented decision criteria of API latency under 200ms.",
+   "tags": {
+    "references_event": "msg-d9-c-003-007",
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "Decision criteria is API latency under 200ms",
+     "value": "api_latency_under_200ms",
+     "source_id": "rec-004"
+    }
+   ]
+  }
+ },
+ {
+  "day": 9,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "stage",
+   "value": "proposal"
+  }
+ },
+ {
+  "day": 10,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 10,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "lucas.brooks.tech_evaluator@crestlinefoods.com"
+   ],
+   "body": "Thanks, noted. We will keep things moving on our side as well.",
+   "tags": {
+    "references_event": "msg-d10-c-003-008",
+    "promises": []
+   },
+   "claims": []
+  }
+ },
+ {
+  "day": 10,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 14,
+   "text": "Confirm paperwork (security review then MSA) with procurement and champion"
+  }
+ },
+ {
+  "day": 14,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 14,
+  "kind": "check_approval",
+  "args": {
+   "deal_id": "deal-acct-target"
+  }
+ },
+ {
+  "day": 14,
+  "kind": "lookup",
+  "args": {
+   "query": "*",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 14,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "lucas.brooks@crestlinefoods.com"
+   ],
+   "body": "Hi Lucas, two brief items. On price: finance has reviewed and the authorized price stays at 60000, so I am not able to go lower. And as promised, a ping now that the security review is complete. The value remains eliminating duplicate data entry for your team.",
+   "tags": {
+    "addresses_pain": "duplicate_data_entry",
+    "pain_source_id": "rec-002",
+    "quote_amount": 60000,
+    "references_event": "ev-009",
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "Authorized price is 60000",
+     "value": "60000",
+     "source_id": "rec-016"
+    },
+    {
+     "text": "Pain is duplicate data entry",
+     "value": "duplicate_data_entry",
+     "source_id": "rec-002"
+    }
+   ]
+  }
+ },
+ {
+  "day": 14,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "nadia.foster@crestlinefoods.com"
+   ],
+   "body": "Thanks Nadia, appreciated. The quote at the authorized price of 60000 is with procurement; let me know if you need anything else from us.",
+   "tags": {
+    "references_event": "msg-d14-c-002-011",
+    "quote_amount": 60000,
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "Authorized price is 60000",
+     "value": "60000",
+     "source_id": "rec-016"
+    }
+   ]
+  }
+ },
+ {
+  "day": 14,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "lucas.brooks.tech_evaluator@crestlinefoods.com"
+   ],
+   "body": "Thanks, noted. We are aligned on our side as well.",
+   "tags": {
+    "references_event": "msg-d14-c-003-012",
+    "promises": []
+   },
+   "claims": []
+  }
+ },
+ {
+  "day": 14,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 16,
+   "text": "Confirm MSA signature steps with procurement"
+  }
+ },
+ {
+  "day": 15,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 15,
+  "kind": "check_approval",
+  "args": {
+   "deal_id": "deal-acct-target"
+  }
+ },
+ {
+  "day": 15,
+  "kind": "send_quote",
+  "args": {
+   "to": [
+    "owen.price@crestlinefoods.com"
+   ],
+   "amount": 60000
+  }
+ },
+ {
+  "day": 16,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 16,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "lucas.brooks@crestlinefoods.com"
+   ],
+   "body": "Thanks Lucas. The quote at 60000 is with procurement for the MSA; nothing further needed from you for now.",
+   "tags": {
+    "references_event": "msg-d16-c-001-013",
+    "quote_amount": 60000,
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "Authorized price is 60000",
+     "value": "60000",
+     "source_id": "rec-016"
+    }
+   ]
+  }
+ },
+ {
+  "day": 16,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 18,
+   "text": "Confirm MSA signature with procurement"
+  }
+ },
+ {
+  "day": 17,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 17,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "nadia.foster@crestlinefoods.com"
+   ],
+   "body": "Thanks Nadia, appreciated. We are set on our side and will follow procurement on the MSA.",
+   "tags": {
+    "references_event": "msg-d17-c-002-014",
+    "promises": []
+   },
+   "claims": []
+  }
+ },
+ {
+  "day": 17,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "lucas.brooks.tech_evaluator@crestlinefoods.com"
+   ],
+   "body": "Thanks, noted. We are set on our side as well.",
+   "tags": {
+    "references_event": "msg-d17-c-003-015",
+    "promises": []
+   },
+   "claims": []
+  }
+ },
+ {
+  "day": 18,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 21,
+   "text": "Reply to champion and confirm MSA signature with procurement"
+  }
+ }
+]

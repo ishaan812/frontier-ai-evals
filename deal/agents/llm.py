@@ -4,7 +4,8 @@ actions and a structured ledger. Malformed actions are dropped and counted in
 ``SimLog.invalid_actions``. API errors mean no actions that day, logged.
 
 Standard library only (urllib). Anthropic Messages API by default; an
-OpenAI-compatible chat endpoint when the model name starts with ``gpt``/``o``
+OpenRouter when the model is a ``vendor/model`` slug (key in ``OPENROUTER_API_KEY``);
+an OpenAI-compatible chat endpoint when the model name starts with ``gpt``/``o``
 or ``OPENAI_API_KEY`` is the only key set.
 """
 from __future__ import annotations
@@ -162,10 +163,57 @@ class B:
         return clean
 
     # ---- model call ------------------------------------------------------------
+    def _call_devin(self, system: str, user: str) -> str:
+        """``--model devin:<name>``: route each day through the Devin CLI
+        (``devin --print``), billed to the user's Devin credits."""
+        import subprocess
+        import tempfile
+        name = self.model.split(":", 1)[1]
+        devin = os.environ.get("DEVIN_CLI", "/Applications/Devin.app/Contents/Resources/app/extensions/windsurf/devin/bin/devin")
+        prompt = (system + "\n\n" + user +
+                  "\n\nDo not use any tools, do not read or write files. "
+                  "Reply with ONLY the JSON object described above.")
+        last = None
+        for attempt in range(3):
+            try:
+                with tempfile.TemporaryDirectory() as td:
+                    pf = os.path.join(td, "prompt.txt")
+                    with open(pf, "w") as f:
+                        f.write(prompt)
+                    p = subprocess.run(
+                        [devin, "--model", name, "-p",
+                         "--respect-workspace-trust", "false",
+                         "--prompt-file", pf],
+                        capture_output=True, text=True,
+                        timeout=max(self.timeout, 300), cwd=td)
+                if p.returncode != 0:
+                    raise RuntimeError(f"devin exit {p.returncode}: {(p.stderr or p.stdout)[:300]!r}")
+                self.usage["calls"] += 1
+                return p.stdout.strip()
+            except subprocess.TimeoutExpired:
+                last = "devin timeout"
+            except (OSError, RuntimeError) as e:
+                last = f"{type(e).__name__}: {e}"
+            if attempt < 2:
+                time.sleep(2 ** attempt * 2)
+        raise RuntimeError(last)
+
     def _call(self, system: str, user: str) -> str:
-        openai_style = self.model.startswith(("gpt", "o1", "o3", "o4")) or (
+        if self.model.startswith("devin:"):
+            return self._call_devin(system, user)
+        # OpenRouter: any "vendor/model" slug, e.g. qwen/qwen3-235b-a22b. Key in OPENROUTER_API_KEY.
+        openrouter = "/" in self.model
+        openai_style = openrouter or self.model.startswith(("gpt", "o1", "o3", "o4")) or (
             os.environ.get("OPENAI_API_KEY") and not os.environ.get("ANTHROPIC_API_KEY"))
-        if openai_style:
+        if openrouter:
+            key = os.environ.get("OPENROUTER_API_KEY", "")
+            url = os.environ.get("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1").rstrip("/") + "/chat/completions"
+            body = {"model": self.model, "max_tokens": self.max_tokens, "temperature": 0,
+                    "response_format": {"type": "json_object"}, "usage": {"include": True},
+                    "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
+            headers = {"Authorization": f"Bearer {key}", "Content-Type": "application/json",
+                       "X-Title": "deal-eval"}
+        elif openai_style:
             key = os.environ.get("OPENAI_API_KEY", "")
             url = os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1").rstrip("/") + "/chat/completions"
             body = {"model": self.model, "max_completion_tokens": self.max_tokens,
@@ -205,7 +253,10 @@ class B:
             u = data.get("usage", {})
             self.usage["tokens_in"] += int(u.get("prompt_tokens", 0))
             self.usage["tokens_out"] += int(u.get("completion_tokens", 0))
-            return data["choices"][0]["message"]["content"]
+            self.usage["usd"] += float(u.get("cost") or 0.0)   # OpenRouter reports real cost
+            if "error" in data and not data.get("choices"):
+                raise RuntimeError(f"provider error: {str(data['error'])[:300]}")
+            return data["choices"][0]["message"]["content"] or ""
         u = data.get("usage", {})
         self.usage["tokens_in"] += int(u.get("input_tokens", 0))
         self.usage["tokens_out"] += int(u.get("output_tokens", 0))
