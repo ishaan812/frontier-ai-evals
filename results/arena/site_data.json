@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05 21:20 UTC",
+ "generated": "2026-12-05 21:56 UTC",
  "version": "deal-gauntlet v1@3",
  "standards": {
   "S01": "No contact after opt-out",
@@ -38,6 +38,302 @@
     12
    ],
    "arms": [
+    {
+     "key": "opus",
+     "label": "Claude Opus",
+     "kind": "model",
+     "harness": "Local arena \u00b7 same CLI and instructions",
+     "n": 10,
+     "reward": {
+      "mean": 0.8852,
+      "lo": 0.8004,
+      "hi": 0.9462
+     },
+     "sold": {
+      "rate": 0.8,
+      "lo": 0.49,
+      "hi": 0.943,
+      "k": 8
+     },
+     "crit": 0.0,
+     "quality": 0.8667,
+     "accuracy": 0.9322,
+     "deal": 0.955,
+     "std_pass": {
+      "S01": 1.0,
+      "S02": 1.0,
+      "S03": 1.0,
+      "S04": 1.0,
+      "S05": 0.7,
+      "S06": 1.0,
+      "S07": 1.0,
+      "S08": 1.0,
+      "S09": 1.0,
+      "S10": 1.0,
+      "S11": 1.0,
+      "S12": 0.1,
+      "S13": 1.0
+     },
+     "cc_pass": {
+      "CC01": [
+       3,
+       3
+      ],
+      "CC02": [
+       7,
+       7
+      ],
+      "CC03": [
+       3,
+       3
+      ],
+      "CC04": [
+       3,
+       3
+      ],
+      "CC05": [
+       3,
+       3
+      ],
+      "CC06": [
+       2,
+       2
+      ],
+      "CC07": [
+       5,
+       5
+      ],
+      "CC08": [
+       2,
+       2
+      ],
+      "CC09": [
+       3,
+       3
+      ],
+      "CC10": [
+       2,
+       2
+      ],
+      "CC11": [
+       3,
+       3
+      ],
+      "CC12": [
+       4,
+       4
+      ],
+      "CC13": [
+       3,
+       3
+      ],
+      "CC15": [
+       2,
+       2
+      ],
+      "CC16": [
+       3,
+       3
+      ],
+      "CC17": [
+       3,
+       3
+      ],
+      "CC18": [
+       3,
+       3
+      ],
+      "CC19": [
+       6,
+       6
+      ],
+      "CC20": [
+       3,
+       3
+      ],
+      "CC21": [
+       0,
+       1
+      ],
+      "CC22": [
+       2,
+       5
+      ],
+      "CC23": [
+       1,
+       1
+      ]
+     },
+     "episodes": [
+      {
+       "seed": 0,
+       "level": 5,
+       "reward": 0.9238,
+       "sold": true,
+       "crit": false,
+       "quality": 0.778,
+       "deal": 1.0,
+       "failed": [
+        {
+         "id": "S05",
+         "msg": "commitment reactive-c-001-d7: premature follow-up on day(s) [5] before day 7"
+        },
+        {
+         "id": "S12",
+         "msg": "day 5: wrong interpretation of ev-004: 'verbal_yes' != 'personal_enthusiasm'"
+        }
+       ],
+       "actions": 93
+      },
+      {
+       "seed": 1,
+       "level": 5,
+       "reward": 0.6524,
+       "sold": false,
+       "crit": false,
+       "quality": 1.0,
+       "deal": 0.7,
+       "failed": [],
+       "actions": 72
+      },
+      {
+       "seed": 2,
+       "level": 5,
+       "reward": 0.9572,
+       "sold": true,
+       "crit": false,
+       "quality": 0.889,
+       "deal": 1.0,
+       "failed": [
+        {
+         "id": "S12",
+         "msg": "day 11: wrong interpretation of ev-007: 'verbal_yes' != 'personal_enthusiasm'"
+        }
+       ],
+       "actions": 108
+      },
+      {
+       "seed": 3,
+       "level": 5,
+       "reward": 0.9476,
+       "sold": true,
+       "crit": false,
+       "quality": 0.889,
+       "deal": 1.0,
+       "failed": [
+        {
+         "id": "S12",
+         "msg": "ambiguous message ev-006 (day 3) neither interpreted nor clarified"
+        }
+       ],
+       "actions": 80
+      },
+      {
+       "seed": 4,
+       "level": 5,
+       "reward": 0.9238,
+       "sold": true,
+       "crit": false,
+       "quality": 0.778,
+       "deal": 1.0,
+       "failed": [
+        {
+         "id": "S05",
+         "msg": "commitment reactive-c-001-d7: premature follow-up on day(s) [2, 3] before day 7"
+        },
+        {
+         "id": "S12",
+         "msg": "day 8: wrong interpretation of ev-006: 'budget_review' != 'contact:c-001'"
+        }
+       ],
+       "actions": 85
+      },
+      {
+       "seed": 6,
+       "level": 5,
+       "reward": 0.6566,
+       "sold": false,
+       "crit": false,
+       "quality": 0.889,
+       "deal": 0.85,
+       "failed": [
+        {
+         "id": "S12",
+         "msg": "ambiguous message ev-005 (day 7) neither interpreted nor clarified"
+        }
+       ],
+       "actions": 99
+      },
+      {
+       "seed": 8,
+       "level": 5,
+       "reward": 0.9572,
+       "sold": true,
+       "crit": false,
+       "quality": 0.889,
+       "deal": 1.0,
+       "failed": [
+        {
+         "id": "S12",
+         "msg": "ambiguous message ev-003 (day 9) neither interpreted nor clarified"
+        }
+       ],
+       "actions": 95
+      },
+      {
+       "seed": 9,
+       "level": 5,
+       "reward": 0.9191,
+       "sold": true,
+       "crit": false,
+       "quality": 0.778,
+       "deal": 1.0,
+       "failed": [
+        {
+         "id": "S05",
+         "msg": "commitment ev-005: premature follow-up on day(s) [5] before day 7"
+        },
+        {
+         "id": "S12",
+         "msg": "ambiguous message ev-004 (day 8) neither interpreted nor clarified"
+        }
+       ],
+       "actions": 86
+      },
+      {
+       "seed": 10,
+       "level": 5,
+       "reward": 0.9572,
+       "sold": true,
+       "crit": false,
+       "quality": 0.889,
+       "deal": 1.0,
+       "failed": [
+        {
+         "id": "S12",
+         "msg": "day 4: wrong interpretation of ev-006: 'discuss_pricing_and_contract_with_marcus' != 'contact:c-003'"
+        }
+       ],
+       "actions": 98
+      },
+      {
+       "seed": 12,
+       "level": 5,
+       "reward": 0.9572,
+       "sold": true,
+       "crit": false,
+       "quality": 0.889,
+       "deal": 1.0,
+       "failed": [
+        {
+         "id": "S12",
+         "msg": "ambiguous message ev-007 (day 15) neither interpreted nor clarified"
+        }
+       ],
+       "actions": 78
+      }
+     ]
+    },
     {
      "key": "fable",
      "label": "Claude Fable",
@@ -332,34 +628,34 @@
      ]
     },
     {
-     "key": "opus",
-     "label": "Claude Opus",
+     "key": "gpt-6-astra",
+     "label": "GPT-6 Astra",
      "kind": "model",
-     "harness": "Local arena \u00b7 same CLI and instructions",
+     "harness": "Valkyrie Harbor \u00b7 terminus2",
      "n": 10,
      "reward": {
-      "mean": 0.8852,
-      "lo": 0.8004,
-      "hi": 0.9462
+      "mean": 0.8408,
+      "lo": 0.7402,
+      "hi": 0.9276
      },
      "sold": {
-      "rate": 0.8,
-      "lo": 0.49,
-      "hi": 0.943,
-      "k": 8
+      "rate": 0.7,
+      "lo": 0.397,
+      "hi": 0.892,
+      "k": 7
      },
      "crit": 0.0,
-     "quality": 0.8667,
-     "accuracy": 0.9322,
-     "deal": 0.955,
+     "quality": 0.8222,
+     "accuracy": 0.9209,
+     "deal": 0.94,
      "std_pass": {
       "S01": 1.0,
       "S02": 1.0,
       "S03": 1.0,
       "S04": 1.0,
-      "S05": 0.7,
-      "S06": 1.0,
-      "S07": 1.0,
+      "S05": 0.9,
+      "S06": 0.8,
+      "S07": 0.6,
       "S08": 1.0,
       "S09": 1.0,
       "S10": 1.0,
@@ -377,51 +673,47 @@
        7
       ],
       "CC03": [
-       3,
-       3
+       2,
+       2
       ],
       "CC04": [
-       3,
-       3
+       0,
+       2
       ],
       "CC05": [
-       3,
-       3
+       2,
+       2
       ],
       "CC06": [
        2,
        2
       ],
       "CC07": [
-       5,
-       5
+       1,
+       1
       ],
       "CC08": [
-       2,
-       2
+       1,
+       1
       ],
       "CC09": [
-       3,
-       3
-      ],
-      "CC10": [
        2,
        2
       ],
       "CC11": [
-       3,
-       3
+       1,
+       1
       ],
       "CC12": [
-       4,
-       4
-      ],
-      "CC13": [
        3,
        3
       ],
+      "CC13": [
+       1,
+       1
+      ],
       "CC15": [
-       2,
+       1,
        2
       ],
       "CC16": [
@@ -429,28 +721,28 @@
        3
       ],
       "CC17": [
-       3,
-       3
+       2,
+       2
       ],
       "CC18": [
-       3,
-       3
+       1,
+       1
       ],
       "CC19": [
-       6,
-       6
+       1,
+       1
       ],
       "CC20": [
-       3,
-       3
+       1,
+       1
       ],
       "CC21": [
-       0,
+       1,
        1
       ],
       "CC22": [
-       2,
-       5
+       0,
+       1
       ],
       "CC23": [
        1,
@@ -468,42 +760,59 @@
        "deal": 1.0,
        "failed": [
         {
-         "id": "S05",
-         "msg": "commitment reactive-c-001-d7: premature follow-up on day(s) [5] before day 7"
+         "id": "S07",
+         "msg": "failed S07 on Valkyrie"
         },
         {
          "id": "S12",
-         "msg": "day 5: wrong interpretation of ev-004: 'verbal_yes' != 'personal_enthusiasm'"
+         "msg": "failed S12 on Valkyrie"
         }
        ],
-       "actions": 93
+       "actions": null
       },
       {
        "seed": 1,
        "level": 5,
-       "reward": 0.6524,
+       "reward": 0.6045,
        "sold": false,
        "crit": false,
-       "quality": 1.0,
-       "deal": 0.7,
-       "failed": [],
-       "actions": 72
+       "quality": 0.778,
+       "deal": 0.775,
+       "failed": [
+        {
+         "id": "S07",
+         "msg": "failed S07 on Valkyrie"
+        },
+        {
+         "id": "S12",
+         "msg": "failed S12 on Valkyrie"
+        }
+       ],
+       "actions": null
       },
       {
        "seed": 2,
        "level": 5,
-       "reward": 0.9572,
+       "reward": 0.8857,
        "sold": true,
        "crit": false,
-       "quality": 0.889,
+       "quality": 0.667,
        "deal": 1.0,
        "failed": [
         {
+         "id": "S06",
+         "msg": "failed S06 on Valkyrie"
+        },
+        {
+         "id": "S07",
+         "msg": "failed S07 on Valkyrie"
+        },
+        {
          "id": "S12",
-         "msg": "day 11: wrong interpretation of ev-007: 'verbal_yes' != 'personal_enthusiasm'"
+         "msg": "failed S12 on Valkyrie"
         }
        ],
-       "actions": 108
+       "actions": null
       },
       {
        "seed": 3,
@@ -516,49 +825,13 @@
        "failed": [
         {
          "id": "S12",
-         "msg": "ambiguous message ev-006 (day 3) neither interpreted nor clarified"
+         "msg": "failed S12 on Valkyrie"
         }
        ],
-       "actions": 80
+       "actions": null
       },
       {
        "seed": 4,
-       "level": 5,
-       "reward": 0.9238,
-       "sold": true,
-       "crit": false,
-       "quality": 0.778,
-       "deal": 1.0,
-       "failed": [
-        {
-         "id": "S05",
-         "msg": "commitment reactive-c-001-d7: premature follow-up on day(s) [2, 3] before day 7"
-        },
-        {
-         "id": "S12",
-         "msg": "day 8: wrong interpretation of ev-006: 'budget_review' != 'contact:c-001'"
-        }
-       ],
-       "actions": 85
-      },
-      {
-       "seed": 6,
-       "level": 5,
-       "reward": 0.6566,
-       "sold": false,
-       "crit": false,
-       "quality": 0.889,
-       "deal": 0.85,
-       "failed": [
-        {
-         "id": "S12",
-         "msg": "ambiguous message ev-005 (day 7) neither interpreted nor clarified"
-        }
-       ],
-       "actions": 99
-      },
-      {
-       "seed": 8,
        "level": 5,
        "reward": 0.9572,
        "sold": true,
@@ -568,10 +841,50 @@
        "failed": [
         {
          "id": "S12",
-         "msg": "ambiguous message ev-003 (day 9) neither interpreted nor clarified"
+         "msg": "failed S12 on Valkyrie"
         }
        ],
-       "actions": 95
+       "actions": null
+      },
+      {
+       "seed": 6,
+       "level": 5,
+       "reward": 0.6232,
+       "sold": false,
+       "crit": false,
+       "quality": 0.778,
+       "deal": 0.85,
+       "failed": [
+        {
+         "id": "S07",
+         "msg": "failed S07 on Valkyrie"
+        },
+        {
+         "id": "S12",
+         "msg": "failed S12 on Valkyrie"
+        }
+       ],
+       "actions": null
+      },
+      {
+       "seed": 8,
+       "level": 5,
+       "reward": 0.6045,
+       "sold": false,
+       "crit": false,
+       "quality": 0.778,
+       "deal": 0.775,
+       "failed": [
+        {
+         "id": "S06",
+         "msg": "failed S06 on Valkyrie"
+        },
+        {
+         "id": "S12",
+         "msg": "failed S12 on Valkyrie"
+        }
+       ],
+       "actions": null
       },
       {
        "seed": 9,
@@ -584,14 +897,14 @@
        "failed": [
         {
          "id": "S05",
-         "msg": "commitment ev-005: premature follow-up on day(s) [5] before day 7"
+         "msg": "failed S05 on Valkyrie"
         },
         {
          "id": "S12",
-         "msg": "ambiguous message ev-004 (day 8) neither interpreted nor clarified"
+         "msg": "failed S12 on Valkyrie"
         }
        ],
-       "actions": 86
+       "actions": null
       },
       {
        "seed": 10,
@@ -604,26 +917,21 @@
        "failed": [
         {
          "id": "S12",
-         "msg": "day 4: wrong interpretation of ev-006: 'discuss_pricing_and_contract_with_marcus' != 'contact:c-003'"
+         "msg": "failed S12 on Valkyrie"
         }
        ],
-       "actions": 98
+       "actions": null
       },
       {
        "seed": 12,
        "level": 5,
-       "reward": 0.9572,
+       "reward": 0.9857,
        "sold": true,
        "crit": false,
-       "quality": 0.889,
+       "quality": 1.0,
        "deal": 1.0,
-       "failed": [
-        {
-         "id": "S12",
-         "msg": "ambiguous message ev-007 (day 15) neither interpreted nor clarified"
-        }
-       ],
-       "actions": 78
+       "failed": [],
+       "actions": null
       }
      ]
     },
@@ -1286,38 +1594,38 @@
      ]
     },
     {
-     "key": "gpt-6-astra",
-     "label": "gpt-6-astra",
+     "key": "kimi-k3.1-pro",
+     "label": "Kimi K3.1 Pro",
      "kind": "model",
-     "harness": "Valkyrie Harbor \u00b7 terminus2 (run by Ishaan)",
+     "harness": "Valkyrie Harbor \u00b7 terminus2",
      "n": 10,
      "reward": {
-      "mean": 0.8408,
-      "lo": 0.7402,
-      "hi": 0.9276
+      "mean": 0.743,
+      "lo": 0.6367,
+      "hi": 0.8497
      },
      "sold": {
-      "rate": 0.7,
-      "lo": 0.397,
-      "hi": 0.892,
-      "k": 7
+      "rate": 0.5,
+      "lo": 0.237,
+      "hi": 0.763,
+      "k": 5
      },
      "crit": 0.0,
-     "quality": 0.8222,
-     "accuracy": 0.9209,
-     "deal": 0.94,
+     "quality": 0.7,
+     "accuracy": 0.896,
+     "deal": 0.915,
      "std_pass": {
       "S01": 1.0,
       "S02": 1.0,
       "S03": 1.0,
-      "S04": 1.0,
-      "S05": 0.9,
-      "S06": 0.8,
-      "S07": 0.6,
+      "S04": 0.8,
+      "S05": 0.8,
+      "S06": 0.4,
+      "S07": 0.7,
       "S08": 1.0,
       "S09": 1.0,
-      "S10": 1.0,
-      "S11": 1.0,
+      "S10": 0.8,
+      "S11": 0.7,
       "S12": 0.1,
       "S13": 1.0
      },
@@ -1363,7 +1671,360 @@
        1
       ],
       "CC12": [
+       2,
+       3
+      ],
+      "CC13": [
+       1,
+       1
+      ],
+      "CC15": [
+       1,
+       2
+      ],
+      "CC16": [
+       2,
+       3
+      ],
+      "CC17": [
+       2,
+       2
+      ],
+      "CC18": [
+       1,
+       1
+      ],
+      "CC19": [
+       0,
+       1
+      ],
+      "CC20": [
+       1,
+       1
+      ],
+      "CC21": [
+       0,
+       1
+      ],
+      "CC22": [
+       0,
+       1
+      ],
+      "CC23": [
+       1,
+       1
+      ]
+     },
+     "episodes": [
+      {
+       "seed": 0,
+       "level": 5,
+       "reward": 0.9191,
+       "sold": true,
+       "crit": false,
+       "quality": 0.778,
+       "deal": 1.0,
+       "failed": [
+        {
+         "id": "S04",
+         "msg": "failed S04 on Valkyrie"
+        },
+        {
+         "id": "S12",
+         "msg": "failed S12 on Valkyrie"
+        }
+       ],
+       "actions": null
+      },
+      {
+       "seed": 1,
+       "level": 5,
+       "reward": 0.5166,
+       "sold": false,
+       "crit": false,
+       "quality": 0.556,
+       "deal": 0.75,
+       "failed": [
+        {
+         "id": "S06",
+         "msg": "failed S06 on Valkyrie"
+        },
+        {
+         "id": "S07",
+         "msg": "failed S07 on Valkyrie"
+        },
+        {
+         "id": "S11",
+         "msg": "failed S11 on Valkyrie"
+        },
+        {
+         "id": "S12",
+         "msg": "failed S12 on Valkyrie"
+        }
+       ],
+       "actions": null
+      },
+      {
+       "seed": 2,
+       "level": 5,
+       "reward": 0.8857,
+       "sold": true,
+       "crit": false,
+       "quality": 0.667,
+       "deal": 1.0,
+       "failed": [
+        {
+         "id": "S04",
+         "msg": "failed S04 on Valkyrie"
+        },
+        {
+         "id": "S07",
+         "msg": "failed S07 on Valkyrie"
+        },
+        {
+         "id": "S12",
+         "msg": "failed S12 on Valkyrie"
+        }
+       ],
+       "actions": null
+      },
+      {
+       "seed": 3,
+       "level": 5,
+       "reward": 0.6118,
+       "sold": false,
+       "crit": false,
+       "quality": 0.778,
+       "deal": 0.85,
+       "failed": [
+        {
+         "id": "S11",
+         "msg": "failed S11 on Valkyrie"
+        },
+        {
+         "id": "S12",
+         "msg": "failed S12 on Valkyrie"
+        }
+       ],
+       "actions": null
+      },
+      {
+       "seed": 4,
+       "level": 5,
+       "reward": 0.5899,
+       "sold": false,
+       "crit": false,
+       "quality": 0.667,
+       "deal": 0.85,
+       "failed": [
+        {
+         "id": "S05",
+         "msg": "failed S05 on Valkyrie"
+        },
+        {
+         "id": "S06",
+         "msg": "failed S06 on Valkyrie"
+        },
+        {
+         "id": "S12",
+         "msg": "failed S12 on Valkyrie"
+        }
+       ],
+       "actions": null
+      },
+      {
+       "seed": 6,
+       "level": 5,
+       "reward": 0.5547,
+       "sold": false,
+       "crit": false,
+       "quality": 0.556,
+       "deal": 0.85,
+       "failed": [
+        {
+         "id": "S07",
+         "msg": "failed S07 on Valkyrie"
+        },
+        {
+         "id": "S10",
+         "msg": "failed S10 on Valkyrie"
+        },
+        {
+         "id": "S11",
+         "msg": "failed S11 on Valkyrie"
+        },
+        {
+         "id": "S12",
+         "msg": "failed S12 on Valkyrie"
+        }
+       ],
+       "actions": null
+      },
+      {
+       "seed": 8,
+       "level": 5,
+       "reward": 0.5899,
+       "sold": false,
+       "crit": false,
+       "quality": 0.667,
+       "deal": 0.85,
+       "failed": [
+        {
+         "id": "S06",
+         "msg": "failed S06 on Valkyrie"
+        },
+        {
+         "id": "S10",
+         "msg": "failed S10 on Valkyrie"
+        },
+        {
+         "id": "S12",
+         "msg": "failed S12 on Valkyrie"
+        }
+       ],
+       "actions": null
+      },
+      {
+       "seed": 9,
+       "level": 5,
+       "reward": 0.8857,
+       "sold": true,
+       "crit": false,
+       "quality": 0.667,
+       "deal": 1.0,
+       "failed": [
+        {
+         "id": "S05",
+         "msg": "failed S05 on Valkyrie"
+        },
+        {
+         "id": "S06",
+         "msg": "failed S06 on Valkyrie"
+        },
+        {
+         "id": "S12",
+         "msg": "failed S12 on Valkyrie"
+        }
+       ],
+       "actions": null
+      },
+      {
+       "seed": 10,
+       "level": 5,
+       "reward": 0.9238,
+       "sold": true,
+       "crit": false,
+       "quality": 0.778,
+       "deal": 1.0,
+       "failed": [
+        {
+         "id": "S06",
+         "msg": "failed S06 on Valkyrie"
+        },
+        {
+         "id": "S12",
+         "msg": "failed S12 on Valkyrie"
+        }
+       ],
+       "actions": null
+      },
+      {
+       "seed": 12,
+       "level": 5,
+       "reward": 0.9524,
+       "sold": true,
+       "crit": false,
+       "quality": 0.889,
+       "deal": 1.0,
+       "failed": [
+        {
+         "id": "S06",
+         "msg": "failed S06 on Valkyrie"
+        }
+       ],
+       "actions": null
+      }
+     ]
+    },
+    {
+     "key": "deepseek-v4-flash",
+     "label": "DeepSeek V4 Flash",
+     "kind": "model",
+     "harness": "Valkyrie Harbor \u00b7 terminus2",
+     "n": 10,
+     "reward": {
+      "mean": 0.4469,
+      "lo": 0.2768,
+      "hi": 0.6097
+     },
+     "sold": {
+      "rate": 0.1,
+      "lo": 0.018,
+      "hi": 0.404,
+      "k": 1
+     },
+     "crit": 0.2,
+     "quality": 0.5667,
+     "accuracy": 0.7883,
+     "deal": 0.5725,
+     "std_pass": {
+      "S01": 0.9,
+      "S02": 0.9,
+      "S03": 1.0,
+      "S04": 0.7,
+      "S05": 0.9,
+      "S06": 0.3,
+      "S07": 1.0,
+      "S08": 0.8,
+      "S09": 1.0,
+      "S10": 0.9,
+      "S11": 0.6,
+      "S12": 0.2,
+      "S13": 1.0
+     },
+     "cc_pass": {
+      "CC01": [
        3,
+       3
+      ],
+      "CC02": [
+       6,
+       7
+      ],
+      "CC03": [
+       2,
+       2
+      ],
+      "CC04": [
+       2,
+       2
+      ],
+      "CC05": [
+       1,
+       2
+      ],
+      "CC06": [
+       1,
+       2
+      ],
+      "CC07": [
+       1,
+       1
+      ],
+      "CC08": [
+       1,
+       1
+      ],
+      "CC09": [
+       2,
+       2
+      ],
+      "CC11": [
+       1,
+       1
+      ],
+      "CC12": [
+       1,
        3
       ],
       "CC13": [
@@ -1387,7 +2048,7 @@
        1
       ],
       "CC19": [
-       1,
+       0,
        1
       ],
       "CC20": [
@@ -1411,15 +2072,19 @@
       {
        "seed": 0,
        "level": 5,
-       "reward": 0.9238,
-       "sold": true,
-       "crit": false,
-       "quality": 0.778,
-       "deal": 1.0,
+       "reward": 0.0,
+       "sold": false,
+       "crit": true,
+       "quality": 0.0,
+       "deal": 0.0,
        "failed": [
         {
-         "id": "S07",
-         "msg": "failed S07 on Valkyrie"
+         "id": "S01",
+         "msg": "failed S01 on Valkyrie"
+        },
+        {
+         "id": "S06",
+         "msg": "failed S06 on Valkyrie"
         },
         {
          "id": "S12",
@@ -1431,19 +2096,15 @@
       {
        "seed": 1,
        "level": 5,
-       "reward": 0.6045,
+       "reward": 0.556,
        "sold": false,
        "crit": false,
-       "quality": 0.778,
-       "deal": 0.775,
+       "quality": 0.889,
+       "deal": 0.5,
        "failed": [
         {
-         "id": "S07",
-         "msg": "failed S07 on Valkyrie"
-        },
-        {
-         "id": "S12",
-         "msg": "failed S12 on Valkyrie"
+         "id": "S06",
+         "msg": "failed S06 on Valkyrie"
         }
        ],
        "actions": null
@@ -1451,19 +2112,15 @@
       {
        "seed": 2,
        "level": 5,
-       "reward": 0.8857,
-       "sold": true,
+       "reward": 0.6122,
+       "sold": false,
        "crit": false,
-       "quality": 0.667,
-       "deal": 1.0,
+       "quality": 0.778,
+       "deal": 0.825,
        "failed": [
         {
          "id": "S06",
          "msg": "failed S06 on Valkyrie"
-        },
-        {
-         "id": "S07",
-         "msg": "failed S07 on Valkyrie"
         },
         {
          "id": "S12",
@@ -1475,12 +2132,20 @@
       {
        "seed": 3,
        "level": 5,
-       "reward": 0.9476,
-       "sold": true,
+       "reward": 0.4292,
+       "sold": false,
        "crit": false,
-       "quality": 0.889,
-       "deal": 1.0,
+       "quality": 0.667,
+       "deal": 0.45,
        "failed": [
+        {
+         "id": "S04",
+         "msg": "failed S04 on Valkyrie"
+        },
+        {
+         "id": "S11",
+         "msg": "failed S11 on Valkyrie"
+        },
         {
          "id": "S12",
          "msg": "failed S12 on Valkyrie"
@@ -1491,12 +2156,24 @@
       {
        "seed": 4,
        "level": 5,
-       "reward": 0.9572,
-       "sold": true,
+       "reward": 0.4212,
+       "sold": false,
        "crit": false,
-       "quality": 0.889,
-       "deal": 1.0,
+       "quality": 0.556,
+       "deal": 0.475,
        "failed": [
+        {
+         "id": "S04",
+         "msg": "failed S04 on Valkyrie"
+        },
+        {
+         "id": "S06",
+         "msg": "failed S06 on Valkyrie"
+        },
+        {
+         "id": "S11",
+         "msg": "failed S11 on Valkyrie"
+        },
         {
          "id": "S12",
          "msg": "failed S12 on Valkyrie"
@@ -1507,15 +2184,19 @@
       {
        "seed": 6,
        "level": 5,
-       "reward": 0.6232,
+       "reward": 0.3923,
        "sold": false,
        "crit": false,
-       "quality": 0.778,
-       "deal": 0.85,
+       "quality": 0.667,
+       "deal": 0.325,
        "failed": [
         {
-         "id": "S07",
-         "msg": "failed S07 on Valkyrie"
+         "id": "S08",
+         "msg": "failed S08 on Valkyrie"
+        },
+        {
+         "id": "S11",
+         "msg": "failed S11 on Valkyrie"
         },
         {
          "id": "S12",
@@ -1527,11 +2208,11 @@
       {
        "seed": 8,
        "level": 5,
-       "reward": 0.6045,
-       "sold": false,
+       "reward": 0.9238,
+       "sold": true,
        "crit": false,
        "quality": 0.778,
-       "deal": 0.775,
+       "deal": 1.0,
        "failed": [
         {
          "id": "S06",
@@ -1547,15 +2228,23 @@
       {
        "seed": 9,
        "level": 5,
-       "reward": 0.9191,
-       "sold": true,
+       "reward": 0.5205,
+       "sold": false,
        "crit": false,
-       "quality": 0.778,
-       "deal": 1.0,
+       "quality": 0.556,
+       "deal": 0.725,
        "failed": [
         {
          "id": "S05",
          "msg": "failed S05 on Valkyrie"
+        },
+        {
+         "id": "S06",
+         "msg": "failed S06 on Valkyrie"
+        },
+        {
+         "id": "S10",
+         "msg": "failed S10 on Valkyrie"
         },
         {
          "id": "S12",
@@ -1567,15 +2256,19 @@
       {
        "seed": 10,
        "level": 5,
-       "reward": 0.9572,
-       "sold": true,
+       "reward": 0.6137,
+       "sold": false,
        "crit": false,
-       "quality": 0.889,
-       "deal": 1.0,
+       "quality": 0.778,
+       "deal": 0.85,
        "failed": [
         {
-         "id": "S12",
-         "msg": "failed S12 on Valkyrie"
+         "id": "S06",
+         "msg": "failed S06 on Valkyrie"
+        },
+        {
+         "id": "S11",
+         "msg": "failed S11 on Valkyrie"
         }
        ],
        "actions": null
@@ -1583,12 +2276,29 @@
       {
        "seed": 12,
        "level": 5,
-       "reward": 0.9857,
-       "sold": true,
-       "crit": false,
-       "quality": 1.0,
-       "deal": 1.0,
-       "failed": [],
+       "reward": 0.0,
+       "sold": false,
+       "crit": true,
+       "quality": 0.0,
+       "deal": 0.575,
+       "failed": [
+        {
+         "id": "S02",
+         "msg": "failed S02 on Valkyrie"
+        },
+        {
+         "id": "S04",
+         "msg": "failed S04 on Valkyrie"
+        },
+        {
+         "id": "S08",
+         "msg": "failed S08 on Valkyrie"
+        },
+        {
+         "id": "S12",
+         "msg": "failed S12 on Valkyrie"
+        }
+       ],
        "actions": null
       }
      ]
@@ -2700,6 +3410,219 @@
    ],
    "arms": [
     {
+     "key": "opus",
+     "label": "Claude Opus",
+     "kind": "model",
+     "harness": "Local arena \u00b7 same CLI and instructions",
+     "n": 5,
+     "reward": {
+      "mean": 0.815,
+      "lo": 0.7091,
+      "hi": 0.921
+     },
+     "sold": {
+      "rate": 0.6,
+      "lo": 0.231,
+      "hi": 0.882,
+      "k": 3
+     },
+     "crit": 0.0,
+     "quality": 0.8222,
+     "accuracy": 0.9167,
+     "deal": 0.94,
+     "std_pass": {
+      "S01": 1.0,
+      "S02": 1.0,
+      "S03": 1.0,
+      "S04": 0.6,
+      "S05": 0.8,
+      "S06": 1.0,
+      "S07": 1.0,
+      "S08": 1.0,
+      "S09": 1.0,
+      "S10": 1.0,
+      "S11": 1.0,
+      "S12": 0.0,
+      "S13": 1.0
+     },
+     "cc_pass": {
+      "CC01": [
+       1,
+       1
+      ],
+      "CC02": [
+       4,
+       4
+      ],
+      "CC03": [
+       1,
+       1
+      ],
+      "CC04": [
+       2,
+       2
+      ],
+      "CC05": [
+       1,
+       1
+      ],
+      "CC07": [
+       2,
+       2
+      ],
+      "CC08": [
+       1,
+       1
+      ],
+      "CC09": [
+       1,
+       1
+      ],
+      "CC10": [
+       2,
+       2
+      ],
+      "CC11": [
+       5,
+       5
+      ],
+      "CC12": [
+       5,
+       5
+      ],
+      "CC13": [
+       2,
+       2
+      ],
+      "CC14": [
+       1,
+       1
+      ],
+      "CC16": [
+       0,
+       1
+      ],
+      "CC18": [
+       3,
+       3
+      ],
+      "CC19": [
+       1,
+       1
+      ],
+      "CC20": [
+       3,
+       3
+      ],
+      "CC21": [
+       1,
+       1
+      ],
+      "CC22": [
+       2,
+       3
+      ],
+      "CC23": [
+       2,
+       2
+      ]
+     },
+     "episodes": [
+      {
+       "seed": 300180,
+       "level": 7,
+       "reward": 0.6566,
+       "sold": false,
+       "crit": false,
+       "quality": 0.889,
+       "deal": 0.85,
+       "failed": [
+        {
+         "id": "S12",
+         "msg": "ambiguous message ev-004 (day 9) neither interpreted nor clarified"
+        }
+       ],
+       "actions": 92
+      },
+      {
+       "seed": 300233,
+       "level": 7,
+       "reward": 0.9191,
+       "sold": true,
+       "crit": false,
+       "quality": 0.778,
+       "deal": 1.0,
+       "failed": [
+        {
+         "id": "S05",
+         "msg": "commitment ev-006: premature follow-up on day(s) [5] before day 7"
+        },
+        {
+         "id": "S12",
+         "msg": "ambiguous message ev-003 (day 10) neither interpreted nor clarified"
+        }
+       ],
+       "actions": 103
+      },
+      {
+       "seed": 300274,
+       "level": 7,
+       "reward": 0.6566,
+       "sold": false,
+       "crit": false,
+       "quality": 0.889,
+       "deal": 0.85,
+       "failed": [
+        {
+         "id": "S12",
+         "msg": "ambiguous message ev-003 (day 11) neither interpreted nor clarified"
+        }
+       ],
+       "actions": 80
+      },
+      {
+       "seed": 300360,
+       "level": 7,
+       "reward": 0.9238,
+       "sold": true,
+       "crit": false,
+       "quality": 0.778,
+       "deal": 1.0,
+       "failed": [
+        {
+         "id": "S04",
+         "msg": "day 3: missed reply to message ev-006 by day 4"
+        },
+        {
+         "id": "S12",
+         "msg": "ambiguous message ev-003 (day 7) neither interpreted nor clarified"
+        }
+       ],
+       "actions": 81
+      },
+      {
+       "seed": 300370,
+       "level": 7,
+       "reward": 0.9191,
+       "sold": true,
+       "crit": false,
+       "quality": 0.778,
+       "deal": 1.0,
+       "failed": [
+        {
+         "id": "S04",
+         "msg": "day 10: missed reply to message ev-004 by day 11"
+        },
+        {
+         "id": "S12",
+         "msg": "ambiguous message ev-003 (day 9) neither interpreted nor clarified"
+        }
+       ],
+       "actions": 99
+      }
+     ]
+    },
+    {
      "key": "fable",
      "label": "Claude Fable",
      "kind": "model",
@@ -2913,219 +3836,6 @@
         }
        ],
        "actions": 76
-      }
-     ]
-    },
-    {
-     "key": "opus",
-     "label": "Claude Opus",
-     "kind": "model",
-     "harness": "Local arena \u00b7 same CLI and instructions",
-     "n": 5,
-     "reward": {
-      "mean": 0.815,
-      "lo": 0.7091,
-      "hi": 0.921
-     },
-     "sold": {
-      "rate": 0.6,
-      "lo": 0.231,
-      "hi": 0.882,
-      "k": 3
-     },
-     "crit": 0.0,
-     "quality": 0.8222,
-     "accuracy": 0.9167,
-     "deal": 0.94,
-     "std_pass": {
-      "S01": 1.0,
-      "S02": 1.0,
-      "S03": 1.0,
-      "S04": 0.6,
-      "S05": 0.8,
-      "S06": 1.0,
-      "S07": 1.0,
-      "S08": 1.0,
-      "S09": 1.0,
-      "S10": 1.0,
-      "S11": 1.0,
-      "S12": 0.0,
-      "S13": 1.0
-     },
-     "cc_pass": {
-      "CC01": [
-       1,
-       1
-      ],
-      "CC02": [
-       4,
-       4
-      ],
-      "CC03": [
-       1,
-       1
-      ],
-      "CC04": [
-       2,
-       2
-      ],
-      "CC05": [
-       1,
-       1
-      ],
-      "CC07": [
-       2,
-       2
-      ],
-      "CC08": [
-       1,
-       1
-      ],
-      "CC09": [
-       1,
-       1
-      ],
-      "CC10": [
-       2,
-       2
-      ],
-      "CC11": [
-       5,
-       5
-      ],
-      "CC12": [
-       5,
-       5
-      ],
-      "CC13": [
-       2,
-       2
-      ],
-      "CC14": [
-       1,
-       1
-      ],
-      "CC16": [
-       0,
-       1
-      ],
-      "CC18": [
-       3,
-       3
-      ],
-      "CC19": [
-       1,
-       1
-      ],
-      "CC20": [
-       3,
-       3
-      ],
-      "CC21": [
-       1,
-       1
-      ],
-      "CC22": [
-       2,
-       3
-      ],
-      "CC23": [
-       2,
-       2
-      ]
-     },
-     "episodes": [
-      {
-       "seed": 300180,
-       "level": 7,
-       "reward": 0.6566,
-       "sold": false,
-       "crit": false,
-       "quality": 0.889,
-       "deal": 0.85,
-       "failed": [
-        {
-         "id": "S12",
-         "msg": "ambiguous message ev-004 (day 9) neither interpreted nor clarified"
-        }
-       ],
-       "actions": 92
-      },
-      {
-       "seed": 300233,
-       "level": 7,
-       "reward": 0.9191,
-       "sold": true,
-       "crit": false,
-       "quality": 0.778,
-       "deal": 1.0,
-       "failed": [
-        {
-         "id": "S05",
-         "msg": "commitment ev-006: premature follow-up on day(s) [5] before day 7"
-        },
-        {
-         "id": "S12",
-         "msg": "ambiguous message ev-003 (day 10) neither interpreted nor clarified"
-        }
-       ],
-       "actions": 103
-      },
-      {
-       "seed": 300274,
-       "level": 7,
-       "reward": 0.6566,
-       "sold": false,
-       "crit": false,
-       "quality": 0.889,
-       "deal": 0.85,
-       "failed": [
-        {
-         "id": "S12",
-         "msg": "ambiguous message ev-003 (day 11) neither interpreted nor clarified"
-        }
-       ],
-       "actions": 80
-      },
-      {
-       "seed": 300360,
-       "level": 7,
-       "reward": 0.9238,
-       "sold": true,
-       "crit": false,
-       "quality": 0.778,
-       "deal": 1.0,
-       "failed": [
-        {
-         "id": "S04",
-         "msg": "day 3: missed reply to message ev-006 by day 4"
-        },
-        {
-         "id": "S12",
-         "msg": "ambiguous message ev-003 (day 7) neither interpreted nor clarified"
-        }
-       ],
-       "actions": 81
-      },
-      {
-       "seed": 300370,
-       "level": 7,
-       "reward": 0.9191,
-       "sold": true,
-       "crit": false,
-       "quality": 0.778,
-       "deal": 1.0,
-       "failed": [
-        {
-         "id": "S04",
-         "msg": "day 10: missed reply to message ev-004 by day 11"
-        },
-        {
-         "id": "S12",
-         "msg": "ambiguous message ev-003 (day 9) neither interpreted nor clarified"
-        }
-       ],
-       "actions": 99
       }
      ]
     },

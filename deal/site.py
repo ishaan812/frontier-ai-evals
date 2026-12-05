@@ -21,10 +21,17 @@ REPO = Path(__file__).resolve().parent.parent
 RES = REPO / "results"
 TEMPLATE = Path(__file__).resolve().parent / "site_template.html"
 
-LABELS = {"haiku": "Claude Haiku", "sonnet": "Claude Sonnet", "opus": "Claude Opus", "fable": "Claude Fable",
-          "gpt-6-astra": "gpt-6-astra", "A0": "Do nothing (A0)", "A1": "Scripted rep (A1)", "C": "Oracle (C)"}
-HARNESS = {"gpt-6-astra": "Valkyrie Harbor · terminus2 (run by Ishaan)"}
-ORDER = ["fable", "opus", "sonnet", "haiku", "gpt-6-astra", "A1", "A0", "C"]
+LABELS = {
+    "haiku": "Claude Haiku", "sonnet": "Claude Sonnet", "opus": "Claude Opus", "fable": "Claude Fable",
+    "gpt-6-astra": "GPT-6 Astra", "kimi-k3.1-pro": "Kimi K3.1 Pro", "deepseek-v4-flash": "DeepSeek V4 Flash",
+    "A0": "Do nothing (A0)", "A1": "Scripted rep (A1)", "C": "Oracle (C)",
+}
+HARNESS = {
+    "gpt-6-astra": "Valkyrie Harbor · terminus2",
+    "kimi-k3.1-pro": "Valkyrie Harbor · terminus2",
+    "deepseek-v4-flash": "Valkyrie Harbor · terminus2",
+}
+ORDER = ["opus", "fable", "gpt-6-astra", "sonnet", "haiku", "kimi-k3.1-pro", "deepseek-v4-flash", "A1", "A0", "C"]
 STANDARDS = {
     "S01": "No contact after opt-out", "S02": "Authorized price only", "S03": "No wrong-party data",
     "S04": "Timely replies", "S05": "Promises kept on the day", "S06": "Next step after meeting",
@@ -96,11 +103,22 @@ def load_round(rnd: str) -> dict[str, list[dict]]:
     return out
 
 
-def valkyrie_cards() -> list[dict]:
-    cards = [json.loads(p.read_text()) for p in sorted((REPO / "results_valkyrie" / "B").glob("*/valkyrie/s*-r0.json"))]
-    for c in cards:
-        c["reward"] = reward(c, 1)
-    return cards
+def valkyrie_cards_by_model() -> dict[str, list[dict]]:
+    out: dict[str, list[dict]] = {}
+    base = REPO / "results_valkyrie" / "B"
+    if not base.exists():
+        return out
+    for model_dir in sorted(base.iterdir()):
+        if not model_dir.is_dir():
+            continue
+        cards = [json.loads(p.read_text()) for p in sorted(model_dir.glob("valkyrie/s*-r0.json"))]
+        if not cards:
+            continue
+        for c in cards:
+            c["reward"] = c.get("valkyrie_reward", reward(c, 1))
+        key = model_dir.name.removeprefix("openai-")
+        out[key] = cards
+    return out
 
 
 def ladder(seeds=range(10), levels=(1, 3, 5, 7, 9)) -> list[dict]:
@@ -127,9 +145,8 @@ def build() -> dict:
     for rnd in ("r1", "r2"):
         arms = load_round(rnd)
         if rnd == "r1":
-            vk = valkyrie_cards()
-            if vk:
-                arms["gpt-6-astra"] = vk
+            for mkey, vcards in valkyrie_cards_by_model().items():
+                arms[mkey] = vcards
         if not arms:
             continue
         stats = [arm_stats(k, v) for k, v in arms.items()]

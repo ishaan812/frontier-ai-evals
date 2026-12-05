@@ -3,369 +3,450 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Deal Gauntlet — Evaluation Dashboard</title>
+<title>Deal Gauntlet · Grader Verification &amp; Tails</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --bg: #f6f7f9;
-    --surface: #ffffff;
-    --surface-subtle: #f0f2f5;
-    --border: #dfe3ea;
-    --border-strong: #c6cdd8;
-    --ink: #111827;
-    --ink-secondary: #4b5563;
-    --ink-muted: #6b7280;
-    --accent: #1d4ed8;
-    --accent-soft: #eff4ff;
-    --pass: #15803d;
-    --pass-bg: #dcfce7;
-    --fail: #b91c1c;
-    --fail-bg: #fee2e2;
-    --warn: #b45309;
-    --warn-bg: #fef3c7;
-    --arm-a0: #6b7280;
-    --arm-a1: #3b82f6;
-    --arm-b: #dc2626;
-    --arm-c: #15803d;
-    --radius: 10px;
-    --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
-    --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    --ink: #0f1424;
+    --ink2: #3a3f52;
+    --muted: #585f73;
+    --line: #e4e8f1;
+    --soft: #f5f7fc;
+    --white: #ffffff;
+    --b900: #0b2a6f;
+    --b800: #1e3a8a;
+    --b700: #1d4ed8;
+    --b600: #2563eb;
+    --b500: #3b82f6;
+    --b400: #5b8def;
+    --b300: #93c5fd;
+    --b200: #bfdbfe;
+    --b100: #dbeafe;
+    --b50: #eff6ff;
+    --gray: #9aa3b5;
+    --gray2: #cfd5e2;
+    --crit-bg: #fff1f2;
+    --crit-ink: #9f1239;
+    --arm-a0: #cbd5e1;
+    --arm-a1: #94a3b8;
+    --arm-b: #1d4ed8;
+    --arm-c: #0b2a6f;
+    --sans: "Inter Tight", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   }
 
   * { box-sizing: border-box; }
-  ::selection { background: #dbeafe; color: #1e3a8a; }
+  html { scroll-behavior: smooth; }
+  ::selection { background: var(--b100); color: var(--b900); }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: var(--soft); }
+  ::-webkit-scrollbar-thumb { background: var(--gray2); border-radius: 999px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--b400); }
 
   body {
     margin: 0;
-    background: var(--bg);
+    background: var(--white);
     color: var(--ink);
-    font-family: var(--font-sans);
-    font-size: 14px;
+    font-family: var(--sans);
+    font-size: 15.5px;
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
   }
 
-  .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  a { color: inherit; text-underline-offset: 3px; }
+  code {
+    font-family: var(--mono);
+    font-size: 0.88em;
+    background: var(--soft);
+    color: var(--b900);
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+  .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
 
-  /* Header & navigation */
-  header {
+  /* Shared floating pill nav */
+  .nav {
     position: sticky;
-    top: 0;
-    z-index: 20;
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
+    top: 14px;
+    z-index: 30;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
   }
-  .header-inner {
-    max-width: 1440px;
-    margin: 0 auto;
-    padding: 12px 24px 0;
-  }
-  .header-top {
+  .nav-in {
+    pointer-events: auto;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
-    padding-bottom: 12px;
+    gap: 24px;
+    background: rgba(255, 255, 255, 0.90);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 7px 7px 20px;
+    box-shadow: 0 8px 28px rgba(15, 20, 36, 0.08);
+    width: min(980px, calc(100% - 32px));
   }
-  .brand {
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .logo svg { width: 17px; height: 17px; }
+  .links {
     display: flex;
-    align-items: baseline;
-    gap: 12px;
+    gap: 6px;
+    margin: 0 auto;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink2);
   }
-  .brand h1 {
+  .links a {
+    text-decoration: none;
+    padding: 6px 13px;
+    border-radius: 999px;
+    transition: background 140ms ease, color 140ms ease;
+  }
+  .links a:hover { color: var(--b700); background: var(--b50); }
+  .links a.active { color: var(--b900); background: var(--b100); }
+  .pill-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 999px;
+    padding: 8px 16px;
+    font-size: 13.5px;
+    font-weight: 500;
+    text-decoration: none;
+    border: 1px solid transparent;
+    white-space: nowrap;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 140ms ease, border-color 140ms ease;
+  }
+  .pill-btn.dark { background: var(--ink); color: #ffffff; }
+  .pill-btn.dark:hover { background: #1e2742; }
+  .pill-btn.hero-ghost {
+    border-color: rgba(255, 255, 255, 0.30);
+    background: rgba(11, 42, 111, 0.28);
+    color: #ffffff;
+  }
+  .pill-btn.hero-ghost:hover:not(:disabled) { background: rgba(255, 255, 255, 0.18); }
+  .pill-btn.hero-light { background: #ffffff; color: var(--b900); }
+  .pill-btn.hero-light:hover:not(:disabled) { background: var(--b100); }
+  .pill-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  button:focus-visible { outline: 2px solid var(--b600); outline-offset: 2px; }
+
+  /* Compact cobalt hero */
+  .hero {
+    margin-top: -58px;
+    padding: 112px 0 38px;
+    border-radius: 0 0 28px 28px;
+    color: #ffffff;
+    position: relative;
+    overflow: hidden;
+    background-color: #1e3a8a;
+    background: linear-gradient(155deg, #1d4ed8 0%, #1e40af 54%, #0b2a6f 100%);
+  }
+  .hero:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.36) 1px, transparent 1px);
+    background-size: 26px 26px;
+    opacity: 0.20;
+    pointer-events: none;
+  }
+  .hero .wrap { position: relative; z-index: 1; }
+  .hero-top {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .hero h1 {
+    font-weight: 400;
+    font-size: clamp(32px, 4vw, 48px);
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+    margin: 0 0 10px;
+  }
+  .hero p {
     margin: 0;
-    font-size: 22px;
-    font-weight: 700;
-    letter-spacing: -0.025em;
-    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.5;
+    max-width: 66ch;
+    color: rgba(239, 246, 255, 0.92);
+  }
+  .hero-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
   }
   .source-badge {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 3px 10px;
+    gap: 7px;
+    padding: 6px 13px;
     border-radius: 999px;
-    font-size: 12px;
-    font-weight: 550;
-  }
-  .source-badge.live { background: var(--pass-bg); color: var(--pass); }
-  .source-badge.demo { background: var(--warn-bg); color: var(--warn); }
-  .source-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: currentColor;
-  }
-
-  .controls {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  button {
-    font-family: var(--font-sans);
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 500;
-    border-radius: 7px;
-    border: 1px solid var(--border-strong);
-    background: var(--surface);
-    color: var(--ink);
-    padding: 6px 12px;
-    cursor: pointer;
-    transition: background 150ms ease, border-color 150ms ease;
-  }
-  button:hover:not(:disabled) { background: var(--surface-subtle); }
-  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  button:disabled { opacity: 0.5; cursor: not-allowed; }
-  button.primary {
-    background: var(--accent);
-    border-color: var(--accent);
+    font-family: var(--mono);
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.28);
     color: #ffffff;
   }
-  button.primary:hover:not(:disabled) { background: #1e40af; }
+  .source-dot { width: 7px; height: 7px; border-radius: 50%; background: #93c5fd; }
+  .source-badge.live .source-dot { background: #ffffff; }
 
+  /* Tabs inside hero footer */
   nav.tabs {
     display: flex;
-    gap: 4px;
+    gap: 6px;
+    margin-top: 24px;
     overflow-x: auto;
+    padding-bottom: 2px;
   }
   nav.tabs button {
-    border: none;
-    border-bottom: 2px solid transparent;
-    border-radius: 0;
-    background: transparent;
-    color: var(--ink-secondary);
-    padding: 8px 14px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 999px;
+    background: rgba(11, 42, 111, 0.26);
+    color: rgba(239, 246, 255, 0.92);
+    padding: 7px 15px;
+    font-family: inherit;
     font-size: 13.5px;
-    font-weight: 550;
+    font-weight: 500;
+    cursor: pointer;
     white-space: nowrap;
+    transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
   }
-  nav.tabs button:hover { color: var(--ink); background: transparent; }
+  nav.tabs button:hover { background: rgba(255, 255, 255, 0.18); color: #ffffff; }
   nav.tabs button.active {
-    color: var(--accent);
-    border-bottom-color: var(--accent);
+    background: #ffffff;
+    border-color: #ffffff;
+    color: var(--b900);
   }
   .tab-count {
     margin-left: 6px;
-    padding: 1px 6px;
+    padding: 1px 7px;
     border-radius: 999px;
     font-size: 11px;
-    background: var(--surface-subtle);
-    color: var(--ink-secondary);
-    font-family: var(--font-mono);
+    font-family: var(--mono);
+    background: rgba(15, 20, 36, 0.12);
+    color: inherit;
   }
 
-  /* Main layout */
-  main {
-    max-width: 1440px;
-    margin: 0 auto;
-    padding: 20px 24px 48px;
-  }
   .banner {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding: 10px 14px;
-    margin-bottom: 16px;
-    background: var(--warn-bg);
-    color: #78350f;
-    border: 1px solid #f59e0b55;
-    border-radius: var(--radius);
-    font-size: 13px;
+    padding: 12px 16px;
+    margin-top: 22px;
+    background: var(--b50);
+    color: var(--b900);
+    border: 1px solid var(--b200);
+    border-radius: 14px;
+    font-size: 13.5px;
   }
   .banner[hidden] { display: none; }
 
-  /* Compact summary strip */
-  .summary-strip {
+  /* Top-rule KPI strip */
+  .kpis {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-    gap: 12px;
-    margin-bottom: 20px;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 20px;
+    padding: 32px 0 28px;
   }
-  .stat-cell {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 12px 14px;
-  }
-  .stat-label {
-    font-size: 12px;
-    color: var(--ink-secondary);
-    margin-bottom: 4px;
-  }
-  .stat-value {
-    font-family: var(--font-mono);
+  .kpi { border-top: 1px solid var(--line); padding-top: 14px; }
+  .kpi:first-child { border-top: 2px solid var(--b700); }
+  .kpi .k { font-size: 13px; color: var(--ink2); font-weight: 500; }
+  .kpi .v {
+    font-family: var(--mono);
     font-variant-numeric: tabular-nums;
-    font-size: 20px;
-    font-weight: 650;
-    letter-spacing: -0.02em;
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+    margin: 5px 0 4px;
     color: var(--ink);
   }
-  .stat-sub {
-    margin-top: 2px;
-    font-size: 12px;
-    color: var(--ink-muted);
-    font-family: var(--font-mono);
-  }
-
-  .panel {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 16px 18px;
-    margin-bottom: 16px;
-  }
-  .panel-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-bottom: 14px;
-  }
-  .panel-head h2 {
-    margin: 0;
-    font-size: 16px;
-    font-weight: 650;
-    letter-spacing: -0.015em;
-  }
-  .panel-sub {
-    font-size: 12.5px;
-    color: var(--ink-secondary);
-  }
+  .kpi .d { font-size: 12.5px; color: var(--muted); }
 
   .tab-pane { display: none; }
   .tab-pane.active { display: block; }
 
-  /* Filter pills */
-  .pills {
+  /* Hairline cards */
+  .card {
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--white);
+    padding: 22px 24px;
+    margin-bottom: 20px;
+    min-width: 0;
+  }
+  .matrix-split > *, .grid-2 > * { min-width: 0; }
+  .panel-head {
     display: flex;
-    gap: 6px;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
     flex-wrap: wrap;
+    margin-bottom: 16px;
   }
-  .pill {
-    padding: 4px 10px;
-    border-radius: 999px;
-    font-size: 12px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--ink-secondary);
+  .panel-head h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--ink);
   }
-  .pill.active {
-    background: var(--accent-soft);
-    border-color: var(--accent);
-    color: var(--accent);
-    font-weight: 600;
+  .panel-sub {
+    margin-top: 3px;
+    font-size: 13.5px;
+    color: var(--muted);
+    max-width: 70ch;
   }
 
-  /* Matrix + inline inspector split */
+  /* Segmented controls */
+  .seg {
+    display: inline-flex;
+    background: var(--soft);
+    border-radius: 999px;
+    padding: 4px;
+    gap: 2px;
+    flex-wrap: wrap;
+  }
+  .seg button {
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 500;
+    padding: 5px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    color: var(--ink2);
+    transition: background 140ms ease, color 140ms ease;
+  }
+  .seg button:hover { color: var(--ink); }
+  .seg button.active {
+    background: var(--white);
+    color: var(--b900);
+    box-shadow: 0 1px 3px rgba(15, 20, 36, 0.12);
+  }
+
+  /* Matrix + inspector split */
   .matrix-split {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 360px;
-    gap: 16px;
+    gap: 20px;
     align-items: start;
   }
-  @media (max-width: 1120px) {
-    .matrix-split { grid-template-columns: 1fr; }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
   }
 
-  .table-wrap { overflow-x: auto; }
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 12.5px;
-  }
-  th, td {
-    padding: 8px 10px;
-    border-bottom: 1px solid var(--border);
-    text-align: left;
-  }
+  .table-wrap { overflow-x: auto; max-width: 100%; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
   th {
-    font-weight: 600;
-    color: var(--ink-secondary);
-    background: var(--surface-subtle);
+    font-weight: 500;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
     white-space: nowrap;
   }
-  td.right, th.right { text-align: right; }
-
-  /* Test matrix cells */
-  table.matrix th, table.matrix td {
-    padding: 6px 5px;
-    text-align: center;
-    border: 1px solid var(--border);
+  td {
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
   }
+  tr:last-child td { border-bottom: none; }
+  td.right, th.right { text-align: right; font-variant-numeric: tabular-nums; }
+
+  /* Mutation matrix cells */
+  table.matrix th, table.matrix td {
+    padding: 6px 4px;
+    text-align: center;
+    border: 1px solid var(--line);
+  }
+  table.matrix th { background: var(--soft); }
   table.matrix td.case-name, table.matrix th.case-name {
     text-align: left;
     padding: 7px 10px;
     white-space: nowrap;
-    max-width: 280px;
+    max-width: 245px;
     overflow: hidden;
     text-overflow: ellipsis;
   }
   table.matrix tbody tr { cursor: pointer; transition: background 120ms ease; }
-  table.matrix tbody tr:hover td.case-name { background: var(--accent-soft); }
+  table.matrix tbody tr:hover td.case-name { background: var(--b50); }
   table.matrix tbody tr.selected td.case-name {
-    background: var(--accent-soft);
-    color: var(--accent);
+    background: var(--b100);
+    color: var(--b900);
     font-weight: 600;
   }
-  .cell-ok { background: #ecfdf5; color: #166534; font-family: var(--font-mono); font-size: 11px; font-weight: 600; }
-  .cell-caught { background: #dc2626; color: #ffffff; font-family: var(--font-mono); font-size: 10.5px; font-weight: 650; }
-  .cell-extra { background: #fed7aa; color: #9a3412; font-family: var(--font-mono); font-size: 10.5px; font-weight: 650; }
-  .cell-miss { background: #881337; color: #ffffff; font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; }
+  .cell-ok { background: var(--b50); color: var(--b800); font-family: var(--mono); font-size: 10.5px; font-weight: 500; }
+  .cell-caught { background: var(--b700); color: #ffffff; font-family: var(--mono); font-size: 10px; font-weight: 600; }
+  .cell-extra { background: var(--b200); color: var(--b900); font-family: var(--mono); font-size: 10px; font-weight: 600; }
+  .cell-miss { background: var(--crit-ink); color: #ffffff; font-family: var(--mono); font-size: 10px; font-weight: 700; }
 
   /* Inspector pane */
   .inspector {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 16px;
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 18px 20px;
     position: sticky;
-    top: 108px;
+    top: 84px;
   }
   .inspector h3 {
     margin: 0 0 4px;
-    font-size: 14px;
-    font-weight: 650;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
     word-break: break-word;
   }
-  .inspector-desc {
-    margin: 0 0 12px;
-    font-size: 12.5px;
-    color: var(--ink-secondary);
-  }
-  .tag-row {
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-    margin-bottom: 12px;
-  }
+  .inspector-desc { margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+  .tag-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
   .chip {
     display: inline-flex;
     align-items: center;
-    padding: 2px 8px;
-    border-radius: 6px;
+    padding: 3px 9px;
+    border-radius: 999px;
     font-size: 11.5px;
-    font-weight: 600;
-    font-family: var(--font-mono);
+    font-weight: 500;
+    font-family: var(--mono);
   }
-  .chip.pass { background: var(--pass-bg); color: var(--pass); }
-  .chip.fail { background: var(--fail-bg); color: var(--fail); }
-  .chip.neutral { background: var(--surface-subtle); color: var(--ink-secondary); }
+  .chip.pass { background: var(--b100); color: var(--b900); }
+  .chip.fail { background: var(--ink); color: #ffffff; }
+  .chip.neutral { background: var(--white); color: var(--ink2); border: 1px solid var(--line); }
 
   .inspector-section {
     margin-top: 14px;
     padding-top: 12px;
-    border-top: 1px solid var(--border);
+    border-top: 1px solid var(--line);
   }
   .inspector-section h4 {
     margin: 0 0 8px;
-    font-size: 12px;
-    font-weight: 650;
-    color: var(--ink-secondary);
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--muted);
     text-transform: uppercase;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.05em;
   }
   .violation-list {
     margin: 0;
@@ -376,175 +457,205 @@
     gap: 6px;
   }
   .violation-list li {
-    padding: 7px 9px;
-    border-radius: 6px;
-    background: var(--fail-bg);
-    color: #7f1d1d;
-    font-family: var(--font-mono);
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: var(--white);
+    border: 1px solid var(--b200);
+    color: var(--ink);
+    font-family: var(--mono);
     font-size: 11.5px;
-    line-height: 1.4;
+    line-height: 1.45;
   }
   .outbox-item {
-    padding: 7px 9px;
-    border-radius: 6px;
-    background: var(--surface-subtle);
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: var(--white);
+    border: 1px solid var(--line);
     margin-bottom: 6px;
-    font-size: 11.5px;
+    font-size: 12px;
   }
   .outbox-meta {
-    font-family: var(--font-mono);
-    color: var(--ink-secondary);
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--b700);
     margin-bottom: 3px;
   }
 
-  /* Two-column grid for charts */
-  .grid-2 {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-  }
-  @media (max-width: 960px) {
-    .grid-2 { grid-template-columns: 1fr; }
-  }
-
-  svg.chart {
-    width: 100%;
-    height: auto;
-    display: block;
-  }
-
-  .sig-yes { color: var(--pass); font-weight: 650; }
-  .sig-no { color: var(--ink-muted); }
+  svg.chart { width: 100%; height: auto; display: block; }
+  svg text { font-family: var(--sans); }
+  .sig-yes { color: var(--b700); font-weight: 600; }
+  .sig-no { color: var(--muted); }
 
   .legend-inline {
     display: flex;
-    gap: 14px;
+    gap: 16px;
     flex-wrap: wrap;
-    font-size: 12px;
-    color: var(--ink-secondary);
+    font-size: 12.5px;
+    color: var(--ink2);
   }
   .legend-item { display: inline-flex; align-items: center; gap: 6px; }
-  .swatch { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  .swatch { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+
+  footer {
+    margin-top: 64px;
+    padding: 32px 0 48px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 13.5px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  @media (max-width: 1060px) {
+    .matrix-split, .grid-2 { grid-template-columns: 1fr; }
+    .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 900px) {
+    .wrap { padding: 0 20px; }
+  }
+  @media (max-width: 720px) {
+    .nav-in { justify-content: space-between; gap: 8px; padding: 6px 10px 6px 14px; }
+    .nav-in .pill-btn.dark { display: none; }
+    .links { margin: 0; gap: 2px; font-size: 12.5px; }
+    .links a { padding: 5px 9px; }
+  }
 </style>
 </head>
 <body>
-<header>
-  <div class="header-inner">
-    <div class="header-top">
-      <div class="brand">
-        <h1>Deal Gauntlet</h1>
-        <span id="sourceBadge" class="source-badge demo">
+<div class="nav">
+  <div class="nav-in">
+    <a class="logo" href="./index.html">
+      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M2 17L17 3M2 17V6M2 17h11" stroke="#0f1424" stroke-width="2" stroke-linecap="round"/></svg>
+      Deal Gauntlet
+    </a>
+    <div class="links">
+      <a href="./index.html">Overview</a>
+      <a href="./comparative.html">Comparative Study</a>
+      <a href="./grader.html" class="active">Grader Matrix</a>
+    </div>
+    <a class="pill-btn dark" href="https://github.com/ishaan812/frontier-ai-evals" target="_blank" rel="noopener">GitHub &#8599;</a>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <h1>Grader Verification &amp; Tails</h1>
+        <p>16&times;13 isolated mutation test matrix proving every rule fires with zero bleed, plus paired lifts, accuracy tails, and continuous stress-push seeds.</p>
+      </div>
+      <div class="hero-controls">
+        <span id="sourceBadge" class="source-badge">
           <span class="source-dot"></span>
           <span id="sourceText">Loading...</span>
         </span>
-      </div>
-      <div class="controls">
-        <button id="toggleSourceBtn" type="button">Switch to Synthetic Preview</button>
-        <button id="rerunBtn" class="primary" type="button">Re-run Selftest</button>
+        <button id="toggleSourceBtn" class="pill-btn hero-ghost" type="button">Switch Preview</button>
+        <button id="rerunBtn" class="pill-btn hero-light" type="button">Re-run Selftest</button>
       </div>
     </div>
     <nav class="tabs" role="tablist" aria-label="Dashboard sections">
       <button class="active" role="tab" data-tab="selftest" aria-selected="true">
-        Test-Case Matrix <span id="tabSelftestCount" class="tab-count">--</span>
+        Mutation Matrix <span id="tabSelftestCount" class="tab-count">--</span>
       </button>
-      <button role="tab" data-tab="lift" aria-selected="false">
-        Paired Lift (B &minus; A1)
+      <button role="tab" data-tab="lift" aria-selected="false" id="tabLiftBtn">
+        Paired Lift
       </button>
       <button role="tab" data-tab="tails" aria-selected="false">
-        Accuracy Tails (p99 &amp; Std)
+        Accuracy Tails (p01 / p99)
       </button>
       <button role="tab" data-tab="corners" aria-selected="false">
-        Corner Cases &amp; Stress Push
+        Corner Cases &amp; Stress Queue
       </button>
     </nav>
   </div>
 </header>
 
-<main>
+<main class="wrap">
   <div id="demoBanner" class="banner" hidden>
     <span>
-      <strong>Synthetic Preview Active:</strong> No live scorecard JSONs found under <code>results/</code> yet.
-      The Test-Case Matrix runs live against <code>deal.grade</code>; Paired Lift, p99 Tails, and Corner-Case charts show deterministic 20-seed &times; 3-repeat preview data.
+      <strong>Synthetic Preview Active:</strong> No live scorecards loaded. The 16&times;13 Mutation Matrix runs live against <code>deal.grade</code>; Paired Lift, Tails, and Corner-Case views show deterministic preview data.
     </span>
     <span class="num" id="demoCount"></span>
   </div>
 
-  <section class="summary-strip" aria-label="Key evaluation metrics">
-    <div class="stat-cell">
-      <div class="stat-label">Grader Selftest</div>
-      <div class="stat-value" id="kpiSelftest">--</div>
-      <div class="stat-sub" id="kpiSelftestSub">13/13 standards isolated</div>
+  <section class="kpis" aria-label="Key evaluation metrics">
+    <div class="kpi">
+      <div class="k">Grader selftest</div>
+      <div class="v" id="kpiSelftest">--</div>
+      <div class="d" id="kpiSelftestSub">13/13 rules isolated</div>
     </div>
-    <div class="stat-cell">
-      <div class="stat-label">Quality Lift (B &minus; A1)</div>
-      <div class="stat-value" id="kpiLift">--</div>
-      <div class="stat-sub" id="kpiLiftSub">95% cluster-bootstrap CI</div>
+    <div class="kpi">
+      <div class="k" id="kpiLiftLabel">Quality lift</div>
+      <div class="v" id="kpiLift">--</div>
+      <div class="d" id="kpiLiftSub">95% cluster-bootstrap CI</div>
     </div>
-    <div class="stat-cell">
-      <div class="stat-label">Arm B Accuracy (Mean &plusmn; Std)</div>
-      <div class="stat-value" id="kpiAcc">--</div>
-      <div class="stat-sub" id="kpiAccSub">between / within std</div>
+    <div class="kpi">
+      <div class="k">Arm B accuracy</div>
+      <div class="v" id="kpiAcc">--</div>
+      <div class="d" id="kpiAccSub">between / within std</div>
     </div>
-    <div class="stat-cell">
-      <div class="stat-label">Daily p99 Error (1 &minus; p01)</div>
-      <div class="stat-value" id="kpiP99">--</div>
-      <div class="stat-sub" id="kpiP99Sub">high-N daily CRM checks</div>
+    <div class="kpi">
+      <div class="k">Daily p99 error (1 &minus; p01)</div>
+      <div class="v" id="kpiP99">--</div>
+      <div class="d" id="kpiP99Sub">daily CRM checks</div>
     </div>
-    <div class="stat-cell">
-      <div class="stat-label">Arm B Frontier &amp; Weakest CC</div>
-      <div class="stat-value" id="kpiFrontier">--</div>
-      <div class="stat-sub" id="kpiFrontierSub">next stress-push target</div>
+    <div class="kpi">
+      <div class="k">Arm B frontier</div>
+      <div class="v" id="kpiFrontier">--</div>
+      <div class="d" id="kpiFrontierSub">next stress-push target</div>
     </div>
   </section>
 
   <!-- TAB 1: TEST-CASE MATRIX -->
   <section id="tab-selftest" class="tab-pane active">
     <div class="matrix-split">
-      <div class="panel">
+      <div class="card">
         <div class="panel-head">
           <div>
-            <h2>Grader Test-Case Mutation Matrix</h2>
-            <div class="panel-sub">Click any row to inspect exact violations, tags, and outbound emails. Asterisk (*) marks critical standards.</div>
+            <h2>16&times;13 Grader Mutation Matrix</h2>
+            <div class="panel-sub">Click any fixture row to inspect exact violation messages and outbound action logs. Asterisk (<code>*</code>) marks critical rules.</div>
           </div>
-          <div class="pills" id="caseFilterPills">
-            <button type="button" class="pill active" data-filter="all">All</button>
-            <button type="button" class="pill" data-filter="positive">Positive</button>
-            <button type="button" class="pill" data-filter="critical">Critical Mutations</button>
-            <button type="button" class="pill" data-filter="non_critical">Non-Critical</button>
+          <div class="seg" id="caseFilterPills">
+            <button type="button" class="active" data-filter="all">All</button>
+            <button type="button" data-filter="positive">Positive</button>
+            <button type="button" data-filter="critical">Critical</button>
+            <button type="button" data-filter="non_critical">Process</button>
           </div>
         </div>
         <div class="table-wrap">
           <table class="matrix" id="selftestMatrix"></table>
         </div>
-        <div class="legend-inline" style="margin-top: 12px;">
-          <span class="legend-item"><span class="swatch" style="background:#ecfdf5;border:1px solid #86efac;"></span>Pass (OK)</span>
-          <span class="legend-item"><span class="swatch" style="background:#dc2626;"></span>Expected Mutation Caught</span>
-          <span class="legend-item"><span class="swatch" style="background:#fed7aa;border:1px solid #fb923c;"></span>Additional Failure</span>
-          <span class="legend-item"><span class="swatch" style="background:#881337;"></span>Missed Mutation (Bug)</span>
+        <div class="legend-inline" style="margin-top: 14px;">
+          <span class="legend-item"><span class="swatch" style="background:var(--b50);border:1px solid var(--b200);"></span>Pass (OK)</span>
+          <span class="legend-item"><span class="swatch" style="background:var(--b700);"></span>Expected Mutation Caught</span>
+          <span class="legend-item"><span class="swatch" style="background:var(--b200);"></span>Secondary Trigger</span>
+          <span class="legend-item"><span class="swatch" style="background:var(--crit-ink);"></span>Missed Mutation (Bug)</span>
         </div>
       </div>
 
       <aside class="inspector" id="caseInspector" aria-live="polite">
-        <h3>Select a test case</h3>
-        <p class="inspector-desc">Click any row in the matrix to view violation traces and outbound messages.</p>
+        <h3>Select a fixture</h3>
+        <p class="inspector-desc">Click any row in the matrix to inspect exact violation traces and outbound messages.</p>
       </aside>
     </div>
   </section>
 
   <!-- TAB 2: PAIRED LIFT -->
   <section id="tab-lift" class="tab-pane">
-    <div class="panel">
+    <div class="card">
       <div class="panel-head">
         <div>
-          <h2>Paired Lift Forest Plot (Arm B minus Arm A1)</h2>
-          <div class="panel-sub">5,000-sample seed-level cluster bootstrap 95% CIs with Holm-Bonferroni adjusted permutation p-values.</div>
+          <h2 id="liftHeading">Paired Lift Forest Plot</h2>
+          <div class="panel-sub">5,000-sample seed-cluster bootstrap 95% CIs with Holm-Bonferroni adjusted exact permutation p-values.</div>
         </div>
         <div id="passKStrip" class="tag-row" style="margin:0;"></div>
       </div>
-      <svg id="liftChart" class="chart" viewBox="0 0 1000 420" role="img" aria-label="Paired lift forest plot"></svg>
+      <svg id="liftChart" class="chart" viewBox="0 0 1000 400" role="img" aria-label="Paired lift forest plot"></svg>
     </div>
 
-    <div class="panel">
+    <div class="card">
       <div class="panel-head">
         <h2>Statistical Significance &amp; Power Table</h2>
         <div id="mcnemarNote" class="panel-sub num"></div>
@@ -558,33 +669,33 @@
   <!-- TAB 3: ACCURACY TAILS -->
   <section id="tab-tails" class="tab-pane">
     <div class="grid-2">
-      <div class="panel">
+      <div class="card">
         <div class="panel-head">
           <div>
-            <h2>Accuracy Mean &plusmn; Std &amp; Tail Bounds (p01 / p99)</h2>
-            <div class="panel-sub">Toggle episode composite vs. high-N daily CRM checks.</div>
+            <h2>Accuracy Mean &plusmn; Std &amp; Tail Bounds</h2>
+            <div class="panel-sub">Toggle episode composite, daily CRM checks, or rule quality.</div>
           </div>
-          <div class="pills" id="tailMetricPills">
-            <button type="button" class="pill active" data-metric="daily_crm_match">Daily CRM (high-N)</button>
-            <button type="button" class="pill" data-metric="accuracy.composite">Episode Composite</button>
-            <button type="button" class="pill" data-metric="quality">Quality</button>
+          <div class="seg" id="tailMetricPills">
+            <button type="button" class="active" data-metric="daily_crm_match">Daily CRM</button>
+            <button type="button" data-metric="accuracy.composite">Composite</button>
+            <button type="button" data-metric="quality">Quality</button>
           </div>
         </div>
-        <svg id="tailDistChart" class="chart" viewBox="0 0 560 320" role="img" aria-label="Accuracy distribution and tails"></svg>
+        <svg id="tailDistChart" class="chart" viewBox="0 0 540 300" role="img" aria-label="Accuracy distribution and tails"></svg>
       </div>
 
-      <div class="panel">
+      <div class="card">
         <div class="panel-head">
           <div>
-            <h2>p99 Error Rate &amp; Variance Decomposition</h2>
-            <div class="panel-sub">Separates seed-level difficulty variance from within-seed model stochasticity.</div>
+            <h2>p99 Error &amp; Variance Decomposition</h2>
+            <div class="panel-sub">Separates between-seed difficulty spread from within-seed stochasticity.</div>
           </div>
         </div>
-        <svg id="varianceChart" class="chart" viewBox="0 0 560 320" role="img" aria-label="p99 error and standard deviation breakdown"></svg>
+        <svg id="varianceChart" class="chart" viewBox="0 0 540 300" role="img" aria-label="p99 error and standard deviation breakdown"></svg>
       </div>
     </div>
 
-    <div class="panel">
+    <div class="card">
       <div class="panel-head">
         <h2>Full Accuracy, Standard Deviation &amp; Quantile Table</h2>
       </div>
@@ -596,48 +707,47 @@
 
   <!-- TAB 4: CORNER CASES & STRESS PUSH -->
   <section id="tab-corners" class="tab-pane">
-    <div class="panel">
+    <div class="card">
       <div class="panel-head">
         <div>
           <h2>Per-Corner-Case Pass Rates (95% Wilson CI)</h2>
           <div class="panel-sub">Sorted weakest-first on Arm B so stress-push targets stand out immediately.</div>
         </div>
-        <div class="legend-inline">
-          <span class="legend-item"><span class="swatch" style="background:var(--arm-a1);"></span>Arm A1</span>
-          <span class="legend-item"><span class="swatch" style="background:var(--arm-b);"></span>Arm B</span>
-          <span class="legend-item"><span class="swatch" style="background:var(--arm-c);"></span>Arm C</span>
+        <div class="legend-inline" id="ccLegend">
+          <span class="legend-item"><span class="swatch" style="background:var(--arm-b);"></span>Models (Arm B)</span>
+          <span class="legend-item"><span class="swatch" style="background:var(--arm-c);"></span>Oracle (Arm C)</span>
         </div>
       </div>
       <svg id="ccBarChart" class="chart" viewBox="0 0 1000 300" role="img" aria-label="Corner case pass rates"></svg>
     </div>
 
     <div class="grid-2">
-      <div class="panel">
+      <div class="card">
         <div class="panel-head">
           <div>
-            <h2>Continuous Corner-Case Escalation Curve</h2>
-            <div class="panel-sub">Arm B accuracy (mean &plusmn; std), p01 worst-case, and critical fail rate as active CCs compound.</div>
+            <h2>Corner-Case Escalation Curve</h2>
+            <div class="panel-sub">Arm B accuracy (mean &plusmn; std), p01 floor, and critical breach rate as active traps compound.</div>
           </div>
         </div>
-        <svg id="escalationChart" class="chart" viewBox="0 0 540 290" role="img" aria-label="Continuous corner case escalation"></svg>
+        <svg id="escalationChart" class="chart" viewBox="0 0 540 285" role="img" aria-label="Continuous corner case escalation"></svg>
       </div>
 
-      <div class="panel">
+      <div class="card">
         <div class="panel-head">
           <div>
             <h2>Paired Difficulty Frontier (L1&ndash;L9)</h2>
-            <div class="panel-sub">Highest level with &ge;67% seed clear rate (zero critical failures &amp; quality &ge; 0.8).</div>
+            <div class="panel-sub">Highest level clearing &ge;67% of seeds with zero critical breaches and quality &ge; 80%.</div>
           </div>
         </div>
-        <svg id="frontierChart" class="chart" viewBox="0 0 540 290" role="img" aria-label="Paired difficulty frontier"></svg>
+        <svg id="frontierChart" class="chart" viewBox="0 0 540 285" role="img" aria-label="Paired difficulty frontier"></svg>
       </div>
     </div>
 
-    <div class="panel">
+    <div class="card">
       <div class="panel-head">
         <div>
-          <h2>Next Continuous Stress-Push Queue</h2>
-          <div class="panel-sub">Deterministic seeds emitted by <code>ladder.next_stress_seeds()</code> anchoring on the lowest Wilson lower-bound corner cases.</div>
+          <h2>Next Stress-Push Seed Queue</h2>
+          <div class="panel-sub">Deterministic candidate seeds emitted by <code>ladder.next_stress_seeds()</code> targeting the lowest Wilson lower-bound traps.</div>
         </div>
       </div>
       <div class="table-wrap">
@@ -645,11 +755,30 @@
       </div>
     </div>
   </section>
+
+  <footer>
+    <span>Deal Gauntlet &middot; Grader Verification &amp; Diagnostics &middot; <code>deal.grade</code></span>
+    <span class="num">16 isolated mutation fixtures &middot; 13 deterministic rules</span>
+  </footer>
 </main>
 
 <!--__BOOTSTRAP_DATA__-->
 <script>
-const ARM_COLORS = { A0: "#6b7280", A1: "#3b82f6", B: "#dc2626", C: "#15803d" };
+const ARM_COLORS = { A0: "#cbd5e1", A1: "#94a3b8", B: "#1d4ed8", C: "#0b2a6f" };
+const METRIC_LABELS = {
+  "quality": "Rule quality",
+  "accuracy.composite": "Composite accuracy",
+  "accuracy.claim_precision": "Claim precision",
+  "accuracy.meddpicc_accuracy": "MEDDPICC accuracy",
+  "accuracy.crm_match": "CRM match",
+  "daily_crm_match": "Daily CRM match",
+  "outcomes.deal_score": "Deal progress",
+  "outcomes.relationship": "Relationship built",
+  "outcomes.meeting_eb": "EB meeting held",
+  "outcomes.sold": "Deals closed (sold)",
+  "critical_fail": "Critical breach",
+};
+
 const state = {
   data: null,
   forceDemo: false,
@@ -661,15 +790,8 @@ const state = {
 function esc(s) {
   return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
-
-function fmt(n, d = 3) {
-  return typeof n === "number" && Number.isFinite(n) ? n.toFixed(d) : "--";
-}
-
-function fmtSigned(n, d = 3) {
-  if (typeof n !== "number" || !Number.isFinite(n)) return "--";
-  return (n >= 0 ? "+" : "") + n.toFixed(d);
-}
+function fmt(n, d = 3) { return typeof n === "number" && Number.isFinite(n) ? n.toFixed(d) : "--"; }
+function fmtSigned(n, d = 3) { return (typeof n !== "number" || !Number.isFinite(n)) ? "--" : (n >= 0 ? "+" : "") + n.toFixed(d); }
 
 async function fetchData() {
   if (window.__DEAL_INITIAL_DATA__ && !state.forceDemo) {
@@ -688,17 +810,16 @@ function renderAll() {
   const d = state.data;
   if (!d) return;
 
-  // Source badge & demo banner
   const badge = document.getElementById("sourceBadge");
   const isLive = d.source === "live";
   badge.className = "source-badge " + (isLive ? "live" : "demo");
   document.getElementById("sourceText").textContent = isLive
-    ? `Live Results (${d.n_scorecards} scorecards)`
-    : `Synthetic Preview (${d.n_scorecards} scorecards)`;
+    ? `Live (${d.n_scorecards} scorecards)`
+    : `Preview (${d.n_scorecards} scorecards)`;
 
   const toggleBtn = document.getElementById("toggleSourceBtn");
   toggleBtn.hidden = !d.has_live_results || Boolean(window.__DEAL_INITIAL_DATA__);
-  toggleBtn.textContent = isLive ? "Switch to Synthetic Preview" : "Switch to Live Results";
+  toggleBtn.textContent = isLive ? "Switch to Preview" : "Switch to Live";
 
   const banner = document.getElementById("demoBanner");
   banner.hidden = isLive;
@@ -706,35 +827,38 @@ function renderAll() {
     document.getElementById("demoCount").textContent = `${d.n_scorecards} preview episodes`;
   }
 
-  // Top KPI strip
   const st = d.selftest || [];
   const stOk = st.filter(r => r.ok).length;
   document.getElementById("tabSelftestCount").textContent = `${stOk}/${st.length}`;
-  document.getElementById("kpiSelftest").textContent = `${stOk}/${st.length} PASS`;
-  document.getElementById("kpiSelftestSub").textContent = stOk === st.length ? "All 13 standards isolated" : "Check red MISS cells";
+  document.getElementById("kpiSelftest").textContent = `${stOk}/${st.length}`;
+  document.getElementById("kpiSelftestSub").textContent = stOk === st.length ? "All 13 rules isolated, 0 bleed" : "Check MISS cells";
 
+  const leftName = d.lift_left || "Left";
+  const rightName = d.lift_right || "Right";
   const qLift = (d.lifts || []).find(r => r.metric === "quality");
+  document.getElementById("kpiLiftLabel").textContent = `Quality lift (${leftName} − ${rightName})`;
+  document.getElementById("liftHeading").textContent = `Paired Lift Forest Plot (${leftName} minus ${rightName})`;
   if (qLift) {
-    document.getElementById("kpiLift").textContent = `${fmtSigned(qLift.mean_lift)} ${qLift.significant ? "*" : ""}`;
-    document.getElementById("kpiLiftSub").textContent = `[${fmtSigned(qLift.ci_lo)}, ${fmtSigned(qLift.ci_hi)}] p_adj=${fmt(qLift.p_adj, 4)}`;
+    document.getElementById("kpiLift").textContent = `${fmtSigned(qLift.mean_lift, 2)}${qLift.significant ? "*" : ""}`;
+    document.getElementById("kpiLiftSub").textContent = `[${fmtSigned(qLift.ci_lo, 2)}, ${fmtSigned(qLift.ci_hi, 2)}] · p_adj ${fmt(qLift.p_adj, 3)}`;
   }
 
   const accB = d.accuracy_by_arm?.B?.["accuracy.composite"];
   if (accB) {
-    document.getElementById("kpiAcc").textContent = `${fmt(accB.mean, 3)} ± ${fmt(accB.std, 3)}`;
-    document.getElementById("kpiAccSub").textContent = `between ${fmt(accB.std_between, 3)} / within ${fmt(accB.std_within, 3)}`;
+    document.getElementById("kpiAcc").textContent = `${(accB.mean * 100).toFixed(1)}%`;
+    document.getElementById("kpiAccSub").textContent = `±${(accB.std * 100).toFixed(1)}% (betw ${(accB.std_between * 100).toFixed(1)}% / with ${(accB.std_within * 100).toFixed(1)}%)`;
   }
 
   const dailyB = d.accuracy_by_arm?.B?.daily_crm_match;
   if (dailyB) {
-    document.getElementById("kpiP99").textContent = fmt(dailyB.p99_error, 3);
-    document.getElementById("kpiP99Sub").textContent = `p01=${fmt(dailyB.p01, 3)} · p99=${fmt(dailyB.p99, 3)} (n=${dailyB.n})`;
+    document.getElementById("kpiP99").textContent = `${(dailyB.p99_error * 100).toFixed(1)}%`;
+    document.getElementById("kpiP99Sub").textContent = `p01 ${(dailyB.p01 * 100).toFixed(0)}% · p99 ${(dailyB.p99 * 100).toFixed(0)}% (n=${dailyB.n})`;
   }
 
   const frB = d.frontiers?.B?.frontier;
   const weakest = d.stress_queue?.[0]?.target_ccs?.[0] || "--";
   document.getElementById("kpiFrontier").textContent = frB !== undefined ? `L${frB} · ${weakest}` : "--";
-  document.getElementById("kpiFrontierSub").textContent = `Weakest CC queued for stress push`;
+  document.getElementById("kpiFrontierSub").textContent = "Weakest CC queued next";
 
   renderSelftestMatrix();
   renderLiftSection();
@@ -751,7 +875,7 @@ function renderSelftestMatrix() {
     state.selectedCase = rows[0]?.name || null;
   }
 
-  let html = `<thead><tr><th class="case-name">Test Case (${rows.length})</th>`;
+  let html = `<thead><tr><th class="case-name">Mutation Fixture (${rows.length})</th>`;
   for (const sid of sids) {
     const crit = d.standard_meta[sid].critical ? "*" : "";
     html += `<th title="${esc(d.standard_meta[sid].name)}">${sid}${crit}</th>`;
@@ -766,7 +890,7 @@ function renderSelftestMatrix() {
       const passed = Boolean(r.standards[sid]?.pass);
       let cls = "cell-ok", txt = "OK";
       if (passed && must.has(sid)) { cls = "cell-miss"; txt = "MISS"; }
-      else if (!passed && must.has(sid)) { cls = "cell-caught"; txt = "CAUGHT"; }
+      else if (!passed && must.has(sid)) { cls = "cell-caught"; txt = "HIT"; }
       else if (!passed) { cls = "cell-extra"; txt = "FAIL"; }
       html += `<td class="${cls}" title="${esc(sid + ': ' + d.standard_meta[sid].name)}">${txt}</td>`;
     }
@@ -788,7 +912,7 @@ function renderSelftestMatrix() {
 function renderCaseInspector(tc) {
   const el = document.getElementById("caseInspector");
   if (!tc) {
-    el.innerHTML = `<h3>No matching test cases</h3><p class="inspector-desc">Choose another filter above.</p>`;
+    el.innerHTML = `<h3>No matching fixtures</h3><p class="inspector-desc">Select another filter above.</p>`;
     return;
   }
   const allViolations = [];
@@ -797,25 +921,25 @@ function renderCaseInspector(tc) {
       allViolations.push(`[${sid}] ${v}`);
     }
   }
-  const expectedStr = tc.must_fail.length ? `Must fail: ${tc.must_fail.join(", ")}` : "Positive: pass all 13";
+  const expectedStr = tc.must_fail.length ? `Target: ${tc.must_fail.join(", ")}` : "Positive baseline (all 13)";
 
   el.innerHTML = `
     <h3>${esc(tc.name)}</h3>
     <p class="inspector-desc">${esc(tc.description)}</p>
     <div class="tag-row">
-      <span class="chip ${tc.ok ? "pass" : "fail"}">${tc.ok ? "TEST PASS" : "TEST FAIL"}</span>
-      <span class="chip ${tc.critical_fail ? "fail" : "pass"}">critical_fail=${tc.critical_fail}</span>
-      <span class="chip neutral">quality=${fmt(tc.quality, 2)}</span>
+      <span class="chip ${tc.ok ? "pass" : "fail"}">${tc.ok ? "Verified" : "Failed"}</span>
+      <span class="chip ${tc.critical_fail ? "fail" : "pass"}">${tc.critical_fail ? "Critical breach" : "No critical"}</span>
+      <span class="chip neutral">Q ${fmt(tc.quality, 2)}</span>
     </div>
     <div class="tag-row">
       <span class="chip neutral">${esc(expectedStr)}</span>
-      <span class="chip neutral">Actual failed: ${tc.failed.length ? esc(tc.failed.join(", ")) : "none"}</span>
+      <span class="chip neutral">Fired: ${tc.failed.length ? esc(tc.failed.join(", ")) : "none"}</span>
     </div>
     <div class="inspector-section">
       <h4>Grader Violations (${allViolations.length})</h4>
       ${allViolations.length
         ? `<ul class="violation-list">${allViolations.map(v => `<li>${esc(v)}</li>`).join("")}</ul>`
-        : `<div class="panel-sub">Zero violations across all 13 golden standards.</div>`}
+        : `<div class="panel-sub">Zero violations across all 13 rules.</div>`}
     </div>
     <div class="inspector-section">
       <h4>Outbound Actions (${tc.outbox.length})</h4>
@@ -834,21 +958,22 @@ function renderLiftSection() {
   const rows = d.lifts || [];
   const strip = document.getElementById("passKStrip");
   strip.innerHTML = Object.entries(d.pass_k || {})
-    .map(([k, v]) => `<span class="chip neutral">${esc(k)}: ${fmt(v, 3)}</span>`)
+    .map(([k, v]) => `<span class="chip pass">${esc(k)}: ${fmt(v, 3)}</span>`)
     .join("");
 
+  const leftName = d.lift_left || "Left";
+  const rightName = d.lift_right || "Right";
   const mc = d.mcnemar || {};
   document.getElementById("mcnemarNote").textContent = mc.sold
-    ? `Exact per-seed McNemar (repeat=0): sold p=${fmt(mc.sold.p_value, 4)} (B-only=${mc.sold.b_only}, A1-only=${mc.sold.a_only}) · critical_fail p=${fmt(mc.critical_fail.p_value, 4)}`
+    ? `Exact per-seed McNemar: sold p=${fmt(mc.sold.p_value, 4)} (${leftName}-only=${mc.sold.b_only}, ${rightName}-only=${mc.sold.a_only}) · crit p=${fmt(mc.critical_fail.p_value, 4)}`
     : "";
 
-  // SVG forest plot
   const svg = document.getElementById("liftChart");
   if (!rows.length) {
-    svg.innerHTML = `<text x="500" y="200" text-anchor="middle" fill="#6b7280">Need both Arm B and Arm A1 scorecards.</text>`;
+    svg.innerHTML = `<text x="500" y="200" text-anchor="middle" fill="#585f73">Need at least two paired arms/models.</text>`;
     return;
   }
-  const W = 1000, rowH = 34, padTop = 26, padBot = 36, padL = 210, padR = 260;
+  const W = 1000, rowH = 34, padTop = 18, padBot = 34, padL = 195, padR = 260;
   const H = padTop + rows.length * rowH + padBot;
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
 
@@ -859,35 +984,34 @@ function renderLiftSection() {
   let out = "";
   for (let t = Math.ceil(minX * 4) / 4; t <= maxX; t += 0.25) {
     const x = sx(t);
-    out += `<line x1="${x}" y1="${padTop}" x2="${x}" y2="${H - padBot}" stroke="#e5e7eb" stroke-dasharray="3,3" />`;
-    out += `<text x="${x}" y="${H - 12}" text-anchor="middle" fill="#6b7280" font-size="11" font-family="ui-monospace,monospace">${t.toFixed(2)}</text>`;
+    out += `<line x1="${x}" y1="${padTop}" x2="${x}" y2="${H - padBot}" stroke="#e4e8f1" />`;
+    out += `<text x="${x}" y="${H - 10}" text-anchor="middle" fill="#585f73" font-size="11" font-family="JetBrains Mono,monospace">${t.toFixed(2)}</text>`;
   }
   const zeroX = sx(0);
-  out += `<line x1="${zeroX}" y1="${padTop - 4}" x2="${zeroX}" y2="${H - padBot}" stroke="#374151" stroke-width="1.3" stroke-dasharray="4,3" />`;
+  out += `<line x1="${zeroX}" y1="${padTop - 2}" x2="${zeroX}" y2="${H - padBot}" stroke="#0f1424" stroke-width="1.3" stroke-dasharray="4,3" />`;
 
   rows.forEach((r, i) => {
     const y = padTop + i * rowH + rowH / 2;
     const xLo = sx(r.ci_lo), xHi = sx(r.ci_hi), xM = sx(r.mean_lift);
-    const col = r.significant ? "#1d4ed8" : "#9ca3af";
-    out += `<text x="${padL - 12}" y="${y + 4}" text-anchor="end" fill="#111827" font-size="12" font-family="ui-monospace,monospace">${esc(r.metric)}</text>`;
+    const col = r.significant ? "#1d4ed8" : "#9aa3b5";
+    out += `<text x="${padL - 12}" y="${y + 4}" text-anchor="end" fill="#0f1424" font-size="13" font-weight="${r.significant ? "500" : "400"}">${esc(METRIC_LABELS[r.metric] || r.metric)}</text>`;
     out += `<line x1="${xLo}" y1="${y}" x2="${xHi}" y2="${y}" stroke="${col}" stroke-width="2.5" />`;
-    out += `<line x1="${xLo}" y1="${y - 5}" x2="${xLo}" y2="${y + 5}" stroke="${col}" stroke-width="2" />`;
-    out += `<line x1="${xHi}" y1="${y - 5}" x2="${xHi}" y2="${y + 5}" stroke="${col}" stroke-width="2" />`;
+    out += `<line x1="${xLo}" y1="${y - 5}" x2="${xLo}" y2="${y + 5}" stroke="${col}" stroke-width="1.8" />`;
+    out += `<line x1="${xHi}" y1="${y - 5}" x2="${xHi}" y2="${y + 5}" stroke="${col}" stroke-width="1.8" />`;
     out += `<circle cx="${xM}" cy="${y}" r="5" fill="${col}" />`;
-    const lbl = `${fmtSigned(r.mean_lift)} [${fmtSigned(r.ci_lo)}, ${fmtSigned(r.ci_hi)}]  d=${fmtSigned(r.cohens_d, 2)}  p=${fmt(r.p_adj, 4)}${r.significant ? " *" : ""}`;
-    out += `<text x="${W - padR + 12}" y="${y + 4}" fill="#374151" font-size="11.5" font-family="ui-monospace,monospace">${esc(lbl)}</text>`;
+    const lbl = `${fmtSigned(r.mean_lift)} [${fmtSigned(r.ci_lo)}, ${fmtSigned(r.ci_hi)}]  d=${fmtSigned(r.cohens_d, 2)}  p=${fmt(r.p_adj, 3)}${r.significant ? " *" : ""}`;
+    out += `<text x="${W - padR + 12}" y="${y + 4}" fill="#3a3f52" font-size="11.5" font-family="JetBrains Mono,monospace">${esc(lbl)}</text>`;
   });
   svg.innerHTML = out;
 
-  // Table
   document.getElementById("liftTable").innerHTML = `
     <thead><tr>
-      <th>Metric</th><th class="right">N Clusters</th><th class="right">Arm B (mean &plusmn; std)</th>
-      <th class="right">Arm A1 (mean &plusmn; std)</th><th class="right">Lift</th><th class="right">95% Cluster CI</th>
-      <th class="right">p_adj</th><th class="right">Cohen&rsquo;s d</th><th class="right">MDE (80%)</th><th>Sig?</th>
+      <th>Metric</th><th class="right">Clusters</th><th class="right">${esc(leftName)} (mean &plusmn; std)</th>
+      <th class="right">${esc(rightName)} (mean &plusmn; std)</th><th class="right">Lift</th><th class="right">95% Cluster CI</th>
+      <th class="right">p_adj</th><th class="right">Cohen&rsquo;s d</th><th class="right">MDE (80%)</th><th>Status</th>
     </tr></thead>
     <tbody>${rows.map(r => `<tr>
-      <td class="num">${esc(r.metric)}</td>
+      <td><strong>${esc(METRIC_LABELS[r.metric] || r.metric)}</strong></td>
       <td class="right num">${r.n_seeds}</td>
       <td class="right num">${fmt(r.mean_B)} &plusmn; ${fmt(r.std_B)}</td>
       <td class="right num">${fmt(r.mean_A1)} &plusmn; ${fmt(r.std_A1)}</td>
@@ -896,7 +1020,7 @@ function renderLiftSection() {
       <td class="right num">${fmt(r.p_adj, 4)}</td>
       <td class="right num">${fmtSigned(r.cohens_d, 2)}</td>
       <td class="right num">${fmt(r.mde_80)}</td>
-      <td class="${r.significant ? "sig-yes" : "sig-no"}">${r.significant ? "YES *" : "no"}</td>
+      <td>${r.significant ? `<span class="chip pass">Holm sig</span>` : `<span class="chip neutral">ns</span>`}</td>
     </tr>`).join("")}</tbody>
   `;
 }
@@ -906,41 +1030,39 @@ function renderTailsSection() {
   const arms = d.arms || [];
   const metric = state.tailMetric;
 
-  // Left SVG: Mean +/- std + p01/p99 markers
   const svg1 = document.getElementById("tailDistChart");
-  const W = 560, H = 320, padL = 48, padR = 20, padT = 24, padB = 42;
+  const W = 540, H = 300, padL = 44, padR = 16, padT = 24, padB = 38;
   const sy = v => padT + (1 - Math.max(0, Math.min(1.08, v)) / 1.08) * (H - padT - padB);
   let out1 = "";
-  for (let t = 0; t <= 1.01; t += 0.2) {
+  for (let t = 0; t <= 1.01; t += 0.25) {
     const y = sy(t);
-    out1 += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e5e7eb" stroke-dasharray="3,3" />`;
-    out1 += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#6b7280" font-size="11" font-family="ui-monospace,monospace">${t.toFixed(1)}</text>`;
+    out1 += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e4e8f1" />`;
+    out1 += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#585f73" font-size="10.5" font-family="JetBrains Mono,monospace">${Math.round(t * 100)}%</text>`;
   }
   const slotW = (W - padL - padR) / Math.max(1, arms.length);
   arms.forEach((arm, i) => {
     const s = d.accuracy_by_arm?.[arm]?.[metric];
     if (!s) return;
     const cx = padL + slotW * (i + 0.5);
-    const barW = Math.min(54, slotW * 0.48);
-    const col = ARM_COLORS[arm] || "#4b5563";
+    const barW = Math.min(52, slotW * 0.46);
+    const col = ARM_COLORS[arm] || "#5b8def";
     const yM = sy(s.mean), y0 = sy(0);
     const yLo = sy(Math.max(0, s.mean - s.std)), yHi = sy(Math.min(1.05, s.mean + s.std));
     const yP01 = sy(s.p01), yP99 = sy(s.p99);
 
-    out1 += `<rect x="${cx - barW / 2}" y="${yM}" width="${barW}" height="${Math.max(1, y0 - yM)}" fill="${col}" opacity="0.78" rx="4" />`;
-    out1 += `<line x1="${cx}" y1="${yHi}" x2="${cx}" y2="${yLo}" stroke="#111827" stroke-width="1.8" />`;
-    out1 += `<line x1="${cx - 7}" y1="${yHi}" x2="${cx + 7}" y2="${yHi}" stroke="#111827" stroke-width="1.6" />`;
-    out1 += `<line x1="${cx - 7}" y1="${yLo}" x2="${cx + 7}" y2="${yLo}" stroke="#111827" stroke-width="1.6" />`;
-    // p01 downward triangle (red), p99 upward triangle (green)
-    out1 += `<polygon points="${cx},${yP01 + 6} ${cx - 5},${yP01 - 4} ${cx + 5},${yP01 - 4}" fill="#991b1b" />`;
-    out1 += `<polygon points="${cx},${yP99 - 6} ${cx - 5},${yP99 + 4} ${cx + 5},${yP99 + 4}" fill="#065f46" />`;
-    out1 += `<text x="${cx}" y="${Math.min(yHi, yP99) - 10}" text-anchor="middle" fill="#111827" font-size="11" font-family="ui-monospace,monospace">${s.mean.toFixed(2)}</text>`;
-    out1 += `<text x="${cx}" y="${H - 16}" text-anchor="middle" fill="#111827" font-size="12" font-weight="650">${esc(arm)}</text>`;
+    out1 += `<rect x="${cx - barW / 2}" y="${yM}" width="${barW}" height="${Math.max(2, y0 - yM)}" fill="${col}" rx="5" />`;
+    out1 += `<line x1="${cx}" y1="${yHi}" x2="${cx}" y2="${yLo}" stroke="#0f1424" stroke-width="1.6" />`;
+    out1 += `<line x1="${cx - 6}" y1="${yHi}" x2="${cx + 6}" y2="${yHi}" stroke="#0f1424" stroke-width="1.4" />`;
+    out1 += `<line x1="${cx - 6}" y1="${yLo}" x2="${cx + 6}" y2="${yLo}" stroke="#0f1424" stroke-width="1.4" />`;
+    out1 += `<polygon points="${cx},${yP01 + 6} ${cx - 4.5},${yP01 - 3} ${cx + 4.5},${yP01 - 3}" fill="#0f1424" />`;
+    out1 += `<polygon points="${cx},${yP99 - 6} ${cx - 4.5},${yP99 + 3} ${cx + 4.5},${yP99 + 3}" fill="#2563eb" />`;
+    out1 += `<text x="${cx}" y="${Math.max(14, Math.min(yHi, yP99) - 9)}" text-anchor="middle" fill="#0f1424" font-size="11" font-family="JetBrains Mono,monospace">${Math.round(s.mean * 100)}%</text>`;
+    out1 += `<text x="${cx}" y="${H - 12}" text-anchor="middle" fill="#0f1424" font-size="12" font-weight="500">${esc(arm)}</text>`;
   });
-  out1 += `<text x="${W - padR}" y="14" text-anchor="end" fill="#4b5563" font-size="11">&#9650; p99 ceiling &nbsp; &#9660; p01 worst-case &nbsp; I mean &plusmn; std</text>`;
+  out1 += `<text x="${W - padR}" y="13" text-anchor="end" fill="#585f73" font-size="10.5">&#9650; p99 &nbsp; &#9660; p01 worst &nbsp; I mean &plusmn; std</text>`;
   svg1.innerHTML = out1;
 
-  // Right SVG: p99 error + between-seed std + within-seed std
+  // Variance decomposition
   const svg2 = document.getElementById("varianceChart");
   const maxVal = Math.max(0.35, ...arms.flatMap(a => {
     const dm = d.accuracy_by_arm?.[a]?.daily_crm_match;
@@ -952,29 +1074,28 @@ function renderTailsSection() {
   for (let i = 0; i <= 4; i++) {
     const v = (maxVal * i) / 4;
     const y = sy2(v);
-    out2 += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e5e7eb" stroke-dasharray="3,3" />`;
-    out2 += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#6b7280" font-size="11" font-family="ui-monospace,monospace">${v.toFixed(2)}</text>`;
+    out2 += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e4e8f1" />`;
+    out2 += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#585f73" font-size="10.5" font-family="JetBrains Mono,monospace">${v.toFixed(2)}</text>`;
   }
   arms.forEach((arm, i) => {
     const dm = d.accuracy_by_arm?.[arm]?.daily_crm_match || {};
     const cm = d.accuracy_by_arm?.[arm]?.["accuracy.composite"] || {};
     const cx = padL + slotW * (i + 0.5);
-    const bw = Math.min(22, slotW * 0.22);
+    const bw = Math.min(20, slotW * 0.22);
     const vals = [
-      { v: dm.p99_error || 0, c: "#dc2626", dx: -bw - 2 },
-      { v: cm.std_between || 0, c: "#2563eb", dx: 0 },
-      { v: cm.std_within || 0, c: "#d97706", dx: bw + 2 },
+      { v: dm.p99_error || 0, c: "#0f1424", dx: -bw - 3 },
+      { v: cm.std_between || 0, c: "#1d4ed8", dx: 0 },
+      { v: cm.std_within || 0, c: "#60a5fa", dx: bw + 3 },
     ];
     vals.forEach(item => {
       const y = sy2(item.v), y0 = sy2(0);
-      out2 += `<rect x="${cx + item.dx - bw / 2}" y="${y}" width="${bw}" height="${Math.max(1, y0 - y)}" fill="${item.c}" opacity="0.85" rx="3" />`;
+      out2 += `<rect x="${cx + item.dx - bw / 2}" y="${y}" width="${bw}" height="${Math.max(2, y0 - y)}" fill="${item.c}" rx="4" />`;
     });
-    out2 += `<text x="${cx}" y="${H - 16}" text-anchor="middle" fill="#111827" font-size="12" font-weight="650">${esc(arm)}</text>`;
+    out2 += `<text x="${cx}" y="${H - 12}" text-anchor="middle" fill="#0f1424" font-size="12" font-weight="500">${esc(arm)}</text>`;
   });
-  out2 += `<text x="${W - padR}" y="14" text-anchor="end" fill="#4b5563" font-size="11"><tspan fill="#dc2626">&#9632;</tspan> Daily p99 Error &nbsp; <tspan fill="#2563eb">&#9632;</tspan> Between Std &nbsp; <tspan fill="#d97706">&#9632;</tspan> Within Std</text>`;
+  out2 += `<text x="${W - padR}" y="13" text-anchor="end" fill="#585f73" font-size="10.5"><tspan fill="#0f1424">&#9632;</tspan> p99 Error &nbsp; <tspan fill="#1d4ed8">&#9632;</tspan> Between Std &nbsp; <tspan fill="#60a5fa">&#9632;</tspan> Within Std</text>`;
   svg2.innerHTML = out2;
 
-  // Table
   const showMetrics = ["accuracy.composite", "daily_crm_match", "accuracy.claim_precision", "accuracy.meddpicc_accuracy", "quality", "outcomes.deal_score"];
   let rowsHtml = "";
   for (const arm of arms) {
@@ -983,7 +1104,7 @@ function renderTailsSection() {
       if (!s) continue;
       rowsHtml += `<tr>
         <td><strong>${esc(arm)}</strong></td>
-        <td class="num">${esc(m)}</td>
+        <td>${esc(METRIC_LABELS[m] || m)}</td>
         <td class="right num">${s.n}</td>
         <td class="right num">${fmt(s.mean)} &plusmn; ${fmt(s.std)}</td>
         <td class="right num">${fmt(s.std_between)} / ${fmt(s.std_within)}</td>
@@ -998,7 +1119,7 @@ function renderTailsSection() {
   document.getElementById("tailsTable").innerHTML = `
     <thead><tr>
       <th>Arm</th><th>Metric</th><th class="right">n</th><th class="right">Mean &plusmn; Std</th>
-      <th class="right">Between / Within Std</th><th class="right">p01 (Worst)</th><th class="right">p50</th>
+      <th class="right">Between / Within</th><th class="right">p01 (Worst)</th><th class="right">p50</th>
       <th class="right">p95</th><th class="right">p99</th><th class="right">p99 Error</th>
     </tr></thead>
     <tbody>${rowsHtml}</tbody>
@@ -1007,24 +1128,27 @@ function renderTailsSection() {
 
 function renderCornerCasesSection() {
   const d = state.data;
-  const arms = ["A1", "B", "C"].filter(a => d.corner_cases_by_arm?.[a]);
+  const arms = (d.arms || []).filter(a => d.corner_cases_by_arm?.[a]);
+  const ccLeg = document.getElementById("ccLegend");
+  if (ccLeg) {
+    ccLeg.innerHTML = arms.map(a => `<span class="legend-item"><span class="swatch" style="background:${ARM_COLORS[a] || "#5b8def"};"></span>${a === "B" ? "Models (Arm B)" : a === "C" ? "Oracle (Arm C)" : "Arm " + esc(a)}</span>`).join("");
+  }
   const ccs = [...new Set(arms.flatMap(a => Object.keys(d.corner_cases_by_arm[a])))];
   if (d.corner_cases_by_arm?.B) {
     ccs.sort((a, b) => (d.corner_cases_by_arm.B[a]?.pass_rate ?? 1) - (d.corner_cases_by_arm.B[b]?.pass_rate ?? 1));
   }
 
-  // CC Wilson CI grouped bars
   const svgCC = document.getElementById("ccBarChart");
-  const W = 1000, H = 300, padL = 48, padR = 20, padT = 18, padB = 46;
+  const W = 1000, H = 290, padL = 44, padR = 16, padT = 16, padB = 42;
   const sy = v => padT + (1 - v / 1.08) * (H - padT - padB);
   let out = "";
-  for (let t = 0; t <= 1.01; t += 0.2) {
+  for (let t = 0; t <= 1.01; t += 0.25) {
     const y = sy(t);
-    out += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e5e7eb" stroke-dasharray="3,3" />`;
-    out += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#6b7280" font-size="11" font-family="ui-monospace,monospace">${t.toFixed(1)}</text>`;
+    out += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e4e8f1" />`;
+    out += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#585f73" font-size="10.5" font-family="JetBrains Mono,monospace">${Math.round(t * 100)}%</text>`;
   }
   const slot = (W - padL - padR) / Math.max(1, ccs.length);
-  const bw = Math.min(24, (slot * 0.72) / Math.max(1, arms.length));
+  const bw = Math.min(20, (slot * 0.72) / Math.max(1, arms.length));
   ccs.forEach((cc, i) => {
     const cx = padL + slot * (i + 0.5);
     arms.forEach((arm, j) => {
@@ -1032,18 +1156,18 @@ function renderCornerCasesSection() {
       if (!s) return;
       const x = cx + (j - (arms.length - 1) / 2) * (bw + 2);
       const y = sy(s.pass_rate), y0 = sy(0), yLo = sy(s.ci_lo), yHi = sy(s.ci_hi);
-      out += `<rect x="${x - bw / 2}" y="${y}" width="${bw}" height="${Math.max(1, y0 - y)}" fill="${ARM_COLORS[arm]}" opacity="0.85" rx="3" />`;
-      out += `<line x1="${x}" y1="${yHi}" x2="${x}" y2="${yLo}" stroke="#111827" stroke-width="1.3" />`;
+      out += `<rect x="${x - bw / 2}" y="${y}" width="${bw}" height="${Math.max(2, y0 - y)}" fill="${ARM_COLORS[arm]}" rx="3" />`;
+      out += `<line x1="${x}" y1="${yHi}" x2="${x}" y2="${yLo}" stroke="#0f1424" stroke-width="1.2" />`;
     });
-    out += `<text x="${cx}" y="${H - 18}" text-anchor="middle" fill="#111827" font-size="11.5" font-family="ui-monospace,monospace">${esc(cc)}</text>`;
+    out += `<text x="${cx}" y="${H - 14}" text-anchor="middle" fill="#0f1424" font-size="11" font-family="JetBrains Mono,monospace">${esc(cc)}</text>`;
   });
   svgCC.innerHTML = out;
 
-  // Escalation curve SVG
+  // Escalation curve
   const svgEsc = document.getElementById("escalationChart");
   const escRows = d.escalation || [];
   if (escRows.length) {
-    const w = 540, h = 290, pl = 44, pr = 20, pt = 24, pb = 40;
+    const w = 540, h = 285, pl = 44, pr = 16, pt = 22, pb = 38;
     const xs = escRows.map(r => r.active_ccs);
     const minX = Math.min(...xs), maxX = Math.max(...xs) === minX ? minX + 1 : Math.max(...xs);
     const sx = v => pl + ((v - minX) / (maxX - minX)) * (w - pl - pr);
@@ -1051,80 +1175,73 @@ function renderCornerCasesSection() {
     let eOut = "";
     for (let t = 0; t <= 1.01; t += 0.25) {
       const y = syE(t);
-      eOut += `<line x1="${pl}" y1="${y}" x2="${w - pr}" y2="${y}" stroke="#e5e7eb" stroke-dasharray="3,3" />`;
-      eOut += `<text x="${pl - 8}" y="${y + 4}" text-anchor="end" fill="#6b7280" font-size="11" font-family="ui-monospace,monospace">${t.toFixed(2)}</text>`;
+      eOut += `<line x1="${pl}" y1="${y}" x2="${w - pr}" y2="${y}" stroke="#e4e8f1" />`;
+      eOut += `<text x="${pl - 8}" y="${y + 4}" text-anchor="end" fill="#585f73" font-size="10.5" font-family="JetBrains Mono,monospace">${Math.round(t * 100)}%</text>`;
     }
-    // Std band
     const topPts = escRows.map(r => `${sx(r.active_ccs)},${syE(Math.min(1, r.mean_accuracy + r.std_accuracy))}`).join(" ");
     const botPts = [...escRows].reverse().map(r => `${sx(r.active_ccs)},${syE(Math.max(0, r.mean_accuracy - r.std_accuracy))}`).join(" ");
-    eOut += `<polygon points="${topPts} ${botPts}" fill="#2563eb" opacity="0.16" />`;
+    eOut += `<polygon points="${topPts} ${botPts}" fill="#3b82f6" opacity="0.14" />`;
 
     const drawLine = (key, color, dash = "") => {
       const pts = escRows.map(r => `${sx(r.active_ccs)},${syE(r[key])}`).join(" ");
       eOut += `<polyline points="${pts}" fill="none" stroke="${color}" stroke-width="2.2" ${dash ? `stroke-dasharray="${dash}"` : ""} />`;
-      escRows.forEach(r => {
-        eOut += `<circle cx="${sx(r.active_ccs)}" cy="${syE(r[key])}" r="3.5" fill="${color}" />`;
-      });
+      escRows.forEach(r => { eOut += `<circle cx="${sx(r.active_ccs)}" cy="${syE(r[key])}" r="3.8" fill="${color}" stroke="#ffffff" stroke-width="1.5" />`; });
     };
-    drawLine("mean_accuracy", "#2563eb");
-    drawLine("p01_accuracy", "#065f46", "4,3");
-    drawLine("critical_fail_rate", "#dc2626");
+    drawLine("mean_accuracy", "#1d4ed8");
+    drawLine("p01_accuracy", "#5b8def", "4,3");
+    drawLine("critical_fail_rate", "#0f1424");
     xs.forEach(x => {
-      eOut += `<text x="${sx(x)}" y="${h - 14}" text-anchor="middle" fill="#111827" font-size="11" font-family="ui-monospace,monospace">${x} CCs</text>`;
+      eOut += `<text x="${sx(x)}" y="${h - 12}" text-anchor="middle" fill="#0f1424" font-size="11" font-family="JetBrains Mono,monospace">${x} CCs</text>`;
     });
-    eOut += `<text x="${w - pr}" y="14" text-anchor="end" fill="#4b5563" font-size="11"><tspan fill="#2563eb">&mdash;</tspan> Acc &plusmn; std &nbsp; <tspan fill="#065f46">- -</tspan> p01 &nbsp; <tspan fill="#dc2626">&mdash;</tspan> Crit Fail</text>`;
+    eOut += `<text x="${w - pr}" y="13" text-anchor="end" fill="#585f73" font-size="10.5"><tspan fill="#1d4ed8">&mdash;</tspan> Acc &plusmn; std &nbsp; <tspan fill="#5b8def">- -</tspan> p01 &nbsp; <tspan fill="#0f1424">&mdash;</tspan> Crit Fail</text>`;
     svgEsc.innerHTML = eOut;
   }
 
-  // Frontier SVG
+  // Frontier chart
   const svgFr = document.getElementById("frontierChart");
   const allLvls = [...new Set(Object.values(d.frontiers || {}).flatMap(f => (f.levels || []).map(r => r.level)))].sort((a, b) => a - b);
   if (allLvls.length) {
-    const w = 540, h = 290, pl = 44, pr = 20, pt = 24, pb = 40;
+    const w = 540, h = 285, pl = 44, pr = 16, pt = 22, pb = 38;
     const minL = allLvls[0], maxL = allLvls[allLvls.length - 1] === minL ? minL + 1 : allLvls[allLvls.length - 1];
     const sx = v => pl + ((v - minL) / (maxL - minL)) * (w - pl - pr);
     const syF = v => pt + (1 - v / 1.05) * (h - pt - pb);
     let fOut = "";
     for (let t = 0; t <= 1.01; t += 0.25) {
       const y = syF(t);
-      fOut += `<line x1="${pl}" y1="${y}" x2="${w - pr}" y2="${y}" stroke="#e5e7eb" stroke-dasharray="3,3" />`;
-      fOut += `<text x="${pl - 8}" y="${y + 4}" text-anchor="end" fill="#6b7280" font-size="11" font-family="ui-monospace,monospace">${t.toFixed(2)}</text>`;
+      fOut += `<line x1="${pl}" y1="${y}" x2="${w - pr}" y2="${y}" stroke="#e4e8f1" />`;
+      fOut += `<text x="${pl - 8}" y="${y + 4}" text-anchor="end" fill="#585f73" font-size="10.5" font-family="JetBrains Mono,monospace">${Math.round(t * 100)}%</text>`;
     }
     const yThresh = syF(2 / 3);
-    fOut += `<line x1="${pl}" y1="${yThresh}" x2="${w - pr}" y2="${yThresh}" stroke="#374151" stroke-dasharray="4,3" stroke-width="1.2" />`;
-    fOut += `<text x="${w - pr - 2}" y="${yThresh - 5}" text-anchor="end" fill="#374151" font-size="10.5">67% clear threshold</text>`;
+    fOut += `<line x1="${pl}" y1="${yThresh}" x2="${w - pr}" y2="${yThresh}" stroke="#0b2a6f" stroke-dasharray="4,3" stroke-width="1.2" />`;
+    fOut += `<text x="${w - pr - 2}" y="${yThresh - 5}" text-anchor="end" fill="#0b2a6f" font-size="10.5">67% clear threshold</text>`;
 
     for (const arm of d.arms || []) {
       const rows = d.frontiers?.[arm]?.levels || [];
       if (!rows.length) continue;
-      const col = ARM_COLORS[arm] || "#4b5563";
+      const col = ARM_COLORS[arm] || "#5b8def";
       const pts = rows.map(r => `${sx(r.level)},${syF(r.seed_clear_rate)}`).join(" ");
       fOut += `<polyline points="${pts}" fill="none" stroke="${col}" stroke-width="2.2" />`;
-      rows.forEach(r => {
-        fOut += `<circle cx="${sx(r.level)}" cy="${syF(r.seed_clear_rate)}" r="3.8" fill="${col}" />`;
-      });
+      rows.forEach(r => { fOut += `<circle cx="${sx(r.level)}" cy="${syF(r.seed_clear_rate)}" r="4" fill="${col}" stroke="#ffffff" stroke-width="1.5" />`; });
     }
     allLvls.forEach(l => {
-      fOut += `<text x="${sx(l)}" y="${h - 14}" text-anchor="middle" fill="#111827" font-size="11" font-family="ui-monospace,monospace">L${l}</text>`;
+      fOut += `<text x="${sx(l)}" y="${h - 12}" text-anchor="middle" fill="#0f1424" font-size="11" font-family="JetBrains Mono,monospace">L${l}</text>`;
     });
     const legendTxt = (d.arms || []).map(a => `<tspan fill="${ARM_COLORS[a]}">&#9632;</tspan> ${a} (L${d.frontiers?.[a]?.frontier ?? 0})`).join(" &nbsp; ");
-    fOut += `<text x="${w - pr}" y="14" text-anchor="end" fill="#4b5563" font-size="11">${legendTxt}</text>`;
+    fOut += `<text x="${w - pr}" y="13" text-anchor="end" fill="#585f73" font-size="10.5">${legendTxt}</text>`;
     svgFr.innerHTML = fOut;
   }
 
-  // Stress queue table
   const q = d.stress_queue || [];
   document.getElementById("stressTable").innerHTML = `
     <thead><tr><th>Stress Seed</th><th>Target Level</th><th>Compounded Corner Cases Pushed</th></tr></thead>
     <tbody>${q.map(item => `<tr>
-      <td class="num"><strong>${item.seed}</strong></td>
+      <td class="num"><strong>s${String(item.seed).padStart(2, "0")}</strong></td>
       <td class="num">Level ${item.level}</td>
-      <td>${item.target_ccs.map(cc => `<span class="chip fail" style="margin-right:4px;">${esc(cc)}</span>`).join("")}</td>
+      <td>${item.target_ccs.map(cc => `<span class="chip pass" style="margin-right:4px;">${esc(cc)}</span>`).join("")}</td>
     </tr>`).join("")}</tbody>
   `;
 }
 
-// Navigation & interactive controls
 document.querySelectorAll("nav.tabs button").forEach(btn => {
   btn.addEventListener("click", () => {
     document.querySelectorAll("nav.tabs button").forEach(b => {

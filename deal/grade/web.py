@@ -131,7 +131,12 @@ def generate_demo_scorecards() -> list[dict[str, Any]]:
     return cards
 
 
-def build_dashboard_payload(results_dir: str | Path, *, force_demo: bool = False) -> dict[str, Any]:
+def build_dashboard_payload(
+    results_dir: str | Path,
+    *,
+    force_demo: bool = False,
+    exclude_arms: tuple[str, ...] = (),
+) -> dict[str, Any]:
     live_cards = load_scorecards(results_dir)
     has_live = len(live_cards) > 0
     if force_demo or not has_live:
@@ -140,6 +145,10 @@ def build_dashboard_payload(results_dir: str | Path, *, force_demo: bool = False
     else:
         cards = live_cards
         source = "live"
+
+    excluded = set(exclude_arms)
+    if excluded:
+        cards = [c for c in cards if str(c.get("arm", "unknown")) not in excluded]
 
     by_arm: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for c in cards:
@@ -150,6 +159,7 @@ def build_dashboard_payload(results_dir: str | Path, *, force_demo: bool = False
     lifts: list[dict[str, Any]] = []
     mcnemar_summary: dict[str, Any] = {}
     pass_k: dict[str, float] = {}
+    lift_left, lift_right = "Arm B", "Arm A1"
     if cards_b and cards_a1:
         lifts = apply_holm_bonferroni([paired_lift(cards_b, cards_a1, m) for m in LIFT_METRICS])
         mcnemar_summary = {
@@ -157,6 +167,24 @@ def build_dashboard_payload(results_dir: str | Path, *, force_demo: bool = False
             "critical_fail": mcnemar(cards_b, cards_a1, "critical_fail"),
             "relationship": mcnemar(cards_b, cards_a1, "outcomes.relationship"),
         }
+        pass_k = {f"pass^{k}": pass_hat_k(cards_b, k) for k in (1, 2, 3)}
+    elif cards_b:
+        # When baselines are excluded, compare frontier vs fast model within Arm B.
+        by_model: dict[str, list[dict[str, Any]]] = defaultdict(list)
+        for c in cards_b:
+            by_model[str(c.get("model", ""))].append(c)
+        ranked = sorted(by_model.items(), key=lambda kv: -float(np.mean([float(x.get("valkyrie_reward", x.get("quality", 0.0))) for x in kv[1]])))
+        if len(ranked) >= 2:
+            top_m, top_cards = ranked[0]
+            bot_m, bot_cards = ranked[-1]
+            lift_left = top_m.removeprefix("openai-")
+            lift_right = bot_m.removeprefix("openai-")
+            lifts = apply_holm_bonferroni([paired_lift(top_cards, bot_cards, m) for m in LIFT_METRICS])
+            mcnemar_summary = {
+                "sold": mcnemar(top_cards, bot_cards, "outcomes.sold"),
+                "critical_fail": mcnemar(top_cards, bot_cards, "critical_fail"),
+                "relationship": mcnemar(top_cards, bot_cards, "outcomes.relationship"),
+            }
         pass_k = {f"pass^{k}": pass_hat_k(cards_b, k) for k in (1, 2, 3)}
 
     acc_by_arm = {arm: accuracy_stats(acards) for arm, acards in by_arm.items()}
@@ -173,6 +201,8 @@ def build_dashboard_payload(results_dir: str | Path, *, force_demo: bool = False
         "arms": [a for a in ("A0", "A1", "B", "C") if a in by_arm] + [a for a in sorted(by_arm) if a not in ("A0", "A1", "B", "C")],
         "standard_meta": STANDARD_META,
         "selftest": collect_selftest_payload(),
+        "lift_left": lift_left,
+        "lift_right": lift_right,
         "lifts": lifts,
         "mcnemar": mcnemar_summary,
         "pass_k": pass_k,
@@ -184,10 +214,16 @@ def build_dashboard_payload(results_dir: str | Path, *, force_demo: bool = False
     }
 
 
-def export_static_html(results_dir: str | Path, out_html: str | Path, *, force_demo: bool = False) -> Path:
+def export_static_html(
+    results_dir: str | Path,
+    out_html: str | Path,
+    *,
+    force_demo: bool = False,
+    exclude_arms: tuple[str, ...] = (),
+) -> Path:
     """Exports a self-contained static HTML dashboard with embedded JSON data."""
     template = (Path(__file__).parent / "dashboard.html").read_text()
-    payload = build_dashboard_payload(results_dir, force_demo=force_demo)
+    payload = build_dashboard_payload(results_dir, force_demo=force_demo, exclude_arms=exclude_arms)
     injected = f"<script>window.__DEAL_INITIAL_DATA__ = {json.dumps(payload)};</script>"
     html = template.replace("<!--__BOOTSTRAP_DATA__-->", injected)
     out = Path(out_html)
