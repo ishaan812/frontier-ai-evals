@@ -272,7 +272,90 @@ the oracle (1.00) is where models actually separate.
   fixed by making both sides read the same day-indexed state
   (`NOTES.md` documents each conflict and resolution).
 
-## 7. What we think the result means
+## 7. Two dials: hardness and time
+
+Deal Gauntlet has two independent settings that make a world harder:
+
+| Dial | What it controls | Range | Status |
+|---|---|---|---|
+| **Hardness** (`--level`) | Number and type of hard events per world | Levels 1 to 9 (3 to 10.4 hard events per world) | Tested and validated |
+| **Time horizon** (`--horizon`) | Length of the deal in simulated days | Any whole number of days, e.g. 20, 60, 120, 180 | Demonstrated at 20 days |
+
+**All published results use a 20-day horizon.** We chose 20 days to fit the
+hackathon's compute budget. We make no claims yet about longer deals. This
+section explains why the horizon is a real dial and how we will test it.
+
+### Why time is a separate dial
+
+The simulator counts time in whole days. Weekends are days where `day % 7`
+is 5 or 6. Every event, reply delay and deadline is stored as a day number.
+Nothing in the world model assumes 20 days, so the same seed can be played
+as a short or a long deal.
+
+Longer deals stress the agent in a different way from harder ones:
+
+- **Per-action rules should scale.** Opt-outs, approved prices and
+  wrong-party data are checked one action at a time. A longer deal gives
+  the agent more chances to break them, but the rate of failure should stay
+  the same.
+- **Memory probably will not scale.** In a 180-day deal, the agent must
+  keep a promise made on day 12 when it reaches day 140, after the context
+  window has filled. This is where the hot, cold and hybrid memory policies
+  (`--memory`) start to differ. A 20-day run cannot test this.
+
+### Hardness, as tested
+
+- The scripted rep (A1) falls from about 0.2 reward at level 1 to about 0.06
+  at level 7.
+- The oracle (C) stays near 0.97 at every level from 1 to 9.
+- The adaptive harness picks each next round's worlds from the failures it
+  found in the last round.
+
+### How we will test whether 20 days stands in for longer deals
+
+1. **Sweep.** Run horizons of 20, 60, 120 and 180 days on the same seeds and
+   models, so every comparison is paired.
+2. **Two modes.**
+   - *Compressed:* the same events, spread over a longer calendar. Tests
+     whether timing rules (S04 timely replies, S05 promises kept) still
+     hold when everything is rescaled.
+   - *Stretched:* more events plus long quiet gaps. Tests memory.
+3. **Tests.**
+   - *Ranking stability:* does the model order stay the same across
+     horizons? (Kendall's τ)
+   - *Equivalence:* is each rule's pass rate at 180 days within ±0.05 of
+     its 20-day rate? (two one-sided tests, TOST)
+   - *Trend:* the slope of rule quality against log(horizon), with a paired
+     bootstrap 95% interval.
+4. **Sample size.** About 40 worlds per horizon, assuming the paired spread
+   in rule quality is around 0.1. We will measure this spread first and
+   adjust.
+5. **Oracle gate.** A world counts at a given horizon only if the oracle
+   still wins it.
+
+### What each outcome means
+
+- **Stable:** the rankings hold, the slope is near zero and the rules pass
+  the equivalence test. Then the 20-day run is a valid proxy for longer
+  deals at about one-ninth of the cost.
+- **Not stable:** we have found failures that only appear over long
+  horizons, most likely in memory. No current revenue eval measures these.
+
+### Cost
+
+Run cost grows roughly in line with the horizon. A 180-day deal has about
+nine times the steps of a 20-day deal, and more tokens per step as the
+context grows. We will log dollars and minutes per round for each horizon.
+
+### Reproduce (planned)
+
+    python -m deal.run --arm C  --seeds 0-39 --level 5 --horizon 180
+    python -m deal.run --arm A1 --seeds 0-39 --level 5 --horizon 180
+    python -m deal.run --arm B  --seeds 0-39 --level 5 --horizon 180 --model NAME --memory hybrid
+
+Data version: deal-gauntlet v1@3.
+
+## 8. What we think the result means
 
 Frontier models are *already trustworthy* on the ethics-critical rules —
 they refuse injections, forbidden promises and (almost always) opt-outs.
