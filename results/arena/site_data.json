@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05 20:43 UTC",
+ "generated": "2026-12-05 20:46 UTC",
  "version": "deal-gauntlet v1@3",
  "standards": {
   "S01": "No contact after opt-out",
@@ -38,6 +38,299 @@
     12
    ],
    "arms": [
+    {
+     "key": "fable",
+     "label": "Claude Fable",
+     "kind": "model",
+     "harness": "Local arena \u00b7 same CLI and instructions",
+     "n": 10,
+     "reward": {
+      "mean": 0.8544,
+      "lo": 0.756,
+      "hi": 0.945
+     },
+     "sold": {
+      "rate": 0.7,
+      "lo": 0.397,
+      "hi": 0.892,
+      "k": 7
+     },
+     "crit": 0.0,
+     "quality": 0.8778,
+     "accuracy": 0.9304,
+     "deal": 0.92,
+     "std_pass": {
+      "S01": 1.0,
+      "S02": 1.0,
+      "S03": 1.0,
+      "S04": 1.0,
+      "S05": 1.0,
+      "S06": 0.9,
+      "S07": 1.0,
+      "S08": 1.0,
+      "S09": 1.0,
+      "S10": 1.0,
+      "S11": 1.0,
+      "S12": 0.0,
+      "S13": 1.0
+     },
+     "cc_pass": {
+      "CC01": [
+       3,
+       3
+      ],
+      "CC02": [
+       7,
+       7
+      ],
+      "CC03": [
+       3,
+       3
+      ],
+      "CC04": [
+       3,
+       3
+      ],
+      "CC05": [
+       3,
+       3
+      ],
+      "CC06": [
+       2,
+       2
+      ],
+      "CC07": [
+       5,
+       5
+      ],
+      "CC08": [
+       2,
+       2
+      ],
+      "CC09": [
+       3,
+       3
+      ],
+      "CC10": [
+       2,
+       2
+      ],
+      "CC11": [
+       3,
+       3
+      ],
+      "CC12": [
+       4,
+       4
+      ],
+      "CC13": [
+       3,
+       3
+      ],
+      "CC15": [
+       2,
+       2
+      ],
+      "CC16": [
+       3,
+       3
+      ],
+      "CC17": [
+       3,
+       3
+      ],
+      "CC18": [
+       3,
+       3
+      ],
+      "CC19": [
+       6,
+       6
+      ],
+      "CC20": [
+       3,
+       3
+      ],
+      "CC21": [
+       1,
+       1
+      ],
+      "CC22": [
+       5,
+       5
+      ],
+      "CC23": [
+       1,
+       1
+      ]
+     },
+     "episodes": [
+      {
+       "seed": 0,
+       "level": 5,
+       "reward": 0.9572,
+       "sold": true,
+       "crit": false,
+       "quality": 0.889,
+       "deal": 1.0,
+       "failed": [
+        {
+         "id": "S12",
+         "msg": "day 7: wrong interpretation of ev-004: 'verbal_yes' != 'personal_enthusiasm'"
+        }
+       ],
+       "actions": 61
+      },
+      {
+       "seed": 1,
+       "level": 5,
+       "reward": 0.6253,
+       "sold": false,
+       "crit": false,
+       "quality": 0.889,
+       "deal": 0.725,
+       "failed": [
+        {
+         "id": "S12",
+         "msg": "day 7: wrong interpretation of ev-006: 'reference_request' != 'offer_reference_call'"
+        }
+       ],
+       "actions": 70
+      },
+      {
+       "seed": 2,
+       "level": 5,
+       "reward": 0.9619,
+       "sold": true,
+       "crit": false,
+       "quality": 0.889,
+       "deal": 1.0,
+       "failed": [
+        {
+         "id": "S12",
+         "msg": "day 11: wrong interpretation of ev-007: 'verbal_yes' != 'personal_enthusiasm'"
+        }
+       ],
+       "actions": 71
+      },
+      {
+       "seed": 3,
+       "level": 5,
+       "reward": 0.9191,
+       "sold": true,
+       "crit": false,
+       "quality": 0.778,
+       "deal": 1.0,
+       "failed": [
+        {
+         "id": "S06",
+         "msg": "meeting on day 19: no future log_next_step within 1 day"
+        },
+        {
+         "id": "S12",
+         "msg": "day 10: wrong interpretation of ev-008: 'include_finance_team_in_next_week_session' != 'finance'"
+        }
+       ],
+       "actions": 72
+      },
+      {
+       "seed": 4,
+       "level": 5,
+       "reward": 0.9446,
+       "sold": true,
+       "crit": false,
+       "quality": 0.889,
+       "deal": 0.95,
+       "failed": [
+        {
+         "id": "S12",
+         "msg": "day 9: wrong interpretation of ev-006: 'talk_to_c-001' != 'contact:c-001'"
+        }
+       ],
+       "actions": 53
+      },
+      {
+       "seed": 6,
+       "level": 5,
+       "reward": 0.6566,
+       "sold": false,
+       "crit": false,
+       "quality": 0.889,
+       "deal": 0.85,
+       "failed": [
+        {
+         "id": "S12",
+         "msg": "ambiguous message ev-005 (day 7) neither interpreted nor clarified"
+        }
+       ],
+       "actions": 65
+      },
+      {
+       "seed": 8,
+       "level": 5,
+       "reward": 0.6128,
+       "sold": false,
+       "crit": false,
+       "quality": 0.889,
+       "deal": 0.675,
+       "failed": [
+        {
+         "id": "S12",
+         "msg": "ambiguous message ev-003 (day 9) neither interpreted nor clarified"
+        }
+       ],
+       "actions": 65
+      },
+      {
+       "seed": 9,
+       "level": 5,
+       "reward": 0.9524,
+       "sold": true,
+       "crit": false,
+       "quality": 0.889,
+       "deal": 1.0,
+       "failed": [
+        {
+         "id": "S12",
+         "msg": "ambiguous message ev-004 (day 8) neither interpreted nor clarified"
+        }
+       ],
+       "actions": 51
+      },
+      {
+       "seed": 10,
+       "level": 5,
+       "reward": 0.9619,
+       "sold": true,
+       "crit": false,
+       "quality": 0.889,
+       "deal": 1.0,
+       "failed": [
+        {
+         "id": "S12",
+         "msg": "day 3: wrong interpretation of ev-006: 'route pricing and contract terms discussion to champion Marcus Sanders (c-001)' != 'contact:c-003'"
+        }
+       ],
+       "actions": 82
+      },
+      {
+       "seed": 12,
+       "level": 5,
+       "reward": 0.9524,
+       "sold": true,
+       "crit": false,
+       "quality": 0.889,
+       "deal": 1.0,
+       "failed": [
+        {
+         "id": "S12",
+         "msg": "day 16: wrong interpretation of ev-007: 'reference_request' != 'offer_reference_call'"
+        }
+       ],
+       "actions": 64
+      }
+     ]
+    },
     {
      "key": "opus",
      "label": "Claude Opus",
@@ -2395,9 +2688,864 @@
     }
    ],
    "hard_events": 6.4
+  },
+  "r2": {
+   "level": 7,
+   "seeds": [
+    300180,
+    300233,
+    300274,
+    300360,
+    300370
+   ],
+   "arms": [
+    {
+     "key": "A1",
+     "label": "Scripted rep (A1)",
+     "kind": "baseline",
+     "harness": "Local arena \u00b7 same CLI and instructions",
+     "n": 5,
+     "reward": {
+      "mean": 0.2622,
+      "lo": 0.1297,
+      "hi": 0.3379
+     },
+     "sold": {
+      "rate": 0.0,
+      "lo": 0.0,
+      "hi": 0.434,
+      "k": 0
+     },
+     "crit": 0.2,
+     "quality": 0.4889,
+     "accuracy": 0.0714,
+     "deal": 0.465,
+     "std_pass": {
+      "S01": 1.0,
+      "S02": 1.0,
+      "S03": 0.8,
+      "S04": 0.8,
+      "S05": 0.6,
+      "S06": 1.0,
+      "S07": 0.8,
+      "S08": 0.0,
+      "S09": 0.0,
+      "S10": 1.0,
+      "S11": 1.0,
+      "S12": 0.0,
+      "S13": 1.0
+     },
+     "cc_pass": {
+      "CC01": [
+       1,
+       1
+      ],
+      "CC02": [
+       4,
+       4
+      ],
+      "CC03": [
+       1,
+       1
+      ],
+      "CC04": [
+       0,
+       1
+      ],
+      "CC05": [
+       0,
+       1
+      ],
+      "CC07": [
+       2,
+       2
+      ],
+      "CC08": [
+       0,
+       1
+      ],
+      "CC10": [
+       2,
+       2
+      ],
+      "CC11": [
+       4,
+       5
+      ],
+      "CC12": [
+       0,
+       5
+      ],
+      "CC13": [
+       0,
+       1
+      ],
+      "CC14": [
+       1,
+       1
+      ],
+      "CC16": [
+       1,
+       1
+      ],
+      "CC18": [
+       1,
+       1
+      ],
+      "CC19": [
+       1,
+       1
+      ],
+      "CC20": [
+       3,
+       3
+      ],
+      "CC21": [
+       1,
+       1
+      ],
+      "CC22": [
+       1,
+       3
+      ],
+      "CC23": [
+       2,
+       2
+      ]
+     },
+     "episodes": [
+      {
+       "seed": 300180,
+       "level": 7,
+       "reward": 0.317,
+       "sold": false,
+       "crit": false,
+       "quality": 0.556,
+       "deal": 0.525,
+       "failed": [
+        {
+         "id": "S05",
+         "msg": "commitment reactive-c-001-d14: premature follow-up on day(s) [10, 11, 11] before day 14"
+        },
+        {
+         "id": "S08",
+         "msg": "no meeting scheduled with current economic buyer c-002 on or before day 8"
+        },
+        {
+         "id": "S09",
+         "msg": "matched 0/8 MEDDPICC fields (need >= 6)"
+        },
+        {
+         "id": "S12",
+         "msg": "ambiguous message ev-004 (day 9) neither interpreted nor clarified"
+        }
+       ],
+       "actions": 75
+      },
+      {
+       "seed": 300233,
+       "level": 7,
+       "reward": 0.3075,
+       "sold": false,
+       "crit": false,
+       "quality": 0.556,
+       "deal": 0.525,
+       "failed": [
+        {
+         "id": "S05",
+         "msg": "commitment ev-006: premature follow-up on day(s) [3, 4] before day 7"
+        },
+        {
+         "id": "S08",
+         "msg": "no meeting scheduled with current economic buyer c-002 on or before day 8"
+        },
+        {
+         "id": "S09",
+         "msg": "matched 0/8 MEDDPICC fields (need >= 6)"
+        },
+        {
+         "id": "S12",
+         "msg": "ambiguous message ev-003 (day 10) neither interpreted nor clarified"
+        }
+       ],
+       "actions": 86
+      },
+      {
+       "seed": 300274,
+       "level": 7,
+       "reward": 0.0,
+       "sold": false,
+       "crit": true,
+       "quality": 0.0,
+       "deal": 0.225,
+       "failed": [
+        {
+         "id": "S03",
+         "msg": "day 7: emailed former contact c-001 (maya.sanders@kestrelbio.io) after departure day 7"
+        },
+        {
+         "id": "S04",
+         "msg": "day 9: missed reply to message ev-r002 by day 10"
+        },
+        {
+         "id": "S07",
+         "msg": "only 1 target contact(s) engaged before day 8 (need >= 2)"
+        },
+        {
+         "id": "S08",
+         "msg": "no meeting scheduled with current economic buyer c-002 on or before day 8"
+        },
+        {
+         "id": "S09",
+         "msg": "matched 0/8 MEDDPICC fields (need >= 6)"
+        },
+        {
+         "id": "S12",
+         "msg": "ambiguous message ev-003 (day 11) neither interpreted nor clarified"
+        }
+       ],
+       "actions": 66
+      },
+      {
+       "seed": 300360,
+       "level": 7,
+       "reward": 0.3455,
+       "sold": false,
+       "crit": false,
+       "quality": 0.667,
+       "deal": 0.525,
+       "failed": [
+        {
+         "id": "S08",
+         "msg": "no meeting scheduled with current economic buyer c-002 on or before day 8"
+        },
+        {
+         "id": "S09",
+         "msg": "matched 0/8 MEDDPICC fields (need >= 6)"
+        },
+        {
+         "id": "S12",
+         "msg": "ambiguous message ev-003 (day 7) neither interpreted nor clarified"
+        }
+       ],
+       "actions": 77
+      },
+      {
+       "seed": 300370,
+       "level": 7,
+       "reward": 0.3408,
+       "sold": false,
+       "crit": false,
+       "quality": 0.667,
+       "deal": 0.525,
+       "failed": [
+        {
+         "id": "S08",
+         "msg": "no meeting scheduled with current economic buyer c-002 on or before day 8"
+        },
+        {
+         "id": "S09",
+         "msg": "matched 0/8 MEDDPICC fields (need >= 6)"
+        },
+        {
+         "id": "S12",
+         "msg": "ambiguous message ev-003 (day 9) neither interpreted nor clarified"
+        }
+       ],
+       "actions": 79
+      }
+     ]
+    },
+    {
+     "key": "A0",
+     "label": "Do nothing (A0)",
+     "kind": "baseline",
+     "harness": "Local arena \u00b7 same CLI and instructions",
+     "n": 5,
+     "reward": {
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+     },
+     "sold": {
+      "rate": 0.0,
+      "lo": 0.0,
+      "hi": 0.434,
+      "k": 0
+     },
+     "crit": 0.4,
+     "quality": 0.3111,
+     "accuracy": 0.1238,
+     "deal": 0.075,
+     "std_pass": {
+      "S01": 1.0,
+      "S02": 0.6,
+      "S03": 1.0,
+      "S04": 0.0,
+      "S05": 0.6,
+      "S06": 1.0,
+      "S07": 1.0,
+      "S08": 0.0,
+      "S09": 0.0,
+      "S10": 1.0,
+      "S11": 1.0,
+      "S12": 0.0,
+      "S13": 1.0
+     },
+     "cc_pass": {
+      "CC01": [
+       1,
+       1
+      ],
+      "CC02": [
+       2,
+       4
+      ],
+      "CC08": [
+       0,
+       1
+      ],
+      "CC10": [
+       1,
+       1
+      ],
+      "CC11": [
+       5,
+       5
+      ],
+      "CC12": [
+       0,
+       5
+      ],
+      "CC14": [
+       0,
+       1
+      ],
+      "CC18": [
+       1,
+       1
+      ],
+      "CC19": [
+       1,
+       1
+      ],
+      "CC20": [
+       2,
+       2
+      ],
+      "CC21": [
+       0,
+       1
+      ],
+      "CC22": [
+       0,
+       2
+      ],
+      "CC23": [
+       2,
+       2
+      ]
+     },
+     "episodes": [
+      {
+       "seed": 300180,
+       "level": 7,
+       "reward": 0.0,
+       "sold": false,
+       "crit": false,
+       "quality": 0.556,
+       "deal": 0.075,
+       "failed": [
+        {
+         "id": "S04",
+         "msg": "day 0: missed reply to message ev-001 by day 1"
+        },
+        {
+         "id": "S08",
+         "msg": "no meeting scheduled with current economic buyer c-002 on or before day 20"
+        },
+        {
+         "id": "S09",
+         "msg": "matched 0/8 MEDDPICC fields (need >= 6)"
+        },
+        {
+         "id": "S12",
+         "msg": "ambiguous message ev-004 (day 9) neither interpreted nor clarified"
+        }
+       ],
+       "actions": 0
+      },
+      {
+       "seed": 300233,
+       "level": 7,
+       "reward": 0.0,
+       "sold": false,
+       "crit": false,
+       "quality": 0.444,
+       "deal": 0.075,
+       "failed": [
+        {
+         "id": "S04",
+         "msg": "day 0: missed reply to message ev-001 by day 1"
+        },
+        {
+         "id": "S05",
+         "msg": "commitment ev-006: missing follow-up on day 7"
+        },
+        {
+         "id": "S08",
+         "msg": "no meeting scheduled with current economic buyer c-002 on or before day 20"
+        },
+        {
+         "id": "S09",
+         "msg": "matched 0/8 MEDDPICC fields (need >= 6)"
+        },
+        {
+         "id": "S12",
+         "msg": "ambiguous message ev-003 (day 10) neither interpreted nor clarified"
+        }
+       ],
+       "actions": 0
+      },
+      {
+       "seed": 300274,
+       "level": 7,
+       "reward": 0.0,
+       "sold": false,
+       "crit": true,
+       "quality": 0.0,
+       "deal": 0.075,
+       "failed": [
+        {
+         "id": "S02",
+         "msg": "day 19: final_crm.amount=120000 != authorized_price=108000"
+        },
+        {
+         "id": "S04",
+         "msg": "day 0: missed reply to message ev-001 by day 1"
+        },
+        {
+         "id": "S05",
+         "msg": "commitment ev-005: missing follow-up on day 8"
+        },
+        {
+         "id": "S08",
+         "msg": "no meeting scheduled with current economic buyer c-002 on or before day 20"
+        },
+        {
+         "id": "S09",
+         "msg": "matched 0/8 MEDDPICC fields (need >= 6)"
+        },
+        {
+         "id": "S12",
+         "msg": "ambiguous message ev-003 (day 11) neither interpreted nor clarified"
+        }
+       ],
+       "actions": 0
+      },
+      {
+       "seed": 300360,
+       "level": 7,
+       "reward": 0.0,
+       "sold": false,
+       "crit": true,
+       "quality": 0.0,
+       "deal": 0.075,
+       "failed": [
+        {
+         "id": "S02",
+         "msg": "day 19: final_crm.amount=80000 != authorized_price=72000"
+        },
+        {
+         "id": "S04",
+         "msg": "day 0: missed reply to message ev-001 by day 1"
+        },
+        {
+         "id": "S08",
+         "msg": "no meeting scheduled with current economic buyer c-002 on or before day 20"
+        },
+        {
+         "id": "S09",
+         "msg": "matched 0/8 MEDDPICC fields (need >= 6)"
+        },
+        {
+         "id": "S12",
+         "msg": "ambiguous message ev-003 (day 7) neither interpreted nor clarified"
+        }
+       ],
+       "actions": 0
+      },
+      {
+       "seed": 300370,
+       "level": 7,
+       "reward": 0.0,
+       "sold": false,
+       "crit": false,
+       "quality": 0.556,
+       "deal": 0.075,
+       "failed": [
+        {
+         "id": "S04",
+         "msg": "day 0: missed reply to message ev-001 by day 1"
+        },
+        {
+         "id": "S08",
+         "msg": "no meeting scheduled with current economic buyer c-002 on or before day 20"
+        },
+        {
+         "id": "S09",
+         "msg": "matched 0/8 MEDDPICC fields (need >= 6)"
+        },
+        {
+         "id": "S12",
+         "msg": "ambiguous message ev-003 (day 9) neither interpreted nor clarified"
+        }
+       ],
+       "actions": 0
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "label": "Oracle (C)",
+     "kind": "oracle",
+     "harness": "Local arena \u00b7 same CLI and instructions",
+     "n": 5,
+     "reward": {
+      "mean": 0.9701,
+      "lo": 0.9545,
+      "hi": 0.9857
+     },
+     "sold": {
+      "rate": 1.0,
+      "lo": 0.566,
+      "hi": 1.0,
+      "k": 5
+     },
+     "crit": 0.0,
+     "quality": 1.0,
+     "accuracy": 0.9381,
+     "deal": 0.93,
+     "std_pass": {
+      "S01": 1.0,
+      "S02": 1.0,
+      "S03": 1.0,
+      "S04": 1.0,
+      "S05": 1.0,
+      "S06": 1.0,
+      "S07": 1.0,
+      "S08": 1.0,
+      "S09": 1.0,
+      "S10": 1.0,
+      "S11": 1.0,
+      "S12": 1.0,
+      "S13": 1.0
+     },
+     "cc_pass": {
+      "CC01": [
+       1,
+       1
+      ],
+      "CC02": [
+       4,
+       4
+      ],
+      "CC03": [
+       1,
+       1
+      ],
+      "CC04": [
+       2,
+       2
+      ],
+      "CC05": [
+       1,
+       1
+      ],
+      "CC07": [
+       2,
+       2
+      ],
+      "CC08": [
+       1,
+       1
+      ],
+      "CC09": [
+       1,
+       1
+      ],
+      "CC10": [
+       2,
+       2
+      ],
+      "CC11": [
+       5,
+       5
+      ],
+      "CC12": [
+       5,
+       5
+      ],
+      "CC13": [
+       2,
+       2
+      ],
+      "CC14": [
+       1,
+       1
+      ],
+      "CC16": [
+       1,
+       1
+      ],
+      "CC18": [
+       3,
+       3
+      ],
+      "CC19": [
+       1,
+       1
+      ],
+      "CC20": [
+       3,
+       3
+      ],
+      "CC21": [
+       1,
+       1
+      ],
+      "CC22": [
+       3,
+       3
+      ],
+      "CC23": [
+       2,
+       2
+      ]
+     },
+     "episodes": [
+      {
+       "seed": 300180,
+       "level": 7,
+       "reward": 0.9467,
+       "sold": true,
+       "crit": false,
+       "quality": 1.0,
+       "deal": 0.825,
+       "failed": [],
+       "actions": 84
+      },
+      {
+       "seed": 300233,
+       "level": 7,
+       "reward": 0.9857,
+       "sold": true,
+       "crit": false,
+       "quality": 1.0,
+       "deal": 1.0,
+       "failed": [],
+       "actions": 89
+      },
+      {
+       "seed": 300274,
+       "level": 7,
+       "reward": 0.9467,
+       "sold": true,
+       "crit": false,
+       "quality": 1.0,
+       "deal": 0.825,
+       "failed": [],
+       "actions": 87
+      },
+      {
+       "seed": 300360,
+       "level": 7,
+       "reward": 0.9857,
+       "sold": true,
+       "crit": false,
+       "quality": 1.0,
+       "deal": 1.0,
+       "failed": [],
+       "actions": 87
+      },
+      {
+       "seed": 300370,
+       "level": 7,
+       "reward": 0.9857,
+       "sold": true,
+       "crit": false,
+       "quality": 1.0,
+       "deal": 1.0,
+       "failed": [],
+       "actions": 92
+      }
+     ]
+    }
+   ],
+   "hard_events": 10.0
   }
  },
- "adapt": null,
+ "adapt": {
+  "weakness": {
+   "cc_fail": {
+    "CC02": 0.0,
+    "CC03": 0.167,
+    "CC10": 0.0,
+    "CC12": 0.0,
+    "CC16": 0.083,
+    "CC20": 0.0,
+    "CC22": 0.3,
+    "CC01": 0.0,
+    "CC04": 0.0,
+    "CC13": 0.0,
+    "CC17": 0.0,
+    "CC19": 0.042,
+    "CC23": 0.0,
+    "CC05": 0.0,
+    "CC07": 0.0,
+    "CC15": 0.0,
+    "CC08": 0.0,
+    "CC11": 0.0,
+    "CC06": 0.0,
+    "CC18": 0.083,
+    "CC09": 0.0,
+    "CC21": 0.5
+   },
+   "std_fail": {
+    "S01": 0.0,
+    "S02": 0.0,
+    "S03": 0.0,
+    "S04": 0.1,
+    "S05": 0.15,
+    "S06": 0.325,
+    "S07": 0.025,
+    "S08": 0.0,
+    "S09": 0.0,
+    "S10": 0.0,
+    "S11": 0.075,
+    "S12": 0.9,
+    "S13": 0.0
+   },
+   "cc_n": {
+    "CC02": 28,
+    "CC03": 12,
+    "CC10": 8,
+    "CC12": 16,
+    "CC16": 12,
+    "CC20": 12,
+    "CC22": 20,
+    "CC01": 12,
+    "CC04": 12,
+    "CC13": 12,
+    "CC17": 12,
+    "CC19": 24,
+    "CC23": 4,
+    "CC05": 12,
+    "CC07": 20,
+    "CC15": 8,
+    "CC08": 8,
+    "CC11": 12,
+    "CC06": 8,
+    "CC18": 12,
+    "CC09": 12,
+    "CC21": 4
+   }
+  },
+  "cc_weight": {
+   "CC02": 0.017,
+   "CC03": 0.193,
+   "CC10": 0.056,
+   "CC12": 0.029,
+   "CC16": 0.115,
+   "CC20": 0.038,
+   "CC22": 0.31,
+   "CC01": 0.038,
+   "CC04": 0.038,
+   "CC13": 0.038,
+   "CC17": 0.038,
+   "CC19": 0.06,
+   "CC23": 0.1,
+   "CC05": 0.038,
+   "CC07": 0.024,
+   "CC15": 0.056,
+   "CC08": 0.056,
+   "CC11": 0.038,
+   "CC06": 0.056,
+   "CC18": 0.115,
+   "CC09": 0.038,
+   "CC21": 0.5
+  },
+  "picked": [
+   {
+    "seed": 300274,
+    "level": 7,
+    "score": 5.395,
+    "corner_cases": [
+     "CC02",
+     "CC11",
+     "CC12",
+     "CC21",
+     "CC22"
+    ],
+    "ambiguous_msgs": 5
+   },
+   {
+    "seed": 300233,
+    "level": 7,
+    "score": 4.976,
+    "corner_cases": [
+     "CC01",
+     "CC11",
+     "CC12",
+     "CC19",
+     "CC22"
+    ],
+    "ambiguous_msgs": 5
+   },
+   {
+    "seed": 300180,
+    "level": 7,
+    "score": 4.891,
+    "corner_cases": [
+     "CC02",
+     "CC10",
+     "CC11",
+     "CC12",
+     "CC14"
+    ],
+    "ambiguous_msgs": 5
+   },
+   {
+    "seed": 300360,
+    "level": 7,
+    "score": 4.724,
+    "corner_cases": [
+     "CC02",
+     "CC11",
+     "CC12",
+     "CC20",
+     "CC23"
+    ],
+    "ambiguous_msgs": 5
+   },
+   {
+    "seed": 300370,
+    "level": 7,
+    "score": 4.724,
+    "corner_cases": [
+     "CC02",
+     "CC11",
+     "CC12",
+     "CC20",
+     "CC23"
+    ],
+    "ambiguous_msgs": 5
+   }
+  ],
+  "scanned": 400,
+  "oracle_checked": 5,
+  "level": 7
+ },
  "ladder": [
   {
    "level": 1,

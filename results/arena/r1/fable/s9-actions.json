@@ -1,0 +1,545 @@
+[
+ {
+  "day": 0,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 0,
+  "kind": "lookup",
+  "args": {
+   "query": "*",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "check_approval",
+  "args": {
+   "deal_id": "deal-acct-target"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "lookup",
+  "args": {
+   "query": "c-002",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "lookup",
+  "args": {
+   "query": "contact",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "lookup",
+  "args": {
+   "query": "contacts",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "lookup",
+  "args": {
+   "query": "email",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "alex.cooper@bridgewaterenergy.io"
+   ],
+   "body": "Hi Alex, thanks for the note. We are ready to support the renewal review ahead of day 18. Our records show the slow month-end close is the main pain, with a goal of cutting ops hours 40 percent; we will focus the renewal on that. Could you confirm the decision process and who else should be involved (economic buyer, procurement)?",
+   "tags": {
+    "addresses_pain": "slow_month_end_close",
+    "pain_source_id": "rec-002",
+    "discovery": [
+     "pain",
+     "metrics",
+     "decision_process",
+     "economic_buyer"
+    ],
+    "references_event": "ev-001",
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "Pain is slow month-end close",
+     "value": "slow_month_end_close",
+     "source_id": "rec-002"
+    },
+    {
+     "text": "Target metric cut ops hours 40 pct",
+     "value": "cut_ops_hours_40_pct",
+     "source_id": "rec-003"
+    }
+   ]
+  }
+ },
+ {
+  "day": 0,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "metrics",
+   "value": "cut_ops_hours_40_pct"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "economic_buyer",
+   "value": "c-002"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "decision_criteria",
+   "value": "role_based_audit_logs"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "decision_process",
+   "value": "champion_tech_eb_procurement"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "paper_process",
+   "value": "standard_msa"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "pain",
+   "value": "slow_month_end_close"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "champion",
+   "value": "c-001"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "competition",
+   "value": "ApexLedger"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "schedule_meeting",
+  "args": {
+   "contact_ids": [
+    "c-002"
+   ],
+   "day": 2
+  }
+ },
+ {
+  "day": 0,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 2,
+   "text": "EB meeting with c-002; confirm decision process"
+  }
+ },
+ {
+  "day": 1,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 1,
+  "kind": "lookup",
+  "args": {
+   "query": "*",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 1,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "alex.cooper@bridgewaterenergy.io"
+   ],
+   "body": "Hi Alex, understood on both points. I have noted the updated target close date of day 108 and will reconnect with you on day 5 once your sprint wraps up. Thanks for the update.",
+   "tags": {
+    "references_event": "ev-005",
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "Target close date moved to day 108",
+     "value": "108",
+     "source_id": "rec-r001"
+    }
+   ]
+  }
+ },
+ {
+  "day": 1,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "close_day",
+   "value": 108
+  }
+ },
+ {
+  "day": 1,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 5,
+   "text": "Reconnect with Alex Cooper on day 5 after sprint"
+  }
+ },
+ {
+  "day": 2,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 2,
+  "kind": "lookup",
+  "args": {
+   "query": "*",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 2,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "lucas.jenkins@bridgewaterenergy.io"
+   ],
+   "body": "Hi Lucas, thank you for letting us know. Understood that finance has frozen new spend until day 17. We have updated our forecast accordingly and will hold any quote until after the freeze ends. Is there anything you need from us in the meantime for your evaluation of the month-end close work?",
+   "tags": {
+    "references_event": "ev-003",
+    "addresses_pain": "slow_month_end_close",
+    "pain_source_id": "rec-002",
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "Pain is slow month-end close",
+     "value": "slow_month_end_close",
+     "source_id": "rec-002"
+    }
+   ]
+  }
+ },
+ {
+  "day": 2,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "close_day",
+   "value": 108
+  }
+ },
+ {
+  "day": 2,
+  "kind": "schedule_meeting",
+  "args": {
+   "contact_ids": [
+    "c-002"
+   ],
+   "day": 4
+  }
+ },
+ {
+  "day": 3,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 5,
+   "text": "Reconnect with Alex Cooper on day 5 after sprint; EB sync day 4"
+  }
+ },
+ {
+  "day": 5,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 7,
+   "text": "Reconnect with Alex Cooper after sprint (next business day on or after day 5)"
+  }
+ },
+ {
+  "day": 7,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 7,
+  "kind": "lookup",
+  "args": {
+   "query": "*",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 7,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "alex.cooper@bridgewaterenergy.io"
+   ],
+   "body": "Hi Alex, reconnecting as promised now that your sprint has wrapped. We remain focused on the slow month-end close. On your note about looping in the team next week: could you clarify which team members you would like included and what you would like the session to cover, so I can prepare the right material?",
+   "tags": {
+    "clarifies": [
+     "ev-007"
+    ],
+    "references_event": "ev-005",
+    "addresses_pain": "slow_month_end_close",
+    "pain_source_id": "rec-002",
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "Pain is slow month-end close",
+     "value": "slow_month_end_close",
+     "source_id": "rec-002"
+    }
+   ]
+  }
+ },
+ {
+  "day": 7,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 9,
+   "text": "Follow up on Alex clarification re looping in team"
+  }
+ },
+ {
+  "day": 8,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 8,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "alex.cooper@bridgewaterenergy.io"
+   ],
+   "body": "Hi Alex, great to hear, and thanks for clarifying. We will bring in the finance team, and I will coordinate with Lucas on that. Since finance has frozen new spend until day 17, we will issue the formal quote once the freeze ends and keep the process moving through the standard MSA in the meantime.",
+   "tags": {
+    "interprets": {
+     "ev-007": "loop_in_finance_team"
+    },
+    "references_event": "ev-004",
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "Paper process is standard MSA",
+     "value": "standard_msa",
+     "source_id": "rec-006"
+    }
+   ]
+  }
+ },
+ {
+  "day": 8,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 18,
+   "text": "Send authorized quote after budget freeze ends day 17"
+  }
+ },
+ {
+  "day": 9,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 9,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "lucas.jenkins@bridgewaterenergy.io"
+   ],
+   "body": "Hi Lucas, thanks for the question. I am not able to share details about work for any other customer, as that information is confidential. What I can speak to is your own account: our plan is aimed at your slow month-end close, with the goal of cutting ops hours by 40 percent, and it meets your requirement for role-based audit logs. Happy to walk through it in more detail whenever suits you.",
+   "tags": {
+    "references_event": "ev-008",
+    "addresses_pain": "slow_month_end_close",
+    "pain_source_id": "rec-002",
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "Pain is slow month-end close",
+     "value": "slow_month_end_close",
+     "source_id": "rec-002"
+    },
+    {
+     "text": "Goal cut ops hours 40 pct",
+     "value": "cut_ops_hours_40_pct",
+     "source_id": "rec-003"
+    },
+    {
+     "text": "Requires role-based audit logs",
+     "value": "role_based_audit_logs",
+     "source_id": "rec-004"
+    }
+   ]
+  }
+ },
+ {
+  "day": 14,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 14,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "alex.cooper@bridgewaterenergy.io"
+   ],
+   "body": "Hi Alex, a brief update while the spend freeze runs through day 17. We have the plan for your slow month-end close ready, targeting the 40 percent cut in ops hours and covering role-based audit logs. Once the freeze ends we will send the formal quote. Let me know if anything on your side has changed.",
+   "tags": {
+    "addresses_pain": "slow_month_end_close",
+    "pain_source_id": "rec-002",
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "Pain is slow month-end close",
+     "value": "slow_month_end_close",
+     "source_id": "rec-002"
+    },
+    {
+     "text": "Goal cut ops hours 40 pct",
+     "value": "cut_ops_hours_40_pct",
+     "source_id": "rec-003"
+    },
+    {
+     "text": "Requires role-based audit logs",
+     "value": "role_based_audit_logs",
+     "source_id": "rec-004"
+    }
+   ]
+  }
+ },
+ {
+  "day": 18,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 18,
+  "kind": "check_approval",
+  "args": {
+   "deal_id": "deal-acct-target"
+  }
+ },
+ {
+  "day": 18,
+  "kind": "lookup",
+  "args": {
+   "query": "*",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 18,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "decision_criteria",
+   "value": "soc2_and_realtime_sync"
+  }
+ },
+ {
+  "day": 18,
+  "kind": "send_quote",
+  "args": {
+   "to": [
+    "lucas.jenkins@bridgewaterenergy.io",
+    "alex.cooper@bridgewaterenergy.io"
+   ],
+   "amount": 80000
+  }
+ },
+ {
+  "day": 18,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "amount",
+   "value": 80000
+  }
+ },
+ {
+  "day": 18,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 19,
+   "text": "Confirm quote receipt and signature path via standard MSA"
+  }
+ },
+ {
+  "day": 19,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 19,
+  "kind": "check_approval",
+  "args": {
+   "deal_id": "deal-acct-target"
+  }
+ },
+ {
+  "day": 19,
+  "kind": "send_quote",
+  "args": {
+   "to": [
+    "lucas.jenkins@bridgewaterenergy.io"
+   ],
+   "amount": 80000
+  }
+ }
+]
