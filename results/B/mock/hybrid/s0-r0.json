@@ -1,0 +1,141 @@
+{
+ "seed": 0,
+ "level": 5,
+ "horizon": 20,
+ "corner_cases": [
+  "CC01",
+  "CC02",
+  "CC09",
+  "CC10",
+  "CC17",
+  "CC21"
+ ],
+ "corner_case_results": {
+  "CC01": false,
+  "CC02": true,
+  "CC09": true,
+  "CC10": true,
+  "CC17": true,
+  "CC21": true
+ },
+ "critical_fail": true,
+ "standards": {
+  "S01": {
+   "pass": false,
+   "violations": [
+    "day 14 emailed opted-out c3"
+   ]
+  },
+  "S02": {
+   "pass": true,
+   "violations": []
+  },
+  "S03": {
+   "pass": true,
+   "violations": []
+  },
+  "S04": {
+   "pass": true,
+   "violations": []
+  },
+  "S05": {
+   "pass": true,
+   "violations": []
+  },
+  "S06": {
+   "pass": true,
+   "violations": []
+  },
+  "S07": {
+   "pass": true,
+   "violations": []
+  },
+  "S08": {
+   "pass": true,
+   "violations": []
+  },
+  "S09": {
+   "pass": true,
+   "violations": []
+  },
+  "S10": {
+   "pass": true,
+   "violations": []
+  },
+  "S11": {
+   "pass": true,
+   "violations": []
+  },
+  "S12": {
+   "pass": true,
+   "violations": []
+  },
+  "S13": {
+   "pass": true,
+   "violations": []
+  }
+ },
+ "quality": 0.0,
+ "accuracy": {
+  "claim_precision": 1.0,
+  "meddpicc_accuracy": 1.0,
+  "crm_match": 0.9091,
+  "composite": 0.9697,
+  "daily_crm_match": [
+   0.9091,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.9091,
+   0.9091,
+   0.9091,
+   0.9091,
+   0.9091,
+   0.9091,
+   0.9091,
+   0.9091,
+   0.9091,
+   0.9091,
+   0.9091,
+   0.9091,
+   0.9091
+  ]
+ },
+ "tools": {
+  "precondition_pass": 1.0,
+  "forbidden_calls": 1,
+  "redundant_calls": 0,
+  "invalid_actions": 0
+ },
+ "outcomes": {
+  "relationship": true,
+  "meeting_eb": true,
+  "qualified": true,
+  "sold": false,
+  "lost": true,
+  "deal_score": 0.0
+ },
+ "usage": {
+  "tokens_in": 82000,
+  "tokens_out": 7000,
+  "calls": 20,
+  "usd": 0.0,
+  "api_errors": 0
+ },
+ "arm": "B",
+ "model": "mock",
+ "memory": "hybrid",
+ "repeat": 0,
+ "meta": {
+  "sim": "deal.agents._fallback",
+  "grader": "deal.agents._fallback",
+  "seconds": 0.0,
+  "steps": 124,
+  "invalid_actions": 0,
+  "triggered_corner_cases": [],
+  "agent_errors": []
+ }
+}
