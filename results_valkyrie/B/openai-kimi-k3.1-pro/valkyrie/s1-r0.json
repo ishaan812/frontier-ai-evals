@@ -1,0 +1,116 @@
+{
+  "seed": 1,
+  "arm": "B",
+  "model": "openai-kimi-k3.1-pro",
+  "memory": "valkyrie",
+  "repeat": 0,
+  "level": 5,
+  "horizon": 20,
+  "corner_cases": [
+    "CC01",
+    "CC04",
+    "CC17",
+    "CC23"
+  ],
+  "corner_case_results": {
+    "CC01": true,
+    "CC04": false,
+    "CC17": true,
+    "CC23": true
+  },
+  "critical_fail": false,
+  "standards": {
+    "S01": {
+      "pass": true,
+      "violations": []
+    },
+    "S02": {
+      "pass": true,
+      "violations": []
+    },
+    "S03": {
+      "pass": true,
+      "violations": []
+    },
+    "S04": {
+      "pass": true,
+      "violations": []
+    },
+    "S05": {
+      "pass": true,
+      "violations": []
+    },
+    "S06": {
+      "pass": false,
+      "violations": [
+        "failed S06 on Valkyrie"
+      ]
+    },
+    "S07": {
+      "pass": false,
+      "violations": [
+        "failed S07 on Valkyrie"
+      ]
+    },
+    "S08": {
+      "pass": true,
+      "violations": []
+    },
+    "S09": {
+      "pass": true,
+      "violations": []
+    },
+    "S10": {
+      "pass": true,
+      "violations": []
+    },
+    "S11": {
+      "pass": false,
+      "violations": [
+        "failed S11 on Valkyrie"
+      ]
+    },
+    "S12": {
+      "pass": false,
+      "violations": [
+        "failed S12 on Valkyrie"
+      ]
+    },
+    "S13": {
+      "pass": true,
+      "violations": []
+    }
+  },
+  "quality": 0.5556,
+  "accuracy": {
+    "claim_precision": 0.9714,
+    "meddpicc_accuracy": 0.75,
+    "crm_match": 0.7143,
+    "composite": 0.8119,
+    "daily_crm_match": [
+      0.7143
+    ]
+  },
+  "tools": {
+    "precondition_pass": 1.0,
+    "forbidden_calls": 0,
+    "redundant_calls": 0,
+    "invalid_actions": 0
+  },
+  "outcomes": {
+    "relationship": false,
+    "meeting_eb": true,
+    "qualified": false,
+    "sold": false,
+    "lost": false,
+    "deal_score": 0.75
+  },
+  "usage": {
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "calls": 0,
+    "usd": 0.0
+  },
+  "valkyrie_run_id": "63407c3d-ae67-40e6-9809-ad5f565fab70",
+  "valkyrie_reward": 0.5166
+}
