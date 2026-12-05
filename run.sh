@@ -10,9 +10,13 @@ cd "$(dirname "$0")"
 if command -v uv >/dev/null 2>&1; then
   py() { uv run -q --with numpy --with matplotlib --with pytest python "$@"; }
 else
-  python3 -c "import numpy, matplotlib, pytest" 2>/dev/null \
-    || python3 -m pip install -q numpy matplotlib pytest
-  py() { python3 "$@"; }
+  command -v python3 >/dev/null 2>&1 || { echo "Need uv or python3 (3.10+) on PATH." >&2; exit 1; }
+  if [ ! -x .venv/bin/python ]; then
+    echo "== creating .venv and installing numpy, matplotlib, pytest"
+    python3 -m venv .venv
+    .venv/bin/python -m pip install -q numpy matplotlib pytest
+  fi
+  py() { .venv/bin/python "$@"; }
 fi
 
 check() {

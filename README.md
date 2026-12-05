@@ -27,7 +27,8 @@ Open `results_demo/dashboard.html` in a browser, or read
 
 It needs Python 3.10+ and either [uv](https://docs.astral.sh/uv/) or pip.
 With uv, dependencies (numpy, matplotlib, pytest) are fetched on the fly.
-Without it, the script installs them with pip.
+Without it, the script creates a local `.venv` and installs them there, so
+nothing is installed into your system Python.
 
 ## Evaluate a real model
 

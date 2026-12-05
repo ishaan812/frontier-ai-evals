@@ -5,3 +5,4 @@ __pycache__/
 results/**/*.json.tmp
 valkyrie_dataset/
 results_demo/
+.venv/
