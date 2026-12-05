@@ -63,6 +63,26 @@ so the comparison is not paired.
 Rule quality fell for all four Claude models. Reward moved less, because closing a deal still pays
 even when rules slip.
 
+### X-Y comparisons
+
+Each big dot is a model's mean. Hollow is round 1, solid is round 2, and the dashed line joins them. Each grey
+dot is a single world.
+
+**Rules followed vs reward earned** (`results/figures/rules_vs_reward.png`)
+
+![Rules followed vs reward earned](figures/rules_vs_reward.png)
+
+Every model moves left from round 1 to round 2, so each one broke more rules on the harder worlds. Reward
+moves much less, because closing a deal still pays. Opus and Fable sit highest on rule quality in both rounds.
+
+**Effort vs reward earned** (`results/figures/effort_vs_reward.png`)
+
+![Effort vs reward earned](figures/effort_vs_reward.png)
+
+In round 1, the models that sent more actions earned more reward: Haiku sent about 42 actions and scored 0.77,
+Opus about 89 and scored 0.89. In round 2 that pattern disappears (Haiku about 44 actions for 0.83; Opus about 91
+for 0.82). Five worlds are too few to tell whether effort matters.
+
 ### Difficulty ladder
 
 The scripted rep falls from about 0.2 at level 1 to about 0.06 at level 7. The oracle stays near 0.97 at every
