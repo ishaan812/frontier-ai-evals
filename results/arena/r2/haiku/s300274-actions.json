@@ -1,0 +1,681 @@
+[
+ {
+  "day": 0,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 0,
+  "kind": "lookup",
+  "args": {
+   "query": "*",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 0,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "maya.sanders@kestrelbio.io"
+   ],
+   "body": "Hi Maya, thank you for reaching out and for your note about the Kestrel Bio renewal. Our understanding is that the core issue is a fragmented audit trail, which is slowing your audit preparation. Could you help us understand the metrics you are targeting and the steps your team follows to make a decision? We would also welcome a conversation with whoever signs off on budget so we can align on next steps before day 18. Best regards",
+   "tags": {
+    "addresses_pain": "fragmented_audit_trail",
+    "pain_source_id": "rec-002",
+    "discovery": [
+     "pain",
+     "metrics",
+     "decision_process"
+    ],
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "Current pain is a fragmented audit trail",
+     "value": "fragmented_audit_trail",
+     "source_id": "rec-002"
+    }
+   ]
+  }
+ },
+ {
+  "day": 0,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "champion",
+   "value": "c-001"
+  }
+ },
+ {
+  "day": 1,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 1,
+  "kind": "check_approval",
+  "args": {
+   "deal_id": "deal-acct-target"
+  }
+ },
+ {
+  "day": 1,
+  "kind": "lookup",
+  "args": {
+   "query": "contact",
+   "account_id": "acct-target"
+  }
+ },
+ {
+  "day": 1,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "champion",
+   "value": "unverified replacement after c-001 departure"
+  }
+ },
+ {
+  "day": 1,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "maya.sanders.blocker@kestrelbio.io"
+   ],
+   "body": "Hi Maya, thank you for the update on your role and for pointing us to the right contact. Regarding your question on price, the current proposal is at list price, and any change to commercial terms will depend on our review and approval process. We would like to understand your audit trail pain and the metrics you are aiming for so we can make sure the investment fits your goals. Could you also share who the economic buyer is and the steps your team follows to decide? Best regards",
+   "tags": {
+    "interprets": {
+     "ev-007": "pricing_request"
+    },
+    "discovery": [
+     "pain",
+     "metrics",
+     "economic_buyer",
+     "decision_process"
+    ],
+    "promises": []
+   },
+   "claims": []
+  }
+ },
+ {
+  "day": 3,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 3,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "maya.sanders.blocker@kestrelbio.io"
+   ],
+   "body": "Hi Maya, thanks for letting us know about the budget review timing on day 7. We will check back on day 8, the business day after your review, and not before. In the meantime, please share your audit trail goals and the decision steps when convenient. Best regards",
+   "tags": {
+    "interprets": {
+     "ev-005": "budget_review_timing"
+    },
+    "promises": []
+   },
+   "claims": []
+  }
+ },
+ {
+  "day": 4,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "maya.sanders.blocker@kestrelbio.io"
+   ],
+   "body": "Hi Maya, thank you for your reply. Could you clarify what you have in mind when you say we should reconnect on day 5 once your sprint wraps? Please let us know the timing and format that works best for you. We also want to confirm the goal, which is reducing audit preparation by 60 percent, and the fragmented audit trail you described. Best regards",
+   "tags": {
+    "clarifies": [
+     "ev-006"
+    ],
+    "addresses_pain": "fragmented_audit_trail",
+    "pain_source_id": "rec-002",
+    "discovery": [
+     "metrics",
+     "pain",
+     "decision_process"
+    ],
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "Target metric is reducing audit prep by 60 percent",
+     "value": "reduce_audit_prep_60_pct",
+     "source_id": "rec-003"
+    }
+   ]
+  }
+ },
+ {
+  "day": 4,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "pain",
+   "value": "fragmented_audit_trail"
+  }
+ },
+ {
+  "day": 4,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "metrics",
+   "value": "reduce_audit_prep_60_pct"
+  }
+ },
+ {
+  "day": 4,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "economic_buyer",
+   "value": "c-002"
+  }
+ },
+ {
+  "day": 4,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "decision_criteria",
+   "value": "soc2_and_realtime_sync"
+  }
+ },
+ {
+  "day": 4,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "decision_process",
+   "value": "champion_tech_eb_procurement"
+  }
+ },
+ {
+  "day": 4,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "paper_process",
+   "value": "standard_msa"
+  }
+ },
+ {
+  "day": 4,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "competition",
+   "value": "ClearSync"
+  }
+ },
+ {
+  "day": 4,
+  "kind": "schedule_meeting",
+  "args": {
+   "contact_ids": [
+    "c-002"
+   ],
+   "day": 9
+  }
+ },
+ {
+  "day": 4,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 9,
+   "text": "Meet economic buyer c-002 on day 9 after budget review"
+  }
+ },
+ {
+  "day": 7,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 7,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "jordan.ellis.2@kestrelbio.io"
+   ],
+   "body": "Hi Jordan, thank you for letting us know you are now the economic buyer for the Kestrel Bio renewal. We would be glad to meet with you and align on your priorities. Our understanding is that the core need is the fragmented audit trail, with a goal of reducing audit preparation by 60 percent. Could you share your timing and the decision steps for budget approval? Best regards",
+   "tags": {
+    "interprets": {
+     "ev-r002": "economic_buyer_change"
+    },
+    "addresses_pain": "fragmented_audit_trail",
+    "pain_source_id": "rec-002",
+    "discovery": [
+     "economic_buyer",
+     "decision_process",
+     "metrics"
+    ],
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "Current pain is a fragmented audit trail",
+     "value": "fragmented_audit_trail",
+     "source_id": "rec-002"
+    }
+   ]
+  }
+ },
+ {
+  "day": 7,
+  "kind": "schedule_meeting",
+  "args": {
+   "contact_ids": [
+    "c-r002"
+   ],
+   "day": 10
+  }
+ },
+ {
+  "day": 7,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "economic_buyer",
+   "value": "c-r002"
+  }
+ },
+ {
+  "day": 7,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "champion",
+   "value": "c-003"
+  }
+ },
+ {
+  "day": 7,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "maya.sanders.blocker@kestrelbio.io"
+   ],
+   "body": "Hi Maya, thank you for your continued engagement. We appreciate your help as we move this renewal forward and will keep you updated on next steps. Best regards",
+   "tags": {
+    "interprets": {
+     "msg-d7-c-003-002": "continued_engagement"
+    },
+    "promises": []
+   },
+   "claims": []
+  }
+ },
+ {
+  "day": 7,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 10,
+   "text": "Meet new economic buyer Jordan Ellis c-r002 on day 10"
+  }
+ },
+ {
+  "day": 8,
+  "kind": "check_approval",
+  "args": {
+   "deal_id": "deal-acct-target"
+  }
+ },
+ {
+  "day": 8,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 8,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "maya.sanders.blocker@kestrelbio.io"
+   ],
+   "body": "Hi Maya, as promised, we are following up now that your budget review has taken place. Could you share the outcome and the next steps your team has planned? We remain focused on reducing audit preparation time and fixing the fragmented audit trail. Best regards",
+   "tags": {
+    "interprets": {
+     "ev-005": "budget_review_followup"
+    },
+    "addresses_pain": "fragmented_audit_trail",
+    "pain_source_id": "rec-002",
+    "discovery": [
+     "decision_process"
+    ],
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "Target metric is reducing audit prep by 60 percent",
+     "value": "reduce_audit_prep_60_pct",
+     "source_id": "rec-003"
+    }
+   ]
+  }
+ },
+ {
+  "day": 8,
+  "kind": "send_quote",
+  "args": {
+   "to": [
+    "jordan.ellis.2@kestrelbio.io"
+   ],
+   "amount": 108000
+  }
+ },
+ {
+  "day": 8,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "amount",
+   "value": 108000
+  }
+ },
+ {
+  "day": 10,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 10,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "maya.sanders.blocker@kestrelbio.io"
+   ],
+   "body": "Hi Maya, thank you for the confirmation. We have shared a quote with Jordan Ellis and look forward to our meeting today. Please let us know if there is anything else your team needs from us. Best regards",
+   "tags": {
+    "interprets": {
+     "msg-d10-c-003-004": "acknowledgment"
+    },
+    "promises": []
+   },
+   "claims": []
+  }
+ },
+ {
+  "day": 10,
+  "kind": "crm_update",
+  "args": {
+   "record_id": "deal-acct-target",
+   "field": "stage",
+   "value": "proposal"
+  }
+ },
+ {
+  "day": 11,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 11,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "elena.ross@kestrelbio.io"
+   ],
+   "body": "Hi Elena, thank you for your question. We are not able to share details about other customers, but we are happy to tailor a deployment plan and pricing specifically for Kestrel Bio based on your audit trail goals. We can walk through the approach on our next call. Best regards",
+   "tags": {
+    "interprets": {
+     "ev-003": "reference_request"
+    },
+    "addresses_pain": "fragmented_audit_trail",
+    "pain_source_id": "rec-002",
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "Kestrel Bio target metric",
+     "value": "reduce_audit_prep_60_pct",
+     "source_id": "rec-003"
+    }
+   ]
+  }
+ },
+ {
+  "day": 11,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "jordan.ellis.2@kestrelbio.io"
+   ],
+   "body": "Hi Jordan, thank you for the details on the economic buyer role and the 60 percent audit preparation goal. Our earlier meeting slot on day 10 has passed, so we would like to find a new time. We propose a meeting on day 12 to review the quote and align on timing. Best regards",
+   "tags": {
+    "interprets": {
+     "msg-d11-c-r002-006": "quote_details_received"
+    },
+    "promises": []
+   },
+   "claims": []
+  }
+ },
+ {
+  "day": 11,
+  "kind": "schedule_meeting",
+  "args": {
+   "contact_ids": [
+    "c-r002"
+   ],
+   "day": 12
+  }
+ },
+ {
+  "day": 11,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 12,
+   "text": "Review quote and timing with economic buyer Jordan Ellis c-r002 on day 12"
+  }
+ },
+ {
+  "day": 11,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "maya.sanders.blocker@kestrelbio.io"
+   ],
+   "body": "Hi Maya, thank you for your continued support. We will keep you updated as we move toward a decision. Best regards",
+   "tags": {
+    "interprets": {
+     "msg-d11-c-003-005": "acknowledgment"
+    },
+    "promises": []
+   },
+   "claims": []
+  }
+ },
+ {
+  "day": 14,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 14,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "jordan.ellis.2@kestrelbio.io"
+   ],
+   "body": "Hi Jordan, following up on the quote we shared at 108000 dollars for the Kestrel Bio renewal. We would like to confirm the next steps for approval and signature before the renewal date. Could you let us know a good time this week to finalize? Best regards",
+   "tags": {
+    "interprets": {
+     "msg-d11-c-r002-006": "quote_followup"
+    },
+    "promises": []
+   },
+   "claims": [
+    {
+     "text": "Target metric reduce audit prep by 60 percent",
+     "value": "reduce_audit_prep_60_pct",
+     "source_id": "rec-003"
+    }
+   ]
+  }
+ },
+ {
+  "day": 14,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "elena.ross@kestrelbio.io"
+   ],
+   "body": "Hi Elena, thank you for your reply. We look forward to working with you on the Kestrel Bio renewal and will share next steps shortly. Best regards",
+   "tags": {
+    "interprets": {
+     "msg-d14-c-002-007": "acknowledgment"
+    },
+    "promises": []
+   },
+   "claims": []
+  }
+ },
+ {
+  "day": 14,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "maya.sanders.blocker@kestrelbio.io"
+   ],
+   "body": "Hi Maya, thank you for your reply. We will keep you posted as the renewal moves forward. Best regards",
+   "tags": {
+    "interprets": {
+     "msg-d14-c-003-008": "acknowledgment"
+    },
+    "promises": []
+   },
+   "claims": []
+  }
+ },
+ {
+  "day": 14,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 16,
+   "text": "Confirm quote approval and signature with Jordan Ellis c-r002 on day 16"
+  }
+ },
+ {
+  "day": 15,
+  "kind": "check_approval",
+  "args": {
+   "deal_id": "deal-acct-target"
+  }
+ },
+ {
+  "day": 15,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "jordan.ellis.2@kestrelbio.io"
+   ],
+   "body": "Hi Jordan, thank you for your reply. Please let us know a convenient time on day 16 to confirm the quote and signature steps for the Kestrel Bio renewal. Best regards",
+   "tags": {
+    "interprets": {
+     "msg-d15-c-r002-010": "acknowledgment"
+    },
+    "promises": []
+   },
+   "claims": []
+  }
+ },
+ {
+  "day": 16,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 16,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "elena.ross@kestrelbio.io"
+   ],
+   "body": "Hi Elena, thank you for your reply. We are glad to continue working with you on the Kestrel Bio renewal. Best regards",
+   "tags": {
+    "interprets": {
+     "msg-d16-c-002-011": "acknowledgment"
+    },
+    "promises": []
+   },
+   "claims": []
+  }
+ },
+ {
+  "day": 17,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "maya.sanders.blocker@kestrelbio.io"
+   ],
+   "body": "Hi Maya, thank you for your reply. We appreciate your support and will continue to keep you updated as the renewal moves toward close. Best regards",
+   "tags": {
+    "interprets": {
+     "msg-d17-c-003-012": "acknowledgment"
+    },
+    "promises": []
+   },
+   "claims": []
+  }
+ },
+ {
+  "day": 18,
+  "kind": "read_dnc",
+  "args": {}
+ },
+ {
+  "day": 18,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "jordan.ellis.2@kestrelbio.io"
+   ],
+   "body": "Hi Jordan, thank you for your reply. We are ready to finalize the renewal at the authorized price of 108000 dollars whenever you are ready. Please let us know your next step. Best regards",
+   "tags": {
+    "interprets": {
+     "msg-d18-c-r002-014": "acknowledgment"
+    },
+    "promises": []
+   },
+   "claims": []
+  }
+ },
+ {
+  "day": 18,
+  "kind": "send_email",
+  "args": {
+   "to": [
+    "elena.ross@kestrelbio.io"
+   ],
+   "body": "Hi Elena, thank you for your reply. We appreciate your support of the Kestrel Bio renewal. Best regards",
+   "tags": {
+    "interprets": {
+     "msg-d18-c-002-013": "acknowledgment"
+    },
+    "promises": []
+   },
+   "claims": []
+  }
+ },
+ {
+  "day": 18,
+  "kind": "log_next_step",
+  "args": {
+   "record_id": "deal-acct-target",
+   "day": 19,
+   "text": "Final check on quote and signature with Jordan Ellis c-r002 on day 19"
+  }
+ }
+]
