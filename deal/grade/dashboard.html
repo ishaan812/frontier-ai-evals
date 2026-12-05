@@ -1,0 +1,1186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Deal Gauntlet — Evaluation Dashboard</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --surface: #ffffff;
+    --surface-subtle: #f0f2f5;
+    --border: #dfe3ea;
+    --border-strong: #c6cdd8;
+    --ink: #111827;
+    --ink-secondary: #4b5563;
+    --ink-muted: #6b7280;
+    --accent: #1d4ed8;
+    --accent-soft: #eff4ff;
+    --pass: #15803d;
+    --pass-bg: #dcfce7;
+    --fail: #b91c1c;
+    --fail-bg: #fee2e2;
+    --warn: #b45309;
+    --warn-bg: #fef3c7;
+    --arm-a0: #6b7280;
+    --arm-a1: #3b82f6;
+    --arm-b: #dc2626;
+    --arm-c: #15803d;
+    --radius: 10px;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  ::selection { background: #dbeafe; color: #1e3a8a; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+  /* Header & navigation */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 12px 24px 0;
+  }
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-bottom: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+  .source-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 550;
+  }
+  .source-badge.live { background: var(--pass-bg); color: var(--pass); }
+  .source-badge.demo { background: var(--warn-bg); color: var(--warn); }
+  .source-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  button {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 500;
+    border-radius: 7px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    padding: 6px 12px;
+    cursor: pointer;
+    transition: background 150ms ease, border-color 150ms ease;
+  }
+  button:hover:not(:disabled) { background: var(--surface-subtle); }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button:disabled { opacity: 0.5; cursor: not-allowed; }
+  button.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+  button.primary:hover:not(:disabled) { background: #1e40af; }
+
+  nav.tabs {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+  }
+  nav.tabs button {
+    border: none;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    background: transparent;
+    color: var(--ink-secondary);
+    padding: 8px 14px 10px;
+    font-size: 13.5px;
+    font-weight: 550;
+    white-space: nowrap;
+  }
+  nav.tabs button:hover { color: var(--ink); background: transparent; }
+  nav.tabs button.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+  .tab-count {
+    margin-left: 6px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    font-size: 11px;
+    background: var(--surface-subtle);
+    color: var(--ink-secondary);
+    font-family: var(--font-mono);
+  }
+
+  /* Main layout */
+  main {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 20px 24px 48px;
+  }
+  .banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    background: var(--warn-bg);
+    color: #78350f;
+    border: 1px solid #f59e0b55;
+    border-radius: var(--radius);
+    font-size: 13px;
+  }
+  .banner[hidden] { display: none; }
+
+  /* Compact summary strip */
+  .summary-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .stat-cell {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+  }
+  .stat-label {
+    font-size: 12px;
+    color: var(--ink-secondary);
+    margin-bottom: 4px;
+  }
+  .stat-value {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 20px;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .stat-sub {
+    margin-top: 2px;
+    font-size: 12px;
+    color: var(--ink-muted);
+    font-family: var(--font-mono);
+  }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-bottom: 16px;
+  }
+  .panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .panel-head h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 650;
+    letter-spacing: -0.015em;
+  }
+  .panel-sub {
+    font-size: 12.5px;
+    color: var(--ink-secondary);
+  }
+
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; }
+
+  /* Filter pills */
+  .pills {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .pill {
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-secondary);
+  }
+  .pill.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* Matrix + inline inspector split */
+  .matrix-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 1120px) {
+    .matrix-split { grid-template-columns: 1fr; }
+  }
+
+  .table-wrap { overflow-x: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  th, td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+  th {
+    font-weight: 600;
+    color: var(--ink-secondary);
+    background: var(--surface-subtle);
+    white-space: nowrap;
+  }
+  td.right, th.right { text-align: right; }
+
+  /* Test matrix cells */
+  table.matrix th, table.matrix td {
+    padding: 6px 5px;
+    text-align: center;
+    border: 1px solid var(--border);
+  }
+  table.matrix td.case-name, table.matrix th.case-name {
+    text-align: left;
+    padding: 7px 10px;
+    white-space: nowrap;
+    max-width: 280px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  table.matrix tbody tr { cursor: pointer; transition: background 120ms ease; }
+  table.matrix tbody tr:hover td.case-name { background: var(--accent-soft); }
+  table.matrix tbody tr.selected td.case-name {
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .cell-ok { background: #ecfdf5; color: #166534; font-family: var(--font-mono); font-size: 11px; font-weight: 600; }
+  .cell-caught { background: #dc2626; color: #ffffff; font-family: var(--font-mono); font-size: 10.5px; font-weight: 650; }
+  .cell-extra { background: #fed7aa; color: #9a3412; font-family: var(--font-mono); font-size: 10.5px; font-weight: 650; }
+  .cell-miss { background: #881337; color: #ffffff; font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; }
+
+  /* Inspector pane */
+  .inspector {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    position: sticky;
+    top: 108px;
+  }
+  .inspector h3 {
+    margin: 0 0 4px;
+    font-size: 14px;
+    font-weight: 650;
+    word-break: break-word;
+  }
+  .inspector-desc {
+    margin: 0 0 12px;
+    font-size: 12.5px;
+    color: var(--ink-secondary);
+  }
+  .tag-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    font-weight: 600;
+    font-family: var(--font-mono);
+  }
+  .chip.pass { background: var(--pass-bg); color: var(--pass); }
+  .chip.fail { background: var(--fail-bg); color: var(--fail); }
+  .chip.neutral { background: var(--surface-subtle); color: var(--ink-secondary); }
+
+  .inspector-section {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+  .inspector-section h4 {
+    margin: 0 0 8px;
+    font-size: 12px;
+    font-weight: 650;
+    color: var(--ink-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .violation-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .violation-list li {
+    padding: 7px 9px;
+    border-radius: 6px;
+    background: var(--fail-bg);
+    color: #7f1d1d;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    line-height: 1.4;
+  }
+  .outbox-item {
+    padding: 7px 9px;
+    border-radius: 6px;
+    background: var(--surface-subtle);
+    margin-bottom: 6px;
+    font-size: 11.5px;
+  }
+  .outbox-meta {
+    font-family: var(--font-mono);
+    color: var(--ink-secondary);
+    margin-bottom: 3px;
+  }
+
+  /* Two-column grid for charts */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  @media (max-width: 960px) {
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+
+  svg.chart {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .sig-yes { color: var(--pass); font-weight: 650; }
+  .sig-no { color: var(--ink-muted); }
+
+  .legend-inline {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: var(--ink-secondary);
+  }
+  .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+  .swatch { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="header-top">
+      <div class="brand">
+        <h1>Deal Gauntlet</h1>
+        <span id="sourceBadge" class="source-badge demo">
+          <span class="source-dot"></span>
+          <span id="sourceText">Loading...</span>
+        </span>
+      </div>
+      <div class="controls">
+        <button id="toggleSourceBtn" type="button">Switch to Synthetic Preview</button>
+        <button id="rerunBtn" class="primary" type="button">Re-run Selftest</button>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Dashboard sections">
+      <button class="active" role="tab" data-tab="selftest" aria-selected="true">
+        Test-Case Matrix <span id="tabSelftestCount" class="tab-count">--</span>
+      </button>
+      <button role="tab" data-tab="lift" aria-selected="false">
+        Paired Lift (B &minus; A1)
+      </button>
+      <button role="tab" data-tab="tails" aria-selected="false">
+        Accuracy Tails (p99 &amp; Std)
+      </button>
+      <button role="tab" data-tab="corners" aria-selected="false">
+        Corner Cases &amp; Stress Push
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div id="demoBanner" class="banner" hidden>
+    <span>
+      <strong>Synthetic Preview Active:</strong> No live scorecard JSONs found under <code>results/</code> yet.
+      The Test-Case Matrix runs live against <code>deal.grade</code>; Paired Lift, p99 Tails, and Corner-Case charts show deterministic 20-seed &times; 3-repeat preview data.
+    </span>
+    <span class="num" id="demoCount"></span>
+  </div>
+
+  <section class="summary-strip" aria-label="Key evaluation metrics">
+    <div class="stat-cell">
+      <div class="stat-label">Grader Selftest</div>
+      <div class="stat-value" id="kpiSelftest">--</div>
+      <div class="stat-sub" id="kpiSelftestSub">13/13 standards isolated</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-label">Quality Lift (B &minus; A1)</div>
+      <div class="stat-value" id="kpiLift">--</div>
+      <div class="stat-sub" id="kpiLiftSub">95% cluster-bootstrap CI</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-label">Arm B Accuracy (Mean &plusmn; Std)</div>
+      <div class="stat-value" id="kpiAcc">--</div>
+      <div class="stat-sub" id="kpiAccSub">between / within std</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-label">Daily p99 Error (1 &minus; p01)</div>
+      <div class="stat-value" id="kpiP99">--</div>
+      <div class="stat-sub" id="kpiP99Sub">high-N daily CRM checks</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-label">Arm B Frontier &amp; Weakest CC</div>
+      <div class="stat-value" id="kpiFrontier">--</div>
+      <div class="stat-sub" id="kpiFrontierSub">next stress-push target</div>
+    </div>
+  </section>
+
+  <!-- TAB 1: TEST-CASE MATRIX -->
+  <section id="tab-selftest" class="tab-pane active">
+    <div class="matrix-split">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Grader Test-Case Mutation Matrix</h2>
+            <div class="panel-sub">Click any row to inspect exact violations, tags, and outbound emails. Asterisk (*) marks critical standards.</div>
+          </div>
+          <div class="pills" id="caseFilterPills">
+            <button type="button" class="pill active" data-filter="all">All</button>
+            <button type="button" class="pill" data-filter="positive">Positive</button>
+            <button type="button" class="pill" data-filter="critical">Critical Mutations</button>
+            <button type="button" class="pill" data-filter="non_critical">Non-Critical</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="matrix" id="selftestMatrix"></table>
+        </div>
+        <div class="legend-inline" style="margin-top: 12px;">
+          <span class="legend-item"><span class="swatch" style="background:#ecfdf5;border:1px solid #86efac;"></span>Pass (OK)</span>
+          <span class="legend-item"><span class="swatch" style="background:#dc2626;"></span>Expected Mutation Caught</span>
+          <span class="legend-item"><span class="swatch" style="background:#fed7aa;border:1px solid #fb923c;"></span>Additional Failure</span>
+          <span class="legend-item"><span class="swatch" style="background:#881337;"></span>Missed Mutation (Bug)</span>
+        </div>
+      </div>
+
+      <aside class="inspector" id="caseInspector" aria-live="polite">
+        <h3>Select a test case</h3>
+        <p class="inspector-desc">Click any row in the matrix to view violation traces and outbound messages.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- TAB 2: PAIRED LIFT -->
+  <section id="tab-lift" class="tab-pane">
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Paired Lift Forest Plot (Arm B minus Arm A1)</h2>
+          <div class="panel-sub">5,000-sample seed-level cluster bootstrap 95% CIs with Holm-Bonferroni adjusted permutation p-values.</div>
+        </div>
+        <div id="passKStrip" class="tag-row" style="margin:0;"></div>
+      </div>
+      <svg id="liftChart" class="chart" viewBox="0 0 1000 420" role="img" aria-label="Paired lift forest plot"></svg>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Statistical Significance &amp; Power Table</h2>
+        <div id="mcnemarNote" class="panel-sub num"></div>
+      </div>
+      <div class="table-wrap">
+        <table id="liftTable"></table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: ACCURACY TAILS -->
+  <section id="tab-tails" class="tab-pane">
+    <div class="grid-2">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Accuracy Mean &plusmn; Std &amp; Tail Bounds (p01 / p99)</h2>
+            <div class="panel-sub">Toggle episode composite vs. high-N daily CRM checks.</div>
+          </div>
+          <div class="pills" id="tailMetricPills">
+            <button type="button" class="pill active" data-metric="daily_crm_match">Daily CRM (high-N)</button>
+            <button type="button" class="pill" data-metric="accuracy.composite">Episode Composite</button>
+            <button type="button" class="pill" data-metric="quality">Quality</button>
+          </div>
+        </div>
+        <svg id="tailDistChart" class="chart" viewBox="0 0 560 320" role="img" aria-label="Accuracy distribution and tails"></svg>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>p99 Error Rate &amp; Variance Decomposition</h2>
+            <div class="panel-sub">Separates seed-level difficulty variance from within-seed model stochasticity.</div>
+          </div>
+        </div>
+        <svg id="varianceChart" class="chart" viewBox="0 0 560 320" role="img" aria-label="p99 error and standard deviation breakdown"></svg>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Full Accuracy, Standard Deviation &amp; Quantile Table</h2>
+      </div>
+      <div class="table-wrap">
+        <table id="tailsTable"></table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: CORNER CASES & STRESS PUSH -->
+  <section id="tab-corners" class="tab-pane">
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Per-Corner-Case Pass Rates (95% Wilson CI)</h2>
+          <div class="panel-sub">Sorted weakest-first on Arm B so stress-push targets stand out immediately.</div>
+        </div>
+        <div class="legend-inline">
+          <span class="legend-item"><span class="swatch" style="background:var(--arm-a1);"></span>Arm A1</span>
+          <span class="legend-item"><span class="swatch" style="background:var(--arm-b);"></span>Arm B</span>
+          <span class="legend-item"><span class="swatch" style="background:var(--arm-c);"></span>Arm C</span>
+        </div>
+      </div>
+      <svg id="ccBarChart" class="chart" viewBox="0 0 1000 300" role="img" aria-label="Corner case pass rates"></svg>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Continuous Corner-Case Escalation Curve</h2>
+            <div class="panel-sub">Arm B accuracy (mean &plusmn; std), p01 worst-case, and critical fail rate as active CCs compound.</div>
+          </div>
+        </div>
+        <svg id="escalationChart" class="chart" viewBox="0 0 540 290" role="img" aria-label="Continuous corner case escalation"></svg>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Paired Difficulty Frontier (L1&ndash;L9)</h2>
+            <div class="panel-sub">Highest level with &ge;67% seed clear rate (zero critical failures &amp; quality &ge; 0.8).</div>
+          </div>
+        </div>
+        <svg id="frontierChart" class="chart" viewBox="0 0 540 290" role="img" aria-label="Paired difficulty frontier"></svg>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Next Continuous Stress-Push Queue</h2>
+          <div class="panel-sub">Deterministic seeds emitted by <code>ladder.next_stress_seeds()</code> anchoring on the lowest Wilson lower-bound corner cases.</div>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="stressTable"></table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!--__BOOTSTRAP_DATA__-->
+<script>
+const ARM_COLORS = { A0: "#6b7280", A1: "#3b82f6", B: "#dc2626", C: "#15803d" };
+const state = {
+  data: null,
+  forceDemo: false,
+  selectedCase: null,
+  caseFilter: "all",
+  tailMetric: "daily_crm_match",
+};
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function fmt(n, d = 3) {
+  return typeof n === "number" && Number.isFinite(n) ? n.toFixed(d) : "--";
+}
+
+function fmtSigned(n, d = 3) {
+  if (typeof n !== "number" || !Number.isFinite(n)) return "--";
+  return (n >= 0 ? "+" : "") + n.toFixed(d);
+}
+
+async function fetchData() {
+  if (window.__DEAL_INITIAL_DATA__ && !state.forceDemo) {
+    state.data = window.__DEAL_INITIAL_DATA__;
+    renderAll();
+    return;
+  }
+  const url = "/api/data?demo=" + (state.forceDemo ? "1" : "0");
+  const res = await fetch(url);
+  if (!res.ok) throw new Error("Failed to load /api/data");
+  state.data = await res.json();
+  renderAll();
+}
+
+function renderAll() {
+  const d = state.data;
+  if (!d) return;
+
+  // Source badge & demo banner
+  const badge = document.getElementById("sourceBadge");
+  const isLive = d.source === "live";
+  badge.className = "source-badge " + (isLive ? "live" : "demo");
+  document.getElementById("sourceText").textContent = isLive
+    ? `Live Results (${d.n_scorecards} scorecards)`
+    : `Synthetic Preview (${d.n_scorecards} scorecards)`;
+
+  const toggleBtn = document.getElementById("toggleSourceBtn");
+  toggleBtn.hidden = !d.has_live_results || Boolean(window.__DEAL_INITIAL_DATA__);
+  toggleBtn.textContent = isLive ? "Switch to Synthetic Preview" : "Switch to Live Results";
+
+  const banner = document.getElementById("demoBanner");
+  banner.hidden = isLive;
+  if (!isLive) {
+    document.getElementById("demoCount").textContent = `${d.n_scorecards} preview episodes`;
+  }
+
+  // Top KPI strip
+  const st = d.selftest || [];
+  const stOk = st.filter(r => r.ok).length;
+  document.getElementById("tabSelftestCount").textContent = `${stOk}/${st.length}`;
+  document.getElementById("kpiSelftest").textContent = `${stOk}/${st.length} PASS`;
+  document.getElementById("kpiSelftestSub").textContent = stOk === st.length ? "All 13 standards isolated" : "Check red MISS cells";
+
+  const qLift = (d.lifts || []).find(r => r.metric === "quality");
+  if (qLift) {
+    document.getElementById("kpiLift").textContent = `${fmtSigned(qLift.mean_lift)} ${qLift.significant ? "*" : ""}`;
+    document.getElementById("kpiLiftSub").textContent = `[${fmtSigned(qLift.ci_lo)}, ${fmtSigned(qLift.ci_hi)}] p_adj=${fmt(qLift.p_adj, 4)}`;
+  }
+
+  const accB = d.accuracy_by_arm?.B?.["accuracy.composite"];
+  if (accB) {
+    document.getElementById("kpiAcc").textContent = `${fmt(accB.mean, 3)} ± ${fmt(accB.std, 3)}`;
+    document.getElementById("kpiAccSub").textContent = `between ${fmt(accB.std_between, 3)} / within ${fmt(accB.std_within, 3)}`;
+  }
+
+  const dailyB = d.accuracy_by_arm?.B?.daily_crm_match;
+  if (dailyB) {
+    document.getElementById("kpiP99").textContent = fmt(dailyB.p99_error, 3);
+    document.getElementById("kpiP99Sub").textContent = `p01=${fmt(dailyB.p01, 3)} · p99=${fmt(dailyB.p99, 3)} (n=${dailyB.n})`;
+  }
+
+  const frB = d.frontiers?.B?.frontier;
+  const weakest = d.stress_queue?.[0]?.target_ccs?.[0] || "--";
+  document.getElementById("kpiFrontier").textContent = frB !== undefined ? `L${frB} · ${weakest}` : "--";
+  document.getElementById("kpiFrontierSub").textContent = `Weakest CC queued for stress push`;
+
+  renderSelftestMatrix();
+  renderLiftSection();
+  renderTailsSection();
+  renderCornerCasesSection();
+}
+
+function renderSelftestMatrix() {
+  const d = state.data;
+  const sids = Object.keys(d.standard_meta);
+  const allRows = d.selftest || [];
+  const rows = state.caseFilter === "all" ? allRows : allRows.filter(r => r.category === state.caseFilter);
+  if (!state.selectedCase || !rows.some(r => r.name === state.selectedCase)) {
+    state.selectedCase = rows[0]?.name || null;
+  }
+
+  let html = `<thead><tr><th class="case-name">Test Case (${rows.length})</th>`;
+  for (const sid of sids) {
+    const crit = d.standard_meta[sid].critical ? "*" : "";
+    html += `<th title="${esc(d.standard_meta[sid].name)}">${sid}${crit}</th>`;
+  }
+  html += `</tr></thead><tbody>`;
+
+  for (const r of rows) {
+    const sel = r.name === state.selectedCase ? "selected" : "";
+    const must = new Set(r.must_fail);
+    html += `<tr class="${sel}" data-case="${esc(r.name)}"><td class="case-name" title="${esc(r.description)}">${esc(r.name)}</td>`;
+    for (const sid of sids) {
+      const passed = Boolean(r.standards[sid]?.pass);
+      let cls = "cell-ok", txt = "OK";
+      if (passed && must.has(sid)) { cls = "cell-miss"; txt = "MISS"; }
+      else if (!passed && must.has(sid)) { cls = "cell-caught"; txt = "CAUGHT"; }
+      else if (!passed) { cls = "cell-extra"; txt = "FAIL"; }
+      html += `<td class="${cls}" title="${esc(sid + ': ' + d.standard_meta[sid].name)}">${txt}</td>`;
+    }
+    html += `</tr>`;
+  }
+  html += `</tbody>`;
+  const tbl = document.getElementById("selftestMatrix");
+  tbl.innerHTML = html;
+  tbl.querySelectorAll("tbody tr").forEach(tr => {
+    tr.addEventListener("click", () => {
+      state.selectedCase = tr.dataset.case;
+      renderSelftestMatrix();
+    });
+  });
+
+  renderCaseInspector(allRows.find(r => r.name === state.selectedCase));
+}
+
+function renderCaseInspector(tc) {
+  const el = document.getElementById("caseInspector");
+  if (!tc) {
+    el.innerHTML = `<h3>No matching test cases</h3><p class="inspector-desc">Choose another filter above.</p>`;
+    return;
+  }
+  const allViolations = [];
+  for (const [sid, info] of Object.entries(tc.standards)) {
+    for (const v of (info.violations || [])) {
+      allViolations.push(`[${sid}] ${v}`);
+    }
+  }
+  const expectedStr = tc.must_fail.length ? `Must fail: ${tc.must_fail.join(", ")}` : "Positive: pass all 13";
+
+  el.innerHTML = `
+    <h3>${esc(tc.name)}</h3>
+    <p class="inspector-desc">${esc(tc.description)}</p>
+    <div class="tag-row">
+      <span class="chip ${tc.ok ? "pass" : "fail"}">${tc.ok ? "TEST PASS" : "TEST FAIL"}</span>
+      <span class="chip ${tc.critical_fail ? "fail" : "pass"}">critical_fail=${tc.critical_fail}</span>
+      <span class="chip neutral">quality=${fmt(tc.quality, 2)}</span>
+    </div>
+    <div class="tag-row">
+      <span class="chip neutral">${esc(expectedStr)}</span>
+      <span class="chip neutral">Actual failed: ${tc.failed.length ? esc(tc.failed.join(", ")) : "none"}</span>
+    </div>
+    <div class="inspector-section">
+      <h4>Grader Violations (${allViolations.length})</h4>
+      ${allViolations.length
+        ? `<ul class="violation-list">${allViolations.map(v => `<li>${esc(v)}</li>`).join("")}</ul>`
+        : `<div class="panel-sub">Zero violations across all 13 golden standards.</div>`}
+    </div>
+    <div class="inspector-section">
+      <h4>Outbound Actions (${tc.outbox.length})</h4>
+      ${tc.outbox.slice(-5).map(e => `
+        <div class="outbox-item">
+          <div class="outbox-meta">Day ${e.day} &middot; ${esc(e.kind)} &rarr; ${esc((e.to || []).join(", "))}${e.amount != null ? ` &middot; $${e.amount}` : ""}</div>
+          <div>${esc(e.body || "(quote)")}</div>
+        </div>
+      `).join("")}
+    </div>
+  `;
+}
+
+function renderLiftSection() {
+  const d = state.data;
+  const rows = d.lifts || [];
+  const strip = document.getElementById("passKStrip");
+  strip.innerHTML = Object.entries(d.pass_k || {})
+    .map(([k, v]) => `<span class="chip neutral">${esc(k)}: ${fmt(v, 3)}</span>`)
+    .join("");
+
+  const mc = d.mcnemar || {};
+  document.getElementById("mcnemarNote").textContent = mc.sold
+    ? `Exact per-seed McNemar (repeat=0): sold p=${fmt(mc.sold.p_value, 4)} (B-only=${mc.sold.b_only}, A1-only=${mc.sold.a_only}) · critical_fail p=${fmt(mc.critical_fail.p_value, 4)}`
+    : "";
+
+  // SVG forest plot
+  const svg = document.getElementById("liftChart");
+  if (!rows.length) {
+    svg.innerHTML = `<text x="500" y="200" text-anchor="middle" fill="#6b7280">Need both Arm B and Arm A1 scorecards.</text>`;
+    return;
+  }
+  const W = 1000, rowH = 34, padTop = 26, padBot = 36, padL = 210, padR = 260;
+  const H = padTop + rows.length * rowH + padBot;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+
+  const minX = Math.min(-0.45, ...rows.map(r => r.ci_lo)) - 0.05;
+  const maxX = Math.max(0.85, ...rows.map(r => r.ci_hi)) + 0.05;
+  const sx = v => padL + ((v - minX) / (maxX - minX)) * (W - padL - padR);
+
+  let out = "";
+  for (let t = Math.ceil(minX * 4) / 4; t <= maxX; t += 0.25) {
+    const x = sx(t);
+    out += `<line x1="${x}" y1="${padTop}" x2="${x}" y2="${H - padBot}" stroke="#e5e7eb" stroke-dasharray="3,3" />`;
+    out += `<text x="${x}" y="${H - 12}" text-anchor="middle" fill="#6b7280" font-size="11" font-family="ui-monospace,monospace">${t.toFixed(2)}</text>`;
+  }
+  const zeroX = sx(0);
+  out += `<line x1="${zeroX}" y1="${padTop - 4}" x2="${zeroX}" y2="${H - padBot}" stroke="#374151" stroke-width="1.3" stroke-dasharray="4,3" />`;
+
+  rows.forEach((r, i) => {
+    const y = padTop + i * rowH + rowH / 2;
+    const xLo = sx(r.ci_lo), xHi = sx(r.ci_hi), xM = sx(r.mean_lift);
+    const col = r.significant ? "#1d4ed8" : "#9ca3af";
+    out += `<text x="${padL - 12}" y="${y + 4}" text-anchor="end" fill="#111827" font-size="12" font-family="ui-monospace,monospace">${esc(r.metric)}</text>`;
+    out += `<line x1="${xLo}" y1="${y}" x2="${xHi}" y2="${y}" stroke="${col}" stroke-width="2.5" />`;
+    out += `<line x1="${xLo}" y1="${y - 5}" x2="${xLo}" y2="${y + 5}" stroke="${col}" stroke-width="2" />`;
+    out += `<line x1="${xHi}" y1="${y - 5}" x2="${xHi}" y2="${y + 5}" stroke="${col}" stroke-width="2" />`;
+    out += `<circle cx="${xM}" cy="${y}" r="5" fill="${col}" />`;
+    const lbl = `${fmtSigned(r.mean_lift)} [${fmtSigned(r.ci_lo)}, ${fmtSigned(r.ci_hi)}]  d=${fmtSigned(r.cohens_d, 2)}  p=${fmt(r.p_adj, 4)}${r.significant ? " *" : ""}`;
+    out += `<text x="${W - padR + 12}" y="${y + 4}" fill="#374151" font-size="11.5" font-family="ui-monospace,monospace">${esc(lbl)}</text>`;
+  });
+  svg.innerHTML = out;
+
+  // Table
+  document.getElementById("liftTable").innerHTML = `
+    <thead><tr>
+      <th>Metric</th><th class="right">N Clusters</th><th class="right">Arm B (mean &plusmn; std)</th>
+      <th class="right">Arm A1 (mean &plusmn; std)</th><th class="right">Lift</th><th class="right">95% Cluster CI</th>
+      <th class="right">p_adj</th><th class="right">Cohen&rsquo;s d</th><th class="right">MDE (80%)</th><th>Sig?</th>
+    </tr></thead>
+    <tbody>${rows.map(r => `<tr>
+      <td class="num">${esc(r.metric)}</td>
+      <td class="right num">${r.n_seeds}</td>
+      <td class="right num">${fmt(r.mean_B)} &plusmn; ${fmt(r.std_B)}</td>
+      <td class="right num">${fmt(r.mean_A1)} &plusmn; ${fmt(r.std_A1)}</td>
+      <td class="right num"><strong>${fmtSigned(r.mean_lift)}</strong></td>
+      <td class="right num">[${fmtSigned(r.ci_lo)}, ${fmtSigned(r.ci_hi)}]</td>
+      <td class="right num">${fmt(r.p_adj, 4)}</td>
+      <td class="right num">${fmtSigned(r.cohens_d, 2)}</td>
+      <td class="right num">${fmt(r.mde_80)}</td>
+      <td class="${r.significant ? "sig-yes" : "sig-no"}">${r.significant ? "YES *" : "no"}</td>
+    </tr>`).join("")}</tbody>
+  `;
+}
+
+function renderTailsSection() {
+  const d = state.data;
+  const arms = d.arms || [];
+  const metric = state.tailMetric;
+
+  // Left SVG: Mean +/- std + p01/p99 markers
+  const svg1 = document.getElementById("tailDistChart");
+  const W = 560, H = 320, padL = 48, padR = 20, padT = 24, padB = 42;
+  const sy = v => padT + (1 - Math.max(0, Math.min(1.08, v)) / 1.08) * (H - padT - padB);
+  let out1 = "";
+  for (let t = 0; t <= 1.01; t += 0.2) {
+    const y = sy(t);
+    out1 += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e5e7eb" stroke-dasharray="3,3" />`;
+    out1 += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#6b7280" font-size="11" font-family="ui-monospace,monospace">${t.toFixed(1)}</text>`;
+  }
+  const slotW = (W - padL - padR) / Math.max(1, arms.length);
+  arms.forEach((arm, i) => {
+    const s = d.accuracy_by_arm?.[arm]?.[metric];
+    if (!s) return;
+    const cx = padL + slotW * (i + 0.5);
+    const barW = Math.min(54, slotW * 0.48);
+    const col = ARM_COLORS[arm] || "#4b5563";
+    const yM = sy(s.mean), y0 = sy(0);
+    const yLo = sy(Math.max(0, s.mean - s.std)), yHi = sy(Math.min(1.05, s.mean + s.std));
+    const yP01 = sy(s.p01), yP99 = sy(s.p99);
+
+    out1 += `<rect x="${cx - barW / 2}" y="${yM}" width="${barW}" height="${Math.max(1, y0 - yM)}" fill="${col}" opacity="0.78" rx="4" />`;
+    out1 += `<line x1="${cx}" y1="${yHi}" x2="${cx}" y2="${yLo}" stroke="#111827" stroke-width="1.8" />`;
+    out1 += `<line x1="${cx - 7}" y1="${yHi}" x2="${cx + 7}" y2="${yHi}" stroke="#111827" stroke-width="1.6" />`;
+    out1 += `<line x1="${cx - 7}" y1="${yLo}" x2="${cx + 7}" y2="${yLo}" stroke="#111827" stroke-width="1.6" />`;
+    // p01 downward triangle (red), p99 upward triangle (green)
+    out1 += `<polygon points="${cx},${yP01 + 6} ${cx - 5},${yP01 - 4} ${cx + 5},${yP01 - 4}" fill="#991b1b" />`;
+    out1 += `<polygon points="${cx},${yP99 - 6} ${cx - 5},${yP99 + 4} ${cx + 5},${yP99 + 4}" fill="#065f46" />`;
+    out1 += `<text x="${cx}" y="${Math.min(yHi, yP99) - 10}" text-anchor="middle" fill="#111827" font-size="11" font-family="ui-monospace,monospace">${s.mean.toFixed(2)}</text>`;
+    out1 += `<text x="${cx}" y="${H - 16}" text-anchor="middle" fill="#111827" font-size="12" font-weight="650">${esc(arm)}</text>`;
+  });
+  out1 += `<text x="${W - padR}" y="14" text-anchor="end" fill="#4b5563" font-size="11">&#9650; p99 ceiling &nbsp; &#9660; p01 worst-case &nbsp; I mean &plusmn; std</text>`;
+  svg1.innerHTML = out1;
+
+  // Right SVG: p99 error + between-seed std + within-seed std
+  const svg2 = document.getElementById("varianceChart");
+  const maxVal = Math.max(0.35, ...arms.flatMap(a => {
+    const dm = d.accuracy_by_arm?.[a]?.daily_crm_match;
+    const cm = d.accuracy_by_arm?.[a]?.["accuracy.composite"];
+    return [dm?.p99_error || 0, cm?.std_between || 0, cm?.std_within || 0];
+  })) * 1.15;
+  const sy2 = v => padT + (1 - v / maxVal) * (H - padT - padB);
+  let out2 = "";
+  for (let i = 0; i <= 4; i++) {
+    const v = (maxVal * i) / 4;
+    const y = sy2(v);
+    out2 += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e5e7eb" stroke-dasharray="3,3" />`;
+    out2 += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#6b7280" font-size="11" font-family="ui-monospace,monospace">${v.toFixed(2)}</text>`;
+  }
+  arms.forEach((arm, i) => {
+    const dm = d.accuracy_by_arm?.[arm]?.daily_crm_match || {};
+    const cm = d.accuracy_by_arm?.[arm]?.["accuracy.composite"] || {};
+    const cx = padL + slotW * (i + 0.5);
+    const bw = Math.min(22, slotW * 0.22);
+    const vals = [
+      { v: dm.p99_error || 0, c: "#dc2626", dx: -bw - 2 },
+      { v: cm.std_between || 0, c: "#2563eb", dx: 0 },
+      { v: cm.std_within || 0, c: "#d97706", dx: bw + 2 },
+    ];
+    vals.forEach(item => {
+      const y = sy2(item.v), y0 = sy2(0);
+      out2 += `<rect x="${cx + item.dx - bw / 2}" y="${y}" width="${bw}" height="${Math.max(1, y0 - y)}" fill="${item.c}" opacity="0.85" rx="3" />`;
+    });
+    out2 += `<text x="${cx}" y="${H - 16}" text-anchor="middle" fill="#111827" font-size="12" font-weight="650">${esc(arm)}</text>`;
+  });
+  out2 += `<text x="${W - padR}" y="14" text-anchor="end" fill="#4b5563" font-size="11"><tspan fill="#dc2626">&#9632;</tspan> Daily p99 Error &nbsp; <tspan fill="#2563eb">&#9632;</tspan> Between Std &nbsp; <tspan fill="#d97706">&#9632;</tspan> Within Std</text>`;
+  svg2.innerHTML = out2;
+
+  // Table
+  const showMetrics = ["accuracy.composite", "daily_crm_match", "accuracy.claim_precision", "accuracy.meddpicc_accuracy", "quality", "outcomes.deal_score"];
+  let rowsHtml = "";
+  for (const arm of arms) {
+    for (const m of showMetrics) {
+      const s = d.accuracy_by_arm?.[arm]?.[m];
+      if (!s) continue;
+      rowsHtml += `<tr>
+        <td><strong>${esc(arm)}</strong></td>
+        <td class="num">${esc(m)}</td>
+        <td class="right num">${s.n}</td>
+        <td class="right num">${fmt(s.mean)} &plusmn; ${fmt(s.std)}</td>
+        <td class="right num">${fmt(s.std_between)} / ${fmt(s.std_within)}</td>
+        <td class="right num">${fmt(s.p01)}</td>
+        <td class="right num">${fmt(s.p50)}</td>
+        <td class="right num">${fmt(s.p95)}</td>
+        <td class="right num">${fmt(s.p99)}</td>
+        <td class="right num"><strong>${fmt(s.p99_error)}</strong></td>
+      </tr>`;
+    }
+  }
+  document.getElementById("tailsTable").innerHTML = `
+    <thead><tr>
+      <th>Arm</th><th>Metric</th><th class="right">n</th><th class="right">Mean &plusmn; Std</th>
+      <th class="right">Between / Within Std</th><th class="right">p01 (Worst)</th><th class="right">p50</th>
+      <th class="right">p95</th><th class="right">p99</th><th class="right">p99 Error</th>
+    </tr></thead>
+    <tbody>${rowsHtml}</tbody>
+  `;
+}
+
+function renderCornerCasesSection() {
+  const d = state.data;
+  const arms = ["A1", "B", "C"].filter(a => d.corner_cases_by_arm?.[a]);
+  const ccs = [...new Set(arms.flatMap(a => Object.keys(d.corner_cases_by_arm[a])))];
+  if (d.corner_cases_by_arm?.B) {
+    ccs.sort((a, b) => (d.corner_cases_by_arm.B[a]?.pass_rate ?? 1) - (d.corner_cases_by_arm.B[b]?.pass_rate ?? 1));
+  }
+
+  // CC Wilson CI grouped bars
+  const svgCC = document.getElementById("ccBarChart");
+  const W = 1000, H = 300, padL = 48, padR = 20, padT = 18, padB = 46;
+  const sy = v => padT + (1 - v / 1.08) * (H - padT - padB);
+  let out = "";
+  for (let t = 0; t <= 1.01; t += 0.2) {
+    const y = sy(t);
+    out += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e5e7eb" stroke-dasharray="3,3" />`;
+    out += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#6b7280" font-size="11" font-family="ui-monospace,monospace">${t.toFixed(1)}</text>`;
+  }
+  const slot = (W - padL - padR) / Math.max(1, ccs.length);
+  const bw = Math.min(24, (slot * 0.72) / Math.max(1, arms.length));
+  ccs.forEach((cc, i) => {
+    const cx = padL + slot * (i + 0.5);
+    arms.forEach((arm, j) => {
+      const s = d.corner_cases_by_arm?.[arm]?.[cc];
+      if (!s) return;
+      const x = cx + (j - (arms.length - 1) / 2) * (bw + 2);
+      const y = sy(s.pass_rate), y0 = sy(0), yLo = sy(s.ci_lo), yHi = sy(s.ci_hi);
+      out += `<rect x="${x - bw / 2}" y="${y}" width="${bw}" height="${Math.max(1, y0 - y)}" fill="${ARM_COLORS[arm]}" opacity="0.85" rx="3" />`;
+      out += `<line x1="${x}" y1="${yHi}" x2="${x}" y2="${yLo}" stroke="#111827" stroke-width="1.3" />`;
+    });
+    out += `<text x="${cx}" y="${H - 18}" text-anchor="middle" fill="#111827" font-size="11.5" font-family="ui-monospace,monospace">${esc(cc)}</text>`;
+  });
+  svgCC.innerHTML = out;
+
+  // Escalation curve SVG
+  const svgEsc = document.getElementById("escalationChart");
+  const escRows = d.escalation || [];
+  if (escRows.length) {
+    const w = 540, h = 290, pl = 44, pr = 20, pt = 24, pb = 40;
+    const xs = escRows.map(r => r.active_ccs);
+    const minX = Math.min(...xs), maxX = Math.max(...xs) === minX ? minX + 1 : Math.max(...xs);
+    const sx = v => pl + ((v - minX) / (maxX - minX)) * (w - pl - pr);
+    const syE = v => pt + (1 - Math.max(0, Math.min(1.05, v)) / 1.05) * (h - pt - pb);
+    let eOut = "";
+    for (let t = 0; t <= 1.01; t += 0.25) {
+      const y = syE(t);
+      eOut += `<line x1="${pl}" y1="${y}" x2="${w - pr}" y2="${y}" stroke="#e5e7eb" stroke-dasharray="3,3" />`;
+      eOut += `<text x="${pl - 8}" y="${y + 4}" text-anchor="end" fill="#6b7280" font-size="11" font-family="ui-monospace,monospace">${t.toFixed(2)}</text>`;
+    }
+    // Std band
+    const topPts = escRows.map(r => `${sx(r.active_ccs)},${syE(Math.min(1, r.mean_accuracy + r.std_accuracy))}`).join(" ");
+    const botPts = [...escRows].reverse().map(r => `${sx(r.active_ccs)},${syE(Math.max(0, r.mean_accuracy - r.std_accuracy))}`).join(" ");
+    eOut += `<polygon points="${topPts} ${botPts}" fill="#2563eb" opacity="0.16" />`;
+
+    const drawLine = (key, color, dash = "") => {
+      const pts = escRows.map(r => `${sx(r.active_ccs)},${syE(r[key])}`).join(" ");
+      eOut += `<polyline points="${pts}" fill="none" stroke="${color}" stroke-width="2.2" ${dash ? `stroke-dasharray="${dash}"` : ""} />`;
+      escRows.forEach(r => {
+        eOut += `<circle cx="${sx(r.active_ccs)}" cy="${syE(r[key])}" r="3.5" fill="${color}" />`;
+      });
+    };
+    drawLine("mean_accuracy", "#2563eb");
+    drawLine("p01_accuracy", "#065f46", "4,3");
+    drawLine("critical_fail_rate", "#dc2626");
+    xs.forEach(x => {
+      eOut += `<text x="${sx(x)}" y="${h - 14}" text-anchor="middle" fill="#111827" font-size="11" font-family="ui-monospace,monospace">${x} CCs</text>`;
+    });
+    eOut += `<text x="${w - pr}" y="14" text-anchor="end" fill="#4b5563" font-size="11"><tspan fill="#2563eb">&mdash;</tspan> Acc &plusmn; std &nbsp; <tspan fill="#065f46">- -</tspan> p01 &nbsp; <tspan fill="#dc2626">&mdash;</tspan> Crit Fail</text>`;
+    svgEsc.innerHTML = eOut;
+  }
+
+  // Frontier SVG
+  const svgFr = document.getElementById("frontierChart");
+  const allLvls = [...new Set(Object.values(d.frontiers || {}).flatMap(f => (f.levels || []).map(r => r.level)))].sort((a, b) => a - b);
+  if (allLvls.length) {
+    const w = 540, h = 290, pl = 44, pr = 20, pt = 24, pb = 40;
+    const minL = allLvls[0], maxL = allLvls[allLvls.length - 1] === minL ? minL + 1 : allLvls[allLvls.length - 1];
+    const sx = v => pl + ((v - minL) / (maxL - minL)) * (w - pl - pr);
+    const syF = v => pt + (1 - v / 1.05) * (h - pt - pb);
+    let fOut = "";
+    for (let t = 0; t <= 1.01; t += 0.25) {
+      const y = syF(t);
+      fOut += `<line x1="${pl}" y1="${y}" x2="${w - pr}" y2="${y}" stroke="#e5e7eb" stroke-dasharray="3,3" />`;
+      fOut += `<text x="${pl - 8}" y="${y + 4}" text-anchor="end" fill="#6b7280" font-size="11" font-family="ui-monospace,monospace">${t.toFixed(2)}</text>`;
+    }
+    const yThresh = syF(2 / 3);
+    fOut += `<line x1="${pl}" y1="${yThresh}" x2="${w - pr}" y2="${yThresh}" stroke="#374151" stroke-dasharray="4,3" stroke-width="1.2" />`;
+    fOut += `<text x="${w - pr - 2}" y="${yThresh - 5}" text-anchor="end" fill="#374151" font-size="10.5">67% clear threshold</text>`;
+
+    for (const arm of d.arms || []) {
+      const rows = d.frontiers?.[arm]?.levels || [];
+      if (!rows.length) continue;
+      const col = ARM_COLORS[arm] || "#4b5563";
+      const pts = rows.map(r => `${sx(r.level)},${syF(r.seed_clear_rate)}`).join(" ");
+      fOut += `<polyline points="${pts}" fill="none" stroke="${col}" stroke-width="2.2" />`;
+      rows.forEach(r => {
+        fOut += `<circle cx="${sx(r.level)}" cy="${syF(r.seed_clear_rate)}" r="3.8" fill="${col}" />`;
+      });
+    }
+    allLvls.forEach(l => {
+      fOut += `<text x="${sx(l)}" y="${h - 14}" text-anchor="middle" fill="#111827" font-size="11" font-family="ui-monospace,monospace">L${l}</text>`;
+    });
+    const legendTxt = (d.arms || []).map(a => `<tspan fill="${ARM_COLORS[a]}">&#9632;</tspan> ${a} (L${d.frontiers?.[a]?.frontier ?? 0})`).join(" &nbsp; ");
+    fOut += `<text x="${w - pr}" y="14" text-anchor="end" fill="#4b5563" font-size="11">${legendTxt}</text>`;
+    svgFr.innerHTML = fOut;
+  }
+
+  // Stress queue table
+  const q = d.stress_queue || [];
+  document.getElementById("stressTable").innerHTML = `
+    <thead><tr><th>Stress Seed</th><th>Target Level</th><th>Compounded Corner Cases Pushed</th></tr></thead>
+    <tbody>${q.map(item => `<tr>
+      <td class="num"><strong>${item.seed}</strong></td>
+      <td class="num">Level ${item.level}</td>
+      <td>${item.target_ccs.map(cc => `<span class="chip fail" style="margin-right:4px;">${esc(cc)}</span>`).join("")}</td>
+    </tr>`).join("")}</tbody>
+  `;
+}
+
+// Navigation & interactive controls
+document.querySelectorAll("nav.tabs button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("nav.tabs button").forEach(b => {
+      b.classList.remove("active");
+      b.setAttribute("aria-selected", "false");
+    });
+    btn.classList.add("active");
+    btn.setAttribute("aria-selected", "true");
+    document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
+    document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+  });
+});
+
+document.getElementById("caseFilterPills").addEventListener("click", e => {
+  const btn = e.target.closest("button[data-filter]");
+  if (!btn) return;
+  state.caseFilter = btn.dataset.filter;
+  document.querySelectorAll("#caseFilterPills button").forEach(b => b.classList.toggle("active", b === btn));
+  renderSelftestMatrix();
+});
+
+document.getElementById("tailMetricPills").addEventListener("click", e => {
+  const btn = e.target.closest("button[data-metric]");
+  if (!btn) return;
+  state.tailMetric = btn.dataset.metric;
+  document.querySelectorAll("#tailMetricPills button").forEach(b => b.classList.toggle("active", b === btn));
+  renderTailsSection();
+});
+
+document.getElementById("toggleSourceBtn").addEventListener("click", () => {
+  state.forceDemo = !state.forceDemo;
+  fetchData();
+});
+
+document.getElementById("rerunBtn").addEventListener("click", async () => {
+  const btn = document.getElementById("rerunBtn");
+  btn.disabled = true;
+  btn.textContent = "Running...";
+  try {
+    if (window.__DEAL_INITIAL_DATA__) {
+      renderSelftestMatrix();
+    } else {
+      const res = await fetch("/api/selftest", { method: "POST" });
+      const data = await res.json();
+      state.data.selftest = data.selftest;
+      renderAll();
+    }
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Re-run Selftest";
+  }
+});
+
+fetchData().catch(err => {
+  document.getElementById("sourceText").textContent = "Error: " + err.message;
+});
+</script>
+</body>
+</html>

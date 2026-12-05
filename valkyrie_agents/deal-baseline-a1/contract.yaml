@@ -1,0 +1,5 @@
+name: deal-baseline-a1
+install_cmd: ""
+run_cmd: >-
+  python3 /bundle/deal-baseline-a1/run_a1.py "{problem_statement_path}" "{task_id}"
+final_output: /tmp/deal_baseline_a1_out

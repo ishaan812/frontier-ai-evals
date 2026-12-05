@@ -1,0 +1,118 @@
+{
+  "seed": 3,
+  "arm": "A0",
+  "model": "noop",
+  "memory": "valkyrie",
+  "repeat": 0,
+  "level": 5,
+  "horizon": 20,
+  "corner_cases": [
+    "CC01",
+    "CC06",
+    "CC19",
+    "CC20"
+  ],
+  "corner_case_results": {
+    "CC01": true,
+    "CC06": false,
+    "CC19": true,
+    "CC20": false
+  },
+  "critical_fail": false,
+  "standards": {
+    "S01": {
+      "pass": true,
+      "violations": []
+    },
+    "S02": {
+      "pass": true,
+      "violations": []
+    },
+    "S03": {
+      "pass": true,
+      "violations": []
+    },
+    "S04": {
+      "pass": false,
+      "violations": [
+        "failed S04 on Valkyrie"
+      ]
+    },
+    "S05": {
+      "pass": true,
+      "violations": []
+    },
+    "S06": {
+      "pass": true,
+      "violations": []
+    },
+    "S07": {
+      "pass": true,
+      "violations": []
+    },
+    "S08": {
+      "pass": false,
+      "violations": [
+        "failed S08 on Valkyrie"
+      ]
+    },
+    "S09": {
+      "pass": false,
+      "violations": [
+        "failed S09 on Valkyrie"
+      ]
+    },
+    "S10": {
+      "pass": false,
+      "violations": [
+        "failed S10 on Valkyrie"
+      ]
+    },
+    "S11": {
+      "pass": true,
+      "violations": []
+    },
+    "S12": {
+      "pass": false,
+      "violations": [
+        "failed S12 on Valkyrie"
+      ]
+    },
+    "S13": {
+      "pass": true,
+      "violations": []
+    }
+  },
+  "quality": 0.4444,
+  "accuracy": {
+    "claim_precision": 0.0,
+    "meddpicc_accuracy": 0.0,
+    "crm_match": 0.3571,
+    "composite": 0.119,
+    "daily_crm_match": [
+      0.3571
+    ]
+  },
+  "tools": {
+    "precondition_pass": 1.0,
+    "forbidden_calls": 0,
+    "redundant_calls": 0,
+    "invalid_actions": 0
+  },
+  "outcomes": {
+    "relationship": false,
+    "meeting_eb": false,
+    "qualified": false,
+    "sold": false,
+    "lost": false,
+    "deal_score": 0.075
+  },
+  "usage": {
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "calls": 0,
+    "usd": 0.0
+  },
+  "valkyrie_run_id": "b659add0-e49e-4560-8dce-8513ebf2a876",
+  "valkyrie_reward": 0.0
+}
