@@ -85,7 +85,8 @@ def parse_seeds(spec: str) -> list[int]:
 
 
 def out_path(arm: str, model: str, memory: str, seed: int, rep: int) -> Path:
-    return RESULTS / arm / model / memory / f"s{seed}-r{rep}.json"
+    # OpenRouter slugs contain "/" ("qwen/qwen3-235b-a22b"); keep one folder per model.
+    return RESULTS / arm / model.replace("/", "__") / memory / f"s{seed}-r{rep}.json"
 
 
 def run_one(arm: str, seed: int, rep: int, args) -> dict:
@@ -102,7 +103,7 @@ def run_one(arm: str, seed: int, rep: int, args) -> dict:
     card.update({"seed": seed, "arm": arm, "model": model, "memory": memory, "repeat": rep,
                  "level": args.level, "horizon": args.horizon})
     card.setdefault("usage", {}).update({k: v for k, v in log.agent_usage.items()})
-    card["usage"]["usd"] = card["usage"].get("usd") or est_usd(model, card["usage"])
+    card["usage"]["usd"] = round(card["usage"].get("usd") or est_usd(model, card["usage"]), 4)
     card["meta"] = {"sim": SIM_SOURCE, "grader": GRADE_SOURCE, "seconds": round(time.time() - t0, 2),
                     "steps": len(log.steps), "invalid_actions": log.invalid_actions,
                     "triggered_corner_cases": list(log.triggered_corner_cases),

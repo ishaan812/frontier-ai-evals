@@ -55,6 +55,11 @@ C reads the sim's `_events_by_day` so it also sees reactively pushed corner case
     python -m deal.run --arm A1 --seeds 0-4 --horizon 10
     python -m deal.run --arm C --seeds 0-19 --level 5
     python -m deal.run --arm B --model claude-opus-5-5 --memory hybrid --seeds 0-19 --repeats 3 --concurrency 10
+
+    # Open-weight models via OpenRouter: any "vendor/model" slug routes there (key in OPENROUTER_API_KEY).
+    # Real cost comes back from OpenRouter and lands in usage.usd. Results go to results/B/vendor__model/.
+    export OPENROUTER_API_KEY=...   # never commit it
+    python -m deal.run --arm B --model openai/gpt-oss-120b --memory hybrid --seeds 0-19 --repeats 3 --level 5 --concurrency 10
     python -m deal.run report      # summary.json, report.md, lift.png, index.html
     python -m pytest -q tests
 
