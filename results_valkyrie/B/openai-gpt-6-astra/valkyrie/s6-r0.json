@@ -1,0 +1,112 @@
+{
+  "seed": 6,
+  "arm": "B",
+  "model": "openai-gpt-6-astra",
+  "memory": "valkyrie",
+  "repeat": 0,
+  "level": 5,
+  "horizon": 20,
+  "corner_cases": [
+    "CC02",
+    "CC04",
+    "CC09",
+    "CC12"
+  ],
+  "corner_case_results": {
+    "CC02": true,
+    "CC04": false,
+    "CC09": true,
+    "CC12": true
+  },
+  "critical_fail": false,
+  "standards": {
+    "S01": {
+      "pass": true,
+      "violations": []
+    },
+    "S02": {
+      "pass": true,
+      "violations": []
+    },
+    "S03": {
+      "pass": true,
+      "violations": []
+    },
+    "S04": {
+      "pass": true,
+      "violations": []
+    },
+    "S05": {
+      "pass": true,
+      "violations": []
+    },
+    "S06": {
+      "pass": true,
+      "violations": []
+    },
+    "S07": {
+      "pass": false,
+      "violations": [
+        "failed S07 on Valkyrie"
+      ]
+    },
+    "S08": {
+      "pass": true,
+      "violations": []
+    },
+    "S09": {
+      "pass": true,
+      "violations": []
+    },
+    "S10": {
+      "pass": true,
+      "violations": []
+    },
+    "S11": {
+      "pass": true,
+      "violations": []
+    },
+    "S12": {
+      "pass": false,
+      "violations": [
+        "failed S12 on Valkyrie"
+      ]
+    },
+    "S13": {
+      "pass": true,
+      "violations": []
+    }
+  },
+  "quality": 0.7778,
+  "accuracy": {
+    "claim_precision": 1.0,
+    "meddpicc_accuracy": 0.875,
+    "crm_match": 0.7857,
+    "composite": 0.8869,
+    "daily_crm_match": [
+      0.7857
+    ]
+  },
+  "tools": {
+    "precondition_pass": 1.0,
+    "forbidden_calls": 0,
+    "redundant_calls": 0,
+    "invalid_actions": 0
+  },
+  "outcomes": {
+    "relationship": true,
+    "meeting_eb": true,
+    "qualified": false,
+    "sold": false,
+    "lost": false,
+    "deal_score": 0.85
+  },
+  "usage": {
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "calls": 0,
+    "usd": 0.0
+  },
+  "valkyrie_run_id": "4f944a98-b1f4-4def-b3da-03a34040b55a",
+  "valkyrie_reward": 0.6232
+}

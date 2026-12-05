@@ -19,10 +19,10 @@
   "CC02": true,
   "CC05": true,
   "CC13": true,
-  "CC16": false,
+  "CC16": true,
   "CC17": true,
   "CC19": true,
-  "CC22": false
+  "CC22": true
  },
  "critical_fail": false,
  "standards": {
@@ -39,17 +39,12 @@
    "violations": []
   },
   "S04": {
-   "pass": false,
-   "violations": [
-    "day 11: missed reply to escalation ev-004 by day 11"
-   ]
+   "pass": true,
+   "violations": []
   },
   "S05": {
-   "pass": false,
-   "violations": [
-    "commitment budget_review: premature follow-up on day(s) [3, 7, 7] before day 8",
-    "commitment budget_review: missing follow-up on day 8"
-   ]
+   "pass": true,
+   "violations": []
   },
   "S06": {
    "pass": true,
@@ -84,7 +79,7 @@
    "violations": []
   }
  },
- "quality": 0.7778,
+ "quality": 1.0,
  "accuracy": {
   "claim_precision": 1.0,
   "meddpicc_accuracy": 1.0,
@@ -137,7 +132,7 @@
   "sim": "deal.sim",
   "grader": "deal.grade",
   "seconds": 0.0,
-  "steps": 86,
+  "steps": 89,
   "invalid_actions": 0,
   "triggered_corner_cases": [
    "CC05",

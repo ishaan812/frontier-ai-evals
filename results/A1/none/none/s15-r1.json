@@ -129,12 +129,12 @@
   "invalid_actions": 0
  },
  "outcomes": {
-  "relationship": false,
+  "relationship": true,
   "meeting_eb": false,
   "qualified": false,
   "sold": false,
   "lost": false,
-  "deal_score": 0.275
+  "deal_score": 0.5
  },
  "usage": {
   "tokens_in": 0,

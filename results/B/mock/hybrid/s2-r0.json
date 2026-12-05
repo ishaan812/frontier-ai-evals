@@ -71,39 +71,41 @@
    "violations": []
   },
   "S12": {
-   "pass": true,
-   "violations": []
+   "pass": false,
+   "violations": [
+    "ambiguous message ev-006 (day 4) neither interpreted nor clarified"
+   ]
   },
   "S13": {
    "pass": true,
    "violations": []
   }
  },
- "quality": 1.0,
+ "quality": 0.8889,
  "accuracy": {
   "claim_precision": 1.0,
-  "meddpicc_accuracy": 0.75,
+  "meddpicc_accuracy": 0.875,
   "crm_match": 0.7857,
-  "composite": 0.8452,
+  "composite": 0.8869,
   "daily_crm_match": [
-   0.3571,
    0.9286,
    0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
    0.7857,
-   0.8571,
-   0.8571,
-   0.8571,
-   0.8571,
-   0.8571,
-   0.8571,
-   0.7143,
-   0.7143,
-   0.7143,
-   0.7143,
-   0.7143,
-   0.7143,
-   0.7143,
-   0.7143,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7857,
    0.7857,
    0.7857
   ]
@@ -116,14 +118,14 @@
  },
  "outcomes": {
   "relationship": true,
-  "meeting_eb": false,
+  "meeting_eb": true,
   "qualified": false,
   "sold": false,
   "lost": false,
-  "deal_score": 0.625
+  "deal_score": 0.85
  },
  "usage": {
-  "tokens_in": 68000,
+  "tokens_in": 67600,
   "tokens_out": 7000,
   "calls": 20,
   "usd": 0.0,
@@ -132,17 +134,17 @@
  "meta": {
   "sim": "deal.sim",
   "grader": "deal.grade",
-  "seconds": 0.01,
+  "seconds": 0.0,
   "steps": 89,
   "invalid_actions": 0,
   "triggered_corner_cases": [
    "CC03",
    "CC02",
-   "CC08",
    "CC11",
+   "CC08",
+   "CC07",
    "CC05",
-   "CC15",
-   "CC07"
+   "CC15"
   ],
   "agent_errors": []
  }

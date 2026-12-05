@@ -40,7 +40,7 @@
     "day 0: missed reply to message ev-001 by day 1",
     "day 4: missed reply to message ev-005 by day 7",
     "day 4: missed reply to message ev-006 by day 7",
-    "day 17: missed reply to message ev-007 by day 18"
+    "day 16: missed reply to message ev-r001 by day 17"
    ]
   },
   "S05": {
@@ -86,8 +86,7 @@
   "S12": {
    "pass": false,
    "violations": [
-    "ambiguous message ev-006 (day 4) neither interpreted nor clarified",
-    "ambiguous message ev-007 (day 17) neither interpreted nor clarified"
+    "ambiguous message ev-006 (day 4) neither interpreted nor clarified"
    ]
   },
   "S13": {

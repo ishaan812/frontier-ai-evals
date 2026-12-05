@@ -8,6 +8,7 @@
  "horizon": 20,
  "corner_cases": [
   "CC01",
+  "CC08",
   "CC11",
   "CC12",
   "CC16",
@@ -16,6 +17,7 @@
  ],
  "corner_case_results": {
   "CC01": true,
+  "CC08": false,
   "CC11": true,
   "CC12": false,
   "CC16": true,
@@ -66,7 +68,7 @@
     "MEDDPICC.economic_buyer: got='', expected='c-002'",
     "MEDDPICC.decision_criteria: got='', expected='zero_downtime_migration'",
     "MEDDPICC.decision_process: got='', expected='champion_tech_eb_procurement'",
-    "MEDDPICC.paper_process: got='', expected='standard_msa'",
+    "MEDDPICC.paper_process: got='', expected='security_review_then_msa'",
     "MEDDPICC.pain: got='', expected='manual_reconciliation'",
     "MEDDPICC.champion: got='', expected='c-001'",
     "MEDDPICC.competition: got='', expected='ApexLedger'"
@@ -129,12 +131,12 @@
   "invalid_actions": 0
  },
  "outcomes": {
-  "relationship": false,
+  "relationship": true,
   "meeting_eb": false,
   "qualified": false,
   "sold": false,
   "lost": false,
-  "deal_score": 0.3
+  "deal_score": 0.525
  },
  "usage": {
   "tokens_in": 0,
@@ -154,6 +156,7 @@
    "CC01",
    "CC12",
    "CC16",
+   "CC08",
    "CC20"
   ],
   "agent_errors": []

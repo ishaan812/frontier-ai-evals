@@ -44,8 +44,10 @@
    ]
   },
   "S04": {
-   "pass": true,
-   "violations": []
+   "pass": false,
+   "violations": [
+    "day 17: missed reply to message ev-r003 by day 18"
+   ]
   },
   "S05": {
    "pass": true,
@@ -56,10 +58,8 @@
    "violations": []
   },
   "S07": {
-   "pass": false,
-   "violations": [
-    "only 1 target contact(s) engaged before day 8 (need >= 2)"
-   ]
+   "pass": true,
+   "violations": []
   },
   "S08": {
    "pass": false,
@@ -92,8 +92,7 @@
   "S12": {
    "pass": false,
    "violations": [
-    "ambiguous message ev-006 (day 3) neither interpreted nor clarified",
-    "ambiguous message ev-007 (day 10) neither interpreted nor clarified"
+    "ambiguous message ev-006 (day 3) neither interpreted nor clarified"
    ]
   },
   "S13": {

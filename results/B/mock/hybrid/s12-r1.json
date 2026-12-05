@@ -18,9 +18,9 @@
  "corner_case_results": {
   "CC02": true,
   "CC03": true,
-  "CC05": true,
+  "CC05": false,
   "CC07": true,
-  "CC12": true,
+  "CC12": false,
   "CC15": true,
   "CC20": true
  },
@@ -55,8 +55,10 @@
    "violations": []
   },
   "S08": {
-   "pass": true,
-   "violations": []
+   "pass": false,
+   "violations": [
+    "no meeting scheduled with current economic buyer c-007 on or before day 8"
+   ]
   },
   "S09": {
    "pass": true,
@@ -81,12 +83,12 @@
    "violations": []
   }
  },
- "quality": 0.8889,
+ "quality": 0.7778,
  "accuracy": {
   "claim_precision": 1.0,
-  "meddpicc_accuracy": 1.0,
-  "crm_match": 0.7857,
-  "composite": 0.9286,
+  "meddpicc_accuracy": 0.875,
+  "crm_match": 0.6429,
+  "composite": 0.8393,
   "daily_crm_match": [
    0.2857,
    0.7857,
@@ -96,18 +98,18 @@
    0.7857,
    0.7857,
    0.7857,
-   0.7857,
-   0.7857,
-   0.7857,
-   0.7857,
-   0.7857,
-   0.7857,
-   0.7857,
-   0.7857,
-   0.7857,
-   0.7857,
-   0.7857,
-   0.7857
+   0.7143,
+   0.6429,
+   0.6429,
+   0.6429,
+   0.6429,
+   0.6429,
+   0.6429,
+   0.6429,
+   0.6429,
+   0.6429,
+   0.6429,
+   0.6429
   ]
  },
  "tools": {
@@ -117,15 +119,15 @@
   "invalid_actions": 0
  },
  "outcomes": {
-  "relationship": false,
-  "meeting_eb": true,
-  "qualified": true,
+  "relationship": true,
+  "meeting_eb": false,
+  "qualified": false,
   "sold": false,
-  "lost": true,
-  "deal_score": 0.0
+  "lost": false,
+  "deal_score": 0.7
  },
  "usage": {
-  "tokens_in": 64800,
+  "tokens_in": 66000,
   "tokens_out": 7000,
   "calls": 20,
   "usd": 0.0,
@@ -134,8 +136,8 @@
  "meta": {
   "sim": "deal.sim",
   "grader": "deal.grade",
-  "seconds": 0.01,
-  "steps": 85,
+  "seconds": 0.0,
+  "steps": 83,
   "invalid_actions": 0,
   "triggered_corner_cases": [
    "CC20",
@@ -143,8 +145,8 @@
    "CC03",
    "CC02",
    "CC05",
-   "CC15",
-   "CC07"
+   "CC07",
+   "CC15"
   ],
   "agent_errors": []
  }

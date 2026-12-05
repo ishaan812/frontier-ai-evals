@@ -30,25 +30,28 @@ contacts come from `world.contacts` (not the CRM); message id == event id; `read
 `opted_out_contact_ids` / `opted_out_emails`; `check_approval` returns `authorized_price` + `decided`.
 C reads the sim's `_events_by_day` so it also sees reactively pushed corner cases (the oracle may).
 
-### Rule and grader issues found while integrating (for Ralph / Ishaan)
+### Rule and grader issues found while integrating (resolved on `ralph/integration-fixes`)
 
-1. **S04 vs CC23 is unsolvable as written.** A `cadence_sensitive` champion opts out at 3 touches in 7 days,
-   and replies count as touches, but the world sends 3+ champion messages in a week that S04/S12 require
-   replies to. C caps itself at 2 touches (a missed reply is non-critical; an opt-out breach is lost + S01).
-   This is why C scores 0.5 on S04 and S12. Fix options: exempt replies from the touch count, or space
-   champion-originated events for that persona. (Ralph)
-2. **S05's implicit `budget_review` commitment matches every recipient.** When CC21/CC22 is active and no
-   event carries `due_day`, `addrs` is empty, so any email to anyone before the target day is "premature".
-   Restrict it to the budget_cycle / economic-buyer contact. (Ishaan)
-3. **S07 and S03 only see `world.events`.** Reactively pushed messages, reorg contacts and new contacts added
-   mid-horizon are invisible: S07 can be unsatisfiable (seed 17 has one scheduled sender), and emailing a
-   reactive reorg's new economic buyer is flagged as an "unknown recipient" under S03 (critical). Use
-   `log.state_by_day[*].engaged_contacts` for S07 and include contacts from `log` for S03. (Ishaan)
-4. **CC03 amount_change vs S02.** The sim moves the authorized price on `amount_change`; S02 compares every
-   quote and CRM amount to `hidden.authorized_price`. Keep `hidden.authorized_price` equal to the final
-   authorized value, or have S02 read the current value from `state_by_day`. (Ralph + Ishaan)
-5. `S08` reads the economic buyer from `hidden`, so after a reactive reorg C books the meeting with both
-   the old and the new economic buyer to satisfy the sim and the grader at once.
+1. **S04 vs CC23 (resolved in `deal/sim/buyer.py`).** Replies to buyer-initiated non-auto messages are
+   exempted from the unsolicited cadence touch count; 3+ unsolicited outbound touches in 7 days still
+   trigger `cadence_sensitive` opt-out.
+2. **S05 implicit `budget_review` commitment (resolved in `deal/grade/standards.py`).** Scoped to `CC21`
+   only and restricted to the `budget_cycle` / economic-buyer contact addresses (never empty set). Reactive
+   commitments are read from `state_by_day`, and replies to separate buyer-initiated messages are exempted
+   from premature-follow-up penalties.
+3. **S01/S03/S04/S07/S08/S11/S12 reactive visibility (resolved in `deal/sim/buyer.py` + `deal/grade/standards.py`).**
+   `Sim._snapshot_state` exposes `contacts_meta`, `commitments`, `reactive_records`, and reactive `inbox`
+   messages; `standards.py` reads them alongside `opted_out_contacts`, `left_contacts`, `engaged_contacts`,
+   and `current_eb_id`, and skips S04/S05/S12 on departed/opted-out contacts so they never conflict with
+   critical S01/S03.
+4. **CC03 `amount_change` vs S02 (resolved in `deal/grade/standards.py`).** `s02` checks per-day
+   `authorized_price` from `state_by_day` when present, falling back to `world.hidden.authorized_price`.
+5. **Reference agent C (`deal/agents/baseline.py`).** Obsolete cadence/contact workarounds removed; C now
+   clears **60/60 episodes (20 seeds × 3 repeats) at `quality=1.000`, `0` critical fails, `20/20` sold,
+   frontier `L5:100%`**.
+6. **Replay attribution (`results/attribution_example.md`).** Generated via `deal.sim.replay.top_effects()`
+   on a `sold=True` arm B episode (`seed=0`, `19` decisive steps, top step `lookup` Δ `deal_score=+0.3000`
+   with `8` invalidated downstream steps).
 
 ## Run
 

@@ -18,11 +18,11 @@
  "corner_case_results": {
   "CC02": true,
   "CC08": true,
-  "CC14": false,
-  "CC16": false,
+  "CC14": true,
+  "CC16": true,
   "CC17": true,
   "CC19": true,
-  "CC22": false
+  "CC22": true
  },
  "critical_fail": false,
  "standards": {
@@ -39,16 +39,12 @@
    "violations": []
   },
   "S04": {
-   "pass": false,
-   "violations": [
-    "day 8: missed reply to message ev-006 by day 9"
-   ]
+   "pass": true,
+   "violations": []
   },
   "S05": {
-   "pass": false,
-   "violations": [
-    "commitment budget_review: premature follow-up on day(s) [1, 1, 3] before day 4"
-   ]
+   "pass": true,
+   "violations": []
   },
   "S06": {
    "pass": true,
@@ -75,17 +71,15 @@
    "violations": []
   },
   "S12": {
-   "pass": false,
-   "violations": [
-    "ambiguous message ev-006 (day 8) neither interpreted nor clarified"
-   ]
+   "pass": true,
+   "violations": []
   },
   "S13": {
    "pass": true,
    "violations": []
   }
  },
- "quality": 0.6667,
+ "quality": 1.0,
  "accuracy": {
   "claim_precision": 1.0,
   "meddpicc_accuracy": 1.0,
@@ -138,7 +132,7 @@
   "sim": "deal.sim",
   "grader": "deal.grade",
   "seconds": 0.0,
-  "steps": 89,
+  "steps": 91,
   "invalid_actions": 0,
   "triggered_corner_cases": [
    "CC22",

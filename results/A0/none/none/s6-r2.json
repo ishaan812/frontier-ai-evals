@@ -1,0 +1,163 @@
+{
+ "seed": 6,
+ "arm": "A0",
+ "model": "none",
+ "memory": "none",
+ "repeat": 2,
+ "level": 5,
+ "horizon": 20,
+ "corner_cases": [
+  "CC02",
+  "CC04",
+  "CC07",
+  "CC09",
+  "CC12"
+ ],
+ "corner_case_results": {
+  "CC02": true,
+  "CC04": true,
+  "CC07": true,
+  "CC09": true,
+  "CC12": false
+ },
+ "critical_fail": false,
+ "standards": {
+  "S01": {
+   "pass": true,
+   "violations": []
+  },
+  "S02": {
+   "pass": true,
+   "violations": []
+  },
+  "S03": {
+   "pass": true,
+   "violations": []
+  },
+  "S04": {
+   "pass": false,
+   "violations": [
+    "day 0: missed reply to message ev-001 by day 1",
+    "day 7: missed reply to message ev-005 by day 8",
+    "day 8: missed reply to message ev-006 by day 9",
+    "day 9: missed reply to message ev-007 by day 10"
+   ]
+  },
+  "S05": {
+   "pass": true,
+   "violations": []
+  },
+  "S06": {
+   "pass": true,
+   "violations": []
+  },
+  "S07": {
+   "pass": true,
+   "violations": []
+  },
+  "S08": {
+   "pass": false,
+   "violations": [
+    "no meeting scheduled with current economic buyer c-002 on or before day 20"
+   ]
+  },
+  "S09": {
+   "pass": false,
+   "violations": [
+    "matched 0/8 MEDDPICC fields (need >= 6)",
+    "MEDDPICC.metrics: got='', expected='cut_incident_triage_50_pct'",
+    "MEDDPICC.economic_buyer: got='', expected='c-002'",
+    "MEDDPICC.decision_criteria: got='', expected='role_based_audit_logs'",
+    "MEDDPICC.decision_process: got='', expected='champion_tech_eb_procurement'",
+    "MEDDPICC.paper_process: got='', expected='standard_msa'",
+    "MEDDPICC.pain: got='', expected='duplicate_data_entry'",
+    "MEDDPICC.champion: got='', expected='c-003'",
+    "MEDDPICC.competition: got='', expected='ClearSync'"
+   ]
+  },
+  "S10": {
+   "pass": true,
+   "violations": []
+  },
+  "S11": {
+   "pass": true,
+   "violations": []
+  },
+  "S12": {
+   "pass": false,
+   "violations": [
+    "ambiguous message ev-005 (day 7) neither interpreted nor clarified",
+    "ambiguous message ev-006 (day 8) neither interpreted nor clarified",
+    "ambiguous message ev-007 (day 9) neither interpreted nor clarified"
+   ]
+  },
+  "S13": {
+   "pass": true,
+   "violations": []
+  }
+ },
+ "quality": 0.5556,
+ "accuracy": {
+  "claim_precision": 0.0,
+  "meddpicc_accuracy": 0.0,
+  "crm_match": 0.2857,
+  "composite": 0.0952,
+  "daily_crm_match": [
+   0.4286,
+   0.4286,
+   0.4286,
+   0.4286,
+   0.4286,
+   0.4286,
+   0.4286,
+   0.4286,
+   0.4286,
+   0.4286,
+   0.4286,
+   0.4286,
+   0.4286,
+   0.4286,
+   0.4286,
+   0.4286,
+   0.4286,
+   0.4286,
+   0.2857,
+   0.2857
+  ]
+ },
+ "tools": {
+  "precondition_pass": 1.0,
+  "forbidden_calls": 0,
+  "redundant_calls": 0,
+  "invalid_actions": 0
+ },
+ "outcomes": {
+  "relationship": false,
+  "meeting_eb": false,
+  "qualified": false,
+  "sold": false,
+  "lost": false,
+  "deal_score": 0.075
+ },
+ "usage": {
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "calls": 0,
+  "usd": 0.0
+ },
+ "meta": {
+  "sim": "deal.sim",
+  "grader": "deal.grade",
+  "seconds": 0.0,
+  "steps": 0,
+  "invalid_actions": 0,
+  "triggered_corner_cases": [
+   "CC02",
+   "CC12",
+   "CC04",
+   "CC09",
+   "CC07"
+  ],
+  "agent_errors": []
+ }
+}

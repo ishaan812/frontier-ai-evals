@@ -43,7 +43,7 @@
   "S05": {
    "pass": false,
    "violations": [
-    "commitment budget_review: premature follow-up on day(s) [1, 2, 3, 3, 3] before day 4"
+    "commitment reactive-c-001-d7: premature follow-up on day(s) [2, 3, 3, 4] before day 7"
    ]
   },
   "S06": {
@@ -130,12 +130,12 @@
   "invalid_actions": 0
  },
  "outcomes": {
-  "relationship": false,
+  "relationship": true,
   "meeting_eb": false,
   "qualified": false,
   "sold": false,
   "lost": false,
-  "deal_score": 0.375
+  "deal_score": 0.525
  },
  "usage": {
   "tokens_in": 0,

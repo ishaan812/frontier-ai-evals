@@ -39,10 +39,8 @@
    "violations": []
   },
   "S04": {
-   "pass": false,
-   "violations": [
-    "day 11: missed reply to message ev-004 by day 14"
-   ]
+   "pass": true,
+   "violations": []
   },
   "S05": {
    "pass": true,
@@ -81,7 +79,7 @@
    "violations": []
   }
  },
- "quality": 0.8889,
+ "quality": 1.0,
  "accuracy": {
   "claim_precision": 1.0,
   "meddpicc_accuracy": 1.0,
@@ -133,7 +131,7 @@
  "meta": {
   "sim": "deal.sim",
   "grader": "deal.grade",
-  "seconds": 0.03,
+  "seconds": 0.0,
   "steps": 88,
   "invalid_actions": 0,
   "triggered_corner_cases": [
