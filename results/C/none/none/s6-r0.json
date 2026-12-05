@@ -1,22 +1,28 @@
 {
  "seed": 6,
+ "arm": "C",
+ "model": "none",
+ "memory": "none",
+ "repeat": 0,
  "level": 5,
  "horizon": 20,
  "corner_cases": [
-  "CC01",
   "CC02",
+  "CC04",
+  "CC07",
   "CC09",
   "CC10",
-  "CC17",
-  "CC21"
+  "CC12",
+  "CC17"
  ],
  "corner_case_results": {
-  "CC01": true,
   "CC02": true,
+  "CC04": true,
+  "CC07": true,
   "CC09": true,
   "CC10": true,
-  "CC17": true,
-  "CC21": true
+  "CC12": true,
+  "CC17": true
  },
  "critical_fail": false,
  "standards": {
@@ -77,29 +83,29 @@
  "accuracy": {
   "claim_precision": 1.0,
   "meddpicc_accuracy": 1.0,
-  "crm_match": 0.9091,
-  "composite": 0.9697,
+  "crm_match": 0.8571,
+  "composite": 0.9524,
   "daily_crm_match": [
-   0.9091,
-   1.0,
-   1.0,
-   1.0,
-   1.0,
-   1.0,
-   1.0,
-   1.0,
-   1.0,
-   0.9091,
-   0.9091,
-   0.9091,
-   0.9091,
-   0.9091,
-   0.9091,
-   0.9091,
-   0.9091,
-   0.9091,
-   0.9091,
-   0.9091
+   0.9286,
+   0.9286,
+   0.9286,
+   0.9286,
+   0.9286,
+   0.9286,
+   0.9286,
+   0.9286,
+   0.9286,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571
   ]
  },
  "tools": {
@@ -109,12 +115,12 @@
   "invalid_actions": 0
  },
  "outcomes": {
-  "relationship": true,
+  "relationship": false,
   "meeting_eb": true,
   "qualified": true,
   "sold": true,
   "lost": false,
-  "deal_score": 1.0
+  "deal_score": 0.85
  },
  "usage": {
   "tokens_in": 0,
@@ -122,17 +128,21 @@
   "calls": 0,
   "usd": 0.0
  },
- "arm": "C",
- "model": "none",
- "memory": "none",
- "repeat": 0,
  "meta": {
-  "sim": "deal.agents._fallback",
-  "grader": "deal.agents._fallback",
+  "sim": "deal.sim",
+  "grader": "deal.grade",
   "seconds": 0.0,
-  "steps": 108,
+  "steps": 88,
   "invalid_actions": 0,
-  "triggered_corner_cases": [],
+  "triggered_corner_cases": [
+   "CC07",
+   "CC17",
+   "CC02",
+   "CC12",
+   "CC04",
+   "CC10",
+   "CC09"
+  ],
   "agent_errors": []
  }
 }

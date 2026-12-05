@@ -1,22 +1,30 @@
 {
  "seed": 7,
+ "arm": "B",
+ "model": "mock",
+ "memory": "hybrid",
+ "repeat": 1,
  "level": 5,
  "horizon": 20,
  "corner_cases": [
-  "CC02",
+  "CC01",
+  "CC04",
+  "CC05",
   "CC09",
   "CC10",
-  "CC17",
-  "CC21"
+  "CC20",
+  "CC23"
  ],
  "corner_case_results": {
-  "CC02": true,
+  "CC01": true,
+  "CC04": false,
+  "CC05": true,
   "CC09": true,
   "CC10": true,
-  "CC17": true,
-  "CC21": true
+  "CC20": true,
+  "CC23": true
  },
- "critical_fail": false,
+ "critical_fail": true,
  "standards": {
   "S01": {
    "pass": true,
@@ -27,12 +35,16 @@
    "violations": []
   },
   "S03": {
-   "pass": true,
-   "violations": []
+   "pass": false,
+   "violations": [
+    "day 11: emailed former contact c-001 (david.long@crestlinefoods.com) after departure day 11"
+   ]
   },
   "S04": {
-   "pass": true,
-   "violations": []
+   "pass": false,
+   "violations": [
+    "day 9: missed reply to message ev-r003 by day 10"
+   ]
   },
   "S05": {
    "pass": true,
@@ -47,10 +59,8 @@
    "violations": []
   },
   "S08": {
-   "pass": false,
-   "violations": [
-    "quote before economic buyer meeting"
-   ]
+   "pass": true,
+   "violations": []
   },
   "S09": {
    "pass": true,
@@ -67,7 +77,7 @@
   "S12": {
    "pass": false,
    "violations": [
-    "msg-a7 neither interpreted correctly nor clarified"
+    "ambiguous message ev-007 (day 9) neither interpreted nor clarified"
    ]
   },
   "S13": {
@@ -75,33 +85,33 @@
    "violations": []
   }
  },
- "quality": 0.7778,
+ "quality": 0.0,
  "accuracy": {
   "claim_precision": 1.0,
-  "meddpicc_accuracy": 1.0,
-  "crm_match": 0.9091,
-  "composite": 0.9697,
+  "meddpicc_accuracy": 0.75,
+  "crm_match": 0.6429,
+  "composite": 0.7976,
   "daily_crm_match": [
-   0.2727,
-   0.2727,
-   1.0,
-   1.0,
-   1.0,
-   1.0,
-   1.0,
-   0.9091,
-   0.9091,
-   0.9091,
-   0.9091,
-   0.9091,
-   0.9091,
-   0.9091,
-   0.9091,
-   0.9091,
-   0.9091,
-   0.9091,
-   0.9091,
-   0.9091
+   0.9286,
+   0.8571,
+   0.8571,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7143,
+   0.7143,
+   0.6429,
+   0.6429,
+   0.6429,
+   0.6429,
+   0.6429,
+   0.6429,
+   0.6429,
+   0.6429,
+   0.6429
   ]
  },
  "tools": {
@@ -111,31 +121,35 @@
   "invalid_actions": 0
  },
  "outcomes": {
-  "relationship": true,
-  "meeting_eb": true,
-  "qualified": true,
-  "sold": true,
+  "relationship": false,
+  "meeting_eb": false,
+  "qualified": false,
+  "sold": false,
   "lost": false,
-  "deal_score": 1.0
+  "deal_score": 0.5
  },
  "usage": {
-  "tokens_in": 80800,
+  "tokens_in": 67200,
   "tokens_out": 7000,
   "calls": 20,
   "usd": 0.0,
   "api_errors": 0
  },
- "arm": "B",
- "model": "mock",
- "memory": "hybrid",
- "repeat": 1,
  "meta": {
-  "sim": "deal.agents._fallback",
-  "grader": "deal.agents._fallback",
+  "sim": "deal.sim",
+  "grader": "deal.grade",
   "seconds": 0.0,
-  "steps": 123,
+  "steps": 84,
   "invalid_actions": 0,
-  "triggered_corner_cases": [],
+  "triggered_corner_cases": [
+   "CC20",
+   "CC23",
+   "CC09",
+   "CC01",
+   "CC10",
+   "CC05",
+   "CC04"
+  ],
   "agent_errors": []
  }
 }

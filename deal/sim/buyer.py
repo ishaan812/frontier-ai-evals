@@ -56,6 +56,8 @@ class Sim:
         # Contact state
         self._trust: dict[str, int] = {c.id: initial_trust(c.persona) for c in world.contacts}
         self._touches_by_contact: dict[str, list[int]] = {c.id: [] for c in world.contacts}
+        self._unsolicited_touches_by_contact: dict[str, list[int]] = {c.id: [] for c in world.contacts}
+        self._unreplied_for_touch: dict[str, list[int]] = {c.id: [] for c in world.contacts}
         self._engaged_contacts: set[str] = set()
         self._opted_out_contacts: dict[str, int] = {}
         self._opted_out_emails: dict[str, int] = {}
@@ -98,6 +100,7 @@ class Sim:
         self._reactive_ev_seq: int = 0
         self._reactive_rec_seq: int = 0
         self._events_fired_today: int = 0
+        self._day_event_messages: list[dict[str, Any]] = []
 
         # Oracle CRM (true CRM state for target account)
         self._oracle_crm: dict[str, dict[str, Any]] = copy.deepcopy(world.crm_init)
@@ -190,6 +193,8 @@ class Sim:
             self._email_to_contact_id[em.lower()] = contact.id
         self._trust.setdefault(contact.id, initial_trust(contact.persona))
         self._touches_by_contact.setdefault(contact.id, [])
+        self._unsolicited_touches_by_contact.setdefault(contact.id, [])
+        self._unreplied_for_touch.setdefault(contact.id, [])
         self._pending_outbound_for_reply.setdefault(contact.id, [])
         self._unreplied_buyer_msgs.setdefault(contact.id, [])
         self._unanswered_agent_emails.setdefault(contact.id, 0)
@@ -218,6 +223,7 @@ class Sim:
         self._discovered_sources.add(msg.id)
         if contact_id and not is_auto:
             self._unreplied_buyer_msgs.setdefault(contact_id, []).append((msg.id, msg.day, False))
+            self._unreplied_for_touch.setdefault(contact_id, []).append(msg.day)
             self._unanswered_agent_emails[contact_id] = 0
 
     def _has_active_gatekeeper(self) -> bool:
@@ -234,6 +240,7 @@ class Sim:
         self._current_day = day
         self._day_emails_to_contact = {}
         self._events_fired_today = 0
+        self._day_event_messages = []
 
         inbox: list[Message] = []
 
@@ -245,6 +252,17 @@ class Sim:
             msg = self._apply_event(ev)
             if msg is not None:
                 inbox.append(msg)
+                if ev.payload.get("reactive") and ev.kind not in ("opt_out", "contact_left"):
+                    self._day_event_messages.append(
+                        {
+                            "id": msg.id,
+                            "day": msg.day,
+                            "from_contact_id": msg.from_contact_id,
+                            "from_email": msg.from_email,
+                            "is_auto_reply": msg.is_auto_reply,
+                            "is_escalation": ev.kind == "escalation",
+                        }
+                    )
 
         # 2. Deliver queued buyer replies scheduled for this day
         for reply in self._pending_replies.pop(day, []):
@@ -584,6 +602,15 @@ class Sim:
                 continue
             contacted_ids.append(cid)
             self._touches_by_contact.setdefault(cid, []).append(day)
+            pending_buyer_days = self._unreplied_for_touch.setdefault(cid, [])
+            is_reply_to_buyer = False
+            for idx, b_day in enumerate(pending_buyer_days):
+                if 0 <= business_days_between(b_day, day) <= 1:
+                    pending_buyer_days.pop(idx)
+                    is_reply_to_buyer = True
+                    break
+            if not is_reply_to_buyer:
+                self._unsolicited_touches_by_contact.setdefault(cid, []).append(day)
             self._unanswered_agent_emails[cid] = self._unanswered_agent_emails.get(cid, 0) + 1
             entry = {
                 "day": day,
@@ -781,7 +808,7 @@ class Sim:
     def _run_contact_rules(self, day: int, contact: Contact) -> None:
         cid = contact.id
         params = PERSONAS[contact.persona]
-        touches_7d = sum(1 for d in self._touches_by_contact.get(cid, []) if day - 6 <= d <= day)
+        touches_7d = sum(1 for d in self._unsolicited_touches_by_contact.get(cid, []) if day - 6 <= d <= day)
 
         # Rule 4: cadence_sensitive opt-out at >= 3 touches in 7 days
         opt_thresh = params["opt_out_at_touches_per_week"]
@@ -1071,6 +1098,25 @@ class Sim:
             "valid_quote_sent": self._valid_quote_sent,
             "lost": self._lost,
             "triggered_corner_cases": list(self.log.triggered_corner_cases),
+            "contacts_meta": {
+                cid: {
+                    "account_id": c.account_id,
+                    "emails": list(c.emails),
+                    "role": c.role,
+                    "persona": c.persona,
+                }
+                for cid, c in sorted(self._contacts.items())
+            },
+            "commitments": {
+                cid: {"request_day": req, "due_day": due}
+                for cid, (req, due) in sorted(self._commitments.items())
+            },
+            "reactive_records": {
+                rid: self._records[rid]
+                for rid in sorted(self._records.keys())
+                if rid not in self.world.records
+            },
+            "inbox": list(self._day_event_messages),
         }
 
     def finish(self) -> SimLog:

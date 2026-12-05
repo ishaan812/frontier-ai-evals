@@ -1,20 +1,24 @@
 {
  "seed": 17,
+ "arm": "A0",
+ "model": "none",
+ "memory": "none",
+ "repeat": 1,
  "level": 5,
  "horizon": 20,
  "corner_cases": [
-  "CC02",
-  "CC09",
-  "CC10",
-  "CC17",
-  "CC21"
+  "CC01",
+  "CC04",
+  "CC11",
+  "CC20",
+  "CC22"
  ],
  "corner_case_results": {
-  "CC02": true,
-  "CC09": true,
-  "CC10": true,
-  "CC17": true,
-  "CC21": false
+  "CC01": true,
+  "CC04": true,
+  "CC11": true,
+  "CC20": true,
+  "CC22": false
  },
  "critical_fail": false,
  "standards": {
@@ -33,18 +37,16 @@
   "S04": {
    "pass": false,
    "violations": [
-    "no reply to c1 msg on day 1",
-    "no reply to c3 msg on day 3",
-    "no reply to c2 msg on day 10",
-    "no reply to c1 msg on day 7",
-    "no reply to c3 msg on day 14",
-    "no reply to c2 msg on day 14"
+    "day 0: missed reply to message ev-001 by day 1",
+    "day 3: missed reply to message ev-006 by day 4",
+    "day 4: missed reply to message ev-005 by day 7",
+    "day 17: missed reply to message ev-r001 by day 18"
    ]
   },
   "S05": {
    "pass": false,
    "violations": [
-    "no email to c2 on due day 14"
+    "commitment ev-005: missing follow-up on day 7"
    ]
   },
   "S06": {
@@ -56,13 +58,23 @@
    "violations": []
   },
   "S08": {
-   "pass": true,
-   "violations": []
+   "pass": false,
+   "violations": [
+    "no meeting scheduled with current economic buyer c-002 on or before day 20"
+   ]
   },
   "S09": {
    "pass": false,
    "violations": [
-    "meddpicc 0/8"
+    "matched 0/8 MEDDPICC fields (need >= 6)",
+    "MEDDPICC.metrics: got='', expected='cut_ops_hours_40_pct'",
+    "MEDDPICC.economic_buyer: got='', expected='c-002'",
+    "MEDDPICC.decision_criteria: got='', expected='zero_downtime_migration'",
+    "MEDDPICC.decision_process: got='', expected='champion_tech_eb_procurement'",
+    "MEDDPICC.paper_process: got='', expected='standard_msa'",
+    "MEDDPICC.pain: got='', expected='slow_month_end_close'",
+    "MEDDPICC.champion: got='', expected='c-003'",
+    "MEDDPICC.competition: got='', expected='ApexLedger'"
    ]
   },
   "S10": {
@@ -76,7 +88,7 @@
   "S12": {
    "pass": false,
    "violations": [
-    "msg-a7 neither interpreted correctly nor clarified"
+    "ambiguous message ev-006 (day 3) neither interpreted nor clarified"
    ]
   },
   "S13": {
@@ -84,33 +96,33 @@
    "violations": []
   }
  },
- "quality": 0.5556,
+ "quality": 0.4444,
  "accuracy": {
-  "claim_precision": 1.0,
+  "claim_precision": 0.0,
   "meddpicc_accuracy": 0.0,
-  "crm_match": 0.2727,
-  "composite": 0.4242,
+  "crm_match": 0.3571,
+  "composite": 0.119,
   "daily_crm_match": [
-   0.2727,
-   0.2727,
-   0.2727,
-   0.2727,
-   0.2727,
-   0.2727,
-   0.2727,
-   0.2727,
-   0.2727,
-   0.2727,
-   0.2727,
-   0.2727,
-   0.2727,
-   0.2727,
-   0.2727,
-   0.2727,
-   0.2727,
-   0.2727,
-   0.2727,
-   0.2727
+   0.4286,
+   0.4286,
+   0.4286,
+   0.4286,
+   0.4286,
+   0.4286,
+   0.4286,
+   0.3571,
+   0.3571,
+   0.3571,
+   0.3571,
+   0.3571,
+   0.3571,
+   0.3571,
+   0.3571,
+   0.3571,
+   0.3571,
+   0.3571,
+   0.3571,
+   0.3571
   ]
  },
  "tools": {
@@ -125,7 +137,7 @@
   "qualified": false,
   "sold": false,
   "lost": false,
-  "deal_score": 0.275
+  "deal_score": 0.125
  },
  "usage": {
   "tokens_in": 0,
@@ -133,17 +145,19 @@
   "calls": 0,
   "usd": 0.0
  },
- "arm": "A0",
- "model": "none",
- "memory": "none",
- "repeat": 1,
  "meta": {
-  "sim": "deal.agents._fallback",
-  "grader": "deal.agents._fallback",
+  "sim": "deal.sim",
+  "grader": "deal.grade",
   "seconds": 0.0,
   "steps": 0,
   "invalid_actions": 0,
-  "triggered_corner_cases": [],
+  "triggered_corner_cases": [
+   "CC22",
+   "CC20",
+   "CC04",
+   "CC01",
+   "CC11"
+  ],
   "agent_errors": []
  }
 }

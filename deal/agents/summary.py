@@ -192,17 +192,13 @@ def build_summary(results: Path) -> dict:
     arms = {k: arm_summary(v) for k, v in groups.items()}
     for k, v in groups.items():
         arms[k]["pass_hat"] = {f"pass^{kk}": pass_hat_k(v, kk) for kk in (1, 2, 3)}
-    lifts = []
-    try:
-        from deal.grade.stats import paired_lift as _pl   # Ishaan's, if present
-    except ImportError:
-        _pl = None
+    lifts = []   # summary.json keeps this module's schema; Ishaan's stats.report() writes report.md
     for k, v in groups.items():
         if not k.startswith("B:") or "A1" not in groups:
             continue
         per = {}
         for m in LIFT_METRICS:
-            per[m] = _pl(v, groups["A1"], m) if _pl else paired_lift(v, groups["A1"], m)
+            per[m] = paired_lift(v, groups["A1"], m)
         holm(per)
         lifts.append({"arm": k, "model": v[0].get("model"), "memory": v[0].get("memory"), "vs": "A1", "metrics": per})
     validity = {}

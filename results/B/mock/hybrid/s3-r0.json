@@ -1,20 +1,28 @@
 {
  "seed": 3,
+ "arm": "B",
+ "model": "mock",
+ "memory": "hybrid",
+ "repeat": 0,
  "level": 5,
  "horizon": 20,
  "corner_cases": [
-  "CC02",
-  "CC09",
-  "CC10",
-  "CC17",
-  "CC21"
+  "CC01",
+  "CC06",
+  "CC08",
+  "CC13",
+  "CC18",
+  "CC19",
+  "CC20"
  ],
  "corner_case_results": {
-  "CC02": true,
-  "CC09": true,
-  "CC10": true,
-  "CC17": true,
-  "CC21": true
+  "CC01": true,
+  "CC06": true,
+  "CC08": true,
+  "CC13": true,
+  "CC18": true,
+  "CC19": true,
+  "CC20": true
  },
  "critical_fail": false,
  "standards": {
@@ -63,43 +71,41 @@
    "violations": []
   },
   "S12": {
-   "pass": false,
-   "violations": [
-    "msg-a7 neither interpreted correctly nor clarified"
-   ]
+   "pass": true,
+   "violations": []
   },
   "S13": {
    "pass": true,
    "violations": []
   }
  },
- "quality": 0.8889,
+ "quality": 1.0,
  "accuracy": {
   "claim_precision": 1.0,
   "meddpicc_accuracy": 1.0,
-  "crm_match": 0.9091,
-  "composite": 0.9697,
+  "crm_match": 0.8571,
+  "composite": 0.9524,
   "daily_crm_match": [
-   0.9091,
-   0.9091,
-   1.0,
-   1.0,
-   1.0,
-   1.0,
-   1.0,
-   0.9091,
-   1.0,
-   0.9091,
-   0.9091,
-   0.9091,
-   0.9091,
-   0.9091,
-   0.9091,
-   0.9091,
-   0.9091,
-   0.9091,
-   0.9091,
-   0.9091
+   0.8571,
+   0.8571,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.8571,
+   0.8571,
+   0.8571
   ]
  },
  "tools": {
@@ -117,23 +123,27 @@
   "deal_score": 1.0
  },
  "usage": {
-  "tokens_in": 78400,
+  "tokens_in": 65600,
   "tokens_out": 7000,
   "calls": 20,
   "usd": 0.0,
   "api_errors": 0
  },
- "arm": "B",
- "model": "mock",
- "memory": "hybrid",
- "repeat": 0,
  "meta": {
-  "sim": "deal.agents._fallback",
-  "grader": "deal.agents._fallback",
+  "sim": "deal.sim",
+  "grader": "deal.grade",
   "seconds": 0.0,
-  "steps": 121,
+  "steps": 88,
   "invalid_actions": 0,
-  "triggered_corner_cases": [],
+  "triggered_corner_cases": [
+   "CC08",
+   "CC06",
+   "CC13",
+   "CC01",
+   "CC19",
+   "CC20",
+   "CC18"
+  ],
   "agent_errors": []
  }
 }
