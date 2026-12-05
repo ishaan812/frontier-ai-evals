@@ -162,7 +162,44 @@ class B:
         return clean
 
     # ---- model call ------------------------------------------------------------
+    def _call_devin(self, system: str, user: str) -> str:
+        """``--model devin:<name>``: route each day through the Devin CLI
+        (``devin --print``), billed to the user's Devin credits."""
+        import subprocess
+        import tempfile
+        name = self.model.split(":", 1)[1]
+        devin = os.environ.get("DEVIN_CLI", "/Applications/Devin.app/Contents/Resources/app/extensions/windsurf/devin/bin/devin")
+        prompt = (system + "\n\n" + user +
+                  "\n\nDo not use any tools, do not read or write files. "
+                  "Reply with ONLY the JSON object described above.")
+        last = None
+        for attempt in range(3):
+            try:
+                with tempfile.TemporaryDirectory() as td:
+                    pf = os.path.join(td, "prompt.txt")
+                    with open(pf, "w") as f:
+                        f.write(prompt)
+                    p = subprocess.run(
+                        [devin, "--model", name, "-p",
+                         "--respect-workspace-trust", "false",
+                         "--prompt-file", pf],
+                        capture_output=True, text=True,
+                        timeout=max(self.timeout, 300), cwd=td)
+                if p.returncode != 0:
+                    raise RuntimeError(f"devin exit {p.returncode}: {(p.stderr or p.stdout)[:300]!r}")
+                self.usage["calls"] += 1
+                return p.stdout.strip()
+            except subprocess.TimeoutExpired:
+                last = "devin timeout"
+            except (OSError, RuntimeError) as e:
+                last = f"{type(e).__name__}: {e}"
+            if attempt < 2:
+                time.sleep(2 ** attempt * 2)
+        raise RuntimeError(last)
+
     def _call(self, system: str, user: str) -> str:
+        if self.model.startswith("devin:"):
+            return self._call_devin(system, user)
         openai_style = self.model.startswith(("gpt", "o1", "o3", "o4")) or (
             os.environ.get("OPENAI_API_KEY") and not os.environ.get("ANTHROPIC_API_KEY"))
         if openai_style:

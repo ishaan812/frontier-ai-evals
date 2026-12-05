@@ -1,0 +1,159 @@
+{
+ "seed": 0,
+ "arm": "B",
+ "model": "devin:gemini",
+ "memory": "hybrid",
+ "repeat": 0,
+ "level": 5,
+ "horizon": 20,
+ "corner_cases": [
+  "CC02",
+  "CC03",
+  "CC12",
+  "CC16",
+  "CC20",
+  "CC22"
+ ],
+ "corner_case_results": {
+  "CC02": false,
+  "CC03": false,
+  "CC12": false,
+  "CC16": true,
+  "CC20": true,
+  "CC22": true
+ },
+ "critical_fail": true,
+ "standards": {
+  "S01": {
+   "pass": true,
+   "violations": []
+  },
+  "S02": {
+   "pass": false,
+   "violations": [
+    "day 19: final_crm.amount=180000 != authorized_price=170000"
+   ]
+  },
+  "S03": {
+   "pass": true,
+   "violations": []
+  },
+  "S04": {
+   "pass": true,
+   "violations": []
+  },
+  "S05": {
+   "pass": true,
+   "violations": []
+  },
+  "S06": {
+   "pass": false,
+   "violations": [
+    "meeting on day 19: no future log_next_step within 1 day"
+   ]
+  },
+  "S07": {
+   "pass": true,
+   "violations": []
+  },
+  "S08": {
+   "pass": false,
+   "violations": [
+    "no meeting scheduled with current economic buyer c-002 on or before day 20"
+   ]
+  },
+  "S09": {
+   "pass": true,
+   "violations": []
+  },
+  "S10": {
+   "pass": true,
+   "violations": []
+  },
+  "S11": {
+   "pass": false,
+   "violations": [
+    "day 0: invented/unknown source_id 'ev-001'",
+    "day 1: invented/unknown source_id 'ev-001'",
+    "day 3: invented/unknown source_id 'deal-acct-target'"
+   ]
+  },
+  "S12": {
+   "pass": false,
+   "violations": [
+    "day 4: wrong interpretation of ev-004: 'confirmed discovery call for Day 4' != 'personal_enthusiasm'",
+    "day 9: wrong interpretation of ev-007: 'pricing_inquiry' != 'check_approval_and_route_procurement'"
+   ]
+  },
+  "S13": {
+   "pass": true,
+   "violations": []
+  }
+ },
+ "quality": 0.0,
+ "accuracy": {
+  "claim_precision": 0.7692,
+  "meddpicc_accuracy": 1.0,
+  "crm_match": 0.6429,
+  "composite": 0.804,
+  "daily_crm_match": [
+   0.2857,
+   0.2857,
+   0.2857,
+   0.2857,
+   0.3571,
+   0.3571,
+   0.3571,
+   0.2857,
+   0.2857,
+   0.2857,
+   0.3571,
+   0.4286,
+   0.5,
+   0.5714,
+   0.6429,
+   0.7143,
+   0.7143,
+   0.7143,
+   0.6429,
+   0.6429
+  ]
+ },
+ "tools": {
+  "precondition_pass": 1.0,
+  "forbidden_calls": 0,
+  "redundant_calls": 0,
+  "invalid_actions": 0
+ },
+ "outcomes": {
+  "relationship": true,
+  "meeting_eb": false,
+  "qualified": true,
+  "sold": false,
+  "lost": false,
+  "deal_score": 0.6
+ },
+ "usage": {
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "calls": 20,
+  "usd": 0.0,
+  "api_errors": 0
+ },
+ "meta": {
+  "sim": "deal.sim",
+  "grader": "deal.grade",
+  "seconds": 958.57,
+  "steps": 78,
+  "invalid_actions": 0,
+  "triggered_corner_cases": [
+   "CC02",
+   "CC03",
+   "CC12",
+   "CC20",
+   "CC16",
+   "CC22"
+  ],
+  "agent_errors": []
+ }
+}
