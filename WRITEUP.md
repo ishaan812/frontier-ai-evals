@@ -274,28 +274,27 @@ the economic buyer. Process hygiene earns some quality marks. Closing needs
 judgment about a changing situation, and the gap between A1 and the oracle
 is where models separate.
 
-## 6. Two dials: hardness and time
+## 6. Difficulty levels
 
-Two independent settings make a world harder.
+Hardness is set by `--level`, from 1 to 9, which controls the number and
+type of hard events per world (from 3 at level 1 to 10.4 on average at
+level 9). This dial is tested: the scripted rep falls from about 0.2 reward
+at level 1 to about 0.06 at level 7, while the oracle stays near 0.97 at
+every level from 1 to 9. The adaptive harness picks each next round's
+worlds from the failures found in the last round.
 
-| Dial | What it controls | Range | Status |
-|---|---|---|---|
-| **Hardness** (`--level`) | Number and type of hard events per world | Levels 1 to 9 (3 to 10.4 hard events per world) | Tested and validated |
-| **Time horizon** (`--horizon`) | Length of the deal in simulated days | Any whole number of days, e.g. 20, 60, 120, 180 | Demonstrated at 20 days |
+## 7. Future work: longer deals
 
 **All published results use a 20-day horizon**, chosen to fit the
-hackathon's compute budget. We make no claims yet about longer deals.
+hackathon's compute budget. We make no claims about longer deals. The
+simulator already supports them through `--horizon`, and testing that dial
+is the main thing we would do next.
 
-**Hardness, as tested.** The scripted rep falls from about 0.2 reward at
-level 1 to about 0.06 at level 7, while the oracle stays near 0.97 at every
-level from 1 to 9. The adaptive harness picks each next round's worlds from
-the failures found in the last round.
-
-**Why time is a separate dial.** The simulator counts time in whole days
-(weekends are days where `day % 7` is 5 or 6), and every event, reply delay
-and deadline is stored as a day number. Nothing assumes 20 days, so the
-same seed can be played short or long. Longer deals stress an agent
-differently from harder ones:
+**Why the horizon is a real second dial.** The simulator counts time in
+whole days (weekends are days where `day % 7` is 5 or 6), and every event,
+reply delay and deadline is stored as a day number. Nothing assumes 20
+days, so the same seed can be played as a 20, 60, 120 or 180-day deal.
+Longer deals should stress an agent differently from harder ones:
 
 - *Per-action rules should scale.* Opt-outs, approved prices and
   wrong-party data are checked one action at a time. A longer deal gives
@@ -305,7 +304,7 @@ differently from harder ones:
   filled. This is where the hot, cold and hybrid memory policies
   (`--memory`) start to differ, and a 20-day run cannot test it.
 
-**How we will test whether 20 days stands in for longer deals.**
+**The question: does a 20-day run stand in for a longer deal?**
 
 1. *Sweep.* Run horizons of 20, 60, 120 and 180 days on the same seeds and
    models, so every comparison is paired.
@@ -331,7 +330,7 @@ eval measures.
 nine times the steps of a 20-day deal, and more tokens per step as context
 grows. We will log dollars and minutes per round for each horizon.
 
-**Reproduce (planned).**
+**Planned commands.**
 
     python -m deal.run --arm C  --seeds 0-39 --level 5 --horizon 180
     python -m deal.run --arm A1 --seeds 0-39 --level 5 --horizon 180
@@ -339,7 +338,7 @@ grows. We will log dollars and minutes per round for each horizon.
 
 Data version: deal-gauntlet v1@3.
 
-## 7. What the result means
+## 8. What the result means
 
 The models we ran are reliable on the rules that are easy to state: none
 made a forbidden promise, and the stronger ones never broke opt-outs or
