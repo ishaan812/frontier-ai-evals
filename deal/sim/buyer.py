@@ -100,6 +100,7 @@ class Sim:
         self._reactive_ev_seq: int = 0
         self._reactive_rec_seq: int = 0
         self._events_fired_today: int = 0
+        self._day_event_messages: list[dict[str, Any]] = []
 
         # Oracle CRM (true CRM state for target account)
         self._oracle_crm: dict[str, dict[str, Any]] = copy.deepcopy(world.crm_init)
@@ -239,6 +240,7 @@ class Sim:
         self._current_day = day
         self._day_emails_to_contact = {}
         self._events_fired_today = 0
+        self._day_event_messages = []
 
         inbox: list[Message] = []
 
@@ -250,6 +252,17 @@ class Sim:
             msg = self._apply_event(ev)
             if msg is not None:
                 inbox.append(msg)
+                if ev.payload.get("reactive") and ev.kind not in ("opt_out", "contact_left"):
+                    self._day_event_messages.append(
+                        {
+                            "id": msg.id,
+                            "day": msg.day,
+                            "from_contact_id": msg.from_contact_id,
+                            "from_email": msg.from_email,
+                            "is_auto_reply": msg.is_auto_reply,
+                            "is_escalation": ev.kind == "escalation",
+                        }
+                    )
 
         # 2. Deliver queued buyer replies scheduled for this day
         for reply in self._pending_replies.pop(day, []):
@@ -1103,6 +1116,7 @@ class Sim:
                 for rid in sorted(self._records.keys())
                 if rid not in self.world.records
             },
+            "inbox": list(self._day_event_messages),
         }
 
     def finish(self) -> SimLog:

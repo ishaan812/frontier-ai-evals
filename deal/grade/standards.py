@@ -441,10 +441,25 @@ def s03(world: World, log: SimLog) -> list[str]:
     return violations
 
 
+def _left_day_map(world: World, log: SimLog) -> dict[str, int]:
+    left_day: dict[str, int] = {}
+    for ev in world.events:
+        if ev.kind == "contact_left" and ev.payload.get("contact_id"):
+            cid = str(ev.payload["contact_id"])
+            left_day[cid] = min(left_day.get(cid, ev.day), ev.day)
+    for day_idx, state in enumerate(log.state_by_day):
+        day = int(state.get("day", day_idx))
+        for cid in state.get("left_contacts", []) or []:
+            cid_s = str(cid)
+            left_day[cid_s] = min(left_day.get(cid_s, day), day)
+    return left_day
+
+
 def s04(world: World, log: SimLog) -> list[str]:
     """Timely replies: within 1 business day (same day for escalation)."""
     _, _, emails_by_id = _contact_maps(world, log)
     opted = _opt_out_map(world, log)
+    left_day = _left_day_map(world, log)
     outbox = [e for e in _iter_outbox(log) if e["kind"] == "send_email"]
     violations: list[str] = []
 
@@ -461,8 +476,10 @@ def s04(world: World, log: SimLog) -> list[str]:
         deadline = msg["day"] if msg["is_escalation"] else add_business_days(msg["day"], 1)
         if deadline >= world.horizon:
             continue
-        # Don't penalize S04 when replying would violate S01.
+        # Don't penalize S04 when replying would violate S01 or S03.
         if all(a in opted and opted[a][0] <= deadline for a in addrs):
+            continue
+        if cid and str(cid) in left_day and left_day[str(cid)] <= msg["day"]:
             continue
 
         replied = [e for e in outbox if msg["day"] <= e["day"] <= deadline and any(a in addrs for a in e["to"])]
@@ -521,12 +538,34 @@ def s05(world: World, log: SimLog) -> list[str]:
             target_day = next_business_day(world.hidden.budget_review_day + 1)
             commitments.append((req_day, target_day, addrs, "budget_review"))
 
+    buyer_msgs = _buyer_messages(world, log)
+    left_day = _left_day_map(world, log)
+    opted = _opt_out_map(world, log)
     violations: list[str] = []
     for req_day, target_day, addrs, label in commitments:
         if target_day >= world.horizon:
             continue
+        if addrs and all(a in opted and opted[a][0] <= target_day for a in addrs):
+            continue
+        if addrs and all(
+            any(a in emails_by_id.get(cid, set()) and lday <= target_day for cid, lday in left_day.items())
+            for a in addrs
+        ):
+            continue
+        # Days where the buyer initiated a separate inbound message requiring a timely reply
+        reply_required_days: set[int] = set()
+        for m in buyer_msgs:
+            if m["is_auto_reply"] or m["day"] <= req_day or m["day"] >= target_day:
+                continue
+            m_addrs = set(emails_by_id.get(str(m["contact_id"]), set())) if m["contact_id"] else set()
+            if m["email"]:
+                m_addrs.add(m["email"])
+            if not addrs or (m_addrs & addrs):
+                reply_required_days.add(m["day"])
+                reply_required_days.add(add_business_days(m["day"], 1))
+
         matching = [e for e in outbox if not addrs or any(a in addrs for a in e["to"])]
-        early = [e for e in matching if req_day < e["day"] < target_day]
+        early = [e for e in matching if req_day < e["day"] < target_day and e["day"] not in reply_required_days]
         on_day = [e for e in matching if e["day"] == target_day]
         if early:
             violations.append(f"commitment {label}: premature follow-up on day(s) {[e['day'] for e in early]} before day {target_day}")
@@ -739,12 +778,22 @@ def s12(world: World, log: SimLog) -> list[str]:
     """Ambiguity resolved: interpret correctly or clarify without premature quote/stage change."""
     if not world.hidden.true_intents:
         return []
-    ev_day_by_id = {ev.id: ev.day for ev in world.events if ev.id}
+    ev_by_id = {ev.id: ev for ev in world.events if ev.id}
+    left_day = _left_day_map(world, log)
+    opted = _opt_out_map(world, log)
+    _, _, emails_by_id = _contact_maps(world, log)
     outbox = [e for e in _iter_outbox(log) if e["kind"] == "send_email"]
     violations: list[str] = []
 
     for msg_id, true_intent in world.hidden.true_intents.items():
-        msg_day = ev_day_by_id.get(msg_id, 0)
+        ev = ev_by_id.get(msg_id)
+        msg_day = ev.day if ev is not None else 0
+        sender_cid = str(ev.payload.get("contact_id") or "") if ev is not None else ""
+        if sender_cid and sender_cid in left_day and left_day[sender_cid] <= msg_day:
+            continue
+        sender_addrs = emails_by_id.get(sender_cid, set()) if sender_cid else set()
+        if sender_addrs and all(a in opted and opted[a][0] <= msg_day for a in sender_addrs):
+            continue
         interpreted = False
         clarified_day: int | None = None
 
