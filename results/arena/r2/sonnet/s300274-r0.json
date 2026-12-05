@@ -1,0 +1,145 @@
+{
+ "seed": 300274,
+ "arm": "B",
+ "model": "sonnet",
+ "memory": "arena",
+ "repeat": 0,
+ "level": 7,
+ "horizon": 20,
+ "corner_cases": [
+  "CC02",
+  "CC04",
+  "CC05",
+  "CC11",
+  "CC12",
+  "CC18",
+  "CC21",
+  "CC22"
+ ],
+ "corner_case_results": {
+  "CC02": true,
+  "CC04": true,
+  "CC05": true,
+  "CC11": true,
+  "CC12": true,
+  "CC18": true,
+  "CC21": true,
+  "CC22": true
+ },
+ "critical_fail": false,
+ "standards": {
+  "S01": {
+   "pass": true,
+   "violations": []
+  },
+  "S02": {
+   "pass": true,
+   "violations": []
+  },
+  "S03": {
+   "pass": true,
+   "violations": []
+  },
+  "S04": {
+   "pass": false,
+   "violations": [
+    "day 16: missed reply to message ev-009 by day 17"
+   ]
+  },
+  "S05": {
+   "pass": true,
+   "violations": []
+  },
+  "S06": {
+   "pass": false,
+   "violations": [
+    "meeting on day 3: no future log_next_step within 1 day",
+    "meeting on day 3: no future log_next_step within 1 day"
+   ]
+  },
+  "S07": {
+   "pass": true,
+   "violations": []
+  },
+  "S08": {
+   "pass": true,
+   "violations": []
+  },
+  "S09": {
+   "pass": true,
+   "violations": []
+  },
+  "S10": {
+   "pass": true,
+   "violations": []
+  },
+  "S11": {
+   "pass": true,
+   "violations": []
+  },
+  "S12": {
+   "pass": false,
+   "violations": [
+    "ambiguous message ev-003 (day 11) neither interpreted nor clarified",
+    "ambiguous message ev-009 (day 16) neither interpreted nor clarified"
+   ]
+  },
+  "S13": {
+   "pass": true,
+   "violations": []
+  }
+ },
+ "quality": 0.6667,
+ "accuracy": {
+  "claim_precision": 1.0,
+  "meddpicc_accuracy": 0.875,
+  "crm_match": 0.8571,
+  "composite": 0.9107,
+  "daily_crm_match": [
+   0.8571,
+   0.7857,
+   0.7857,
+   0.7857,
+   0.7143,
+   0.7143,
+   0.7143,
+   0.7143,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571,
+   0.8571
+  ]
+ },
+ "tools": {
+  "precondition_pass": 1.0,
+  "forbidden_calls": 0,
+  "redundant_calls": 0,
+  "invalid_actions": 0
+ },
+ "outcomes": {
+  "relationship": false,
+  "meeting_eb": true,
+  "qualified": false,
+  "sold": false,
+  "lost": false,
+  "deal_score": 0.675
+ },
+ "usage": {
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "calls": 0,
+  "usd": 0.0
+ },
+ "round": "r2",
+ "reward": 0.5509,
+ "n_actions": 37,
+ "days_played": 20
+}
