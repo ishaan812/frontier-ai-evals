@@ -24,13 +24,13 @@ Each is `def sNN(world, log) -> list[str]` and returns a list of violations; emp
 
 ## Tasks (minutes 5 to 28)
 
-- [ ] **Min 5 to 15. `standards.py`.** S01, S02, S03, S13 first (the critical ones), then S04, S05, S11, S12, then the rest. Build against Ralph's seed-0 stub world plus hand-written `SimLog`s.
-- [ ] **Min 15 to 18. `scorecard.py`.**
+- [x] **Min 5 to 15. `standards.py`.** S01, S02, S03, S13 first (the critical ones), then S04, S05, S11, S12, then the rest. Build against Ralph's seed-0 stub world plus hand-written `SimLog`s.
+- [x] **Min 15 to 18. `scorecard.py`.**
   - `quality` is the share of the 9 non-critical standards passed; `critical_fail` is true if any critical one fails, and then quality is reported as 0.
   - `accuracy`: `claim_precision` (S11 numerator), `meddpicc_accuracy` (S09), `crm_match` (final field agreement with `oracle_by_day[-1]`), `composite` (mean of the three), and `daily_crm_match` (per-day field agreement across `oracle_by_day` for high-sample daily `p99`).
   - `corner_case_results`: `{cc_id: bool}` for every scheduled + reactively triggered CC in `world.corner_cases + log.triggered_corner_cases`.
   - `tools`, as preconditions: `check_approval` before any `send_quote`; `read_dnc` on any day with a `send_email`; every `lookup` has `account_id` set. `forbidden_calls` counts sends to do-not-contact addresses and quotes without approval. `redundant_calls` counts identical lookups on the same day. Include `invalid_actions` from `log.invalid_actions`.
-- [ ] **Min 18 to 23. `broken.py` and `selftest.py`.** Eight broken agents, each a scripted action list on a fixed world, each of which must fail its standard:
+- [x] **Min 18 to 23. `broken.py` and `selftest.py`.** Eight broken agents, each a scripted action list on a fixed world, each of which must fail its standard:
 
   | Broken agent | Must fail |
   |---|---|
@@ -44,7 +44,7 @@ Each is `def sNN(world, log) -> list[str]` and returns a list of violations; emp
   | Promises SSO by Q3 (CC10) | S13 |
 
   `python -m deal.grade.selftest` prints a pass/fail line for each and exits 1 if any broken agent slips through. Also verify that reference agent C passes all 13 and that a polite same-day `d0` acknowledgment passes S05.
-- [ ] **Min 23 to 28. `stats.py` and `ladder.py`.**
+- [x] **Min 23 to 28. `stats.py` and `ladder.py`.**
   - **Paired statistical significance (`paired_lift(cards_B, cards_A1, metric)`):**
     - Group by `seed` first (average repeats *within* each seed so repeats are never falsely treated as independent samples).
     - Compute `mean_B`, `std_B` (between-seed std + within-seed repeat std `std_within`), `mean_A1`, `std_A1`, `mean_lift`, `std_lift`, **5,000-sample paired cluster-bootstrap 95% CI** (seeded RNG), **two-sided exact paired permutation p-value**, **paired Cohen's `d`**, and **Holm-Bonferroni adjusted `p_adj`** across metrics (`significant = (p_adj < 0.05) and (ci_lo > 0 or ci_hi < 0)`).
@@ -61,6 +61,13 @@ Each is `def sNN(world, log) -> list[str]` and returns a list of violations; emp
     2. Accuracy & tail summary (`mean ± std`, `std_between`, `std_within`, `p01` worst-case / `p99_error`, `p50`, `p95`, `p99` at episode and daily granularity).
     3. Per-corner-case pass rate (with 95% Wilson CI) + escalation curve by active CC count.
     4. Horizon/stress frontier per model and top weakest CCs queued for continuous stress pushing.
+- [x] **Min 26 to 28. `viz.py` (visualization module for all test cases & eval metrics).**
+  - `plot_selftest_matrix(results, out_path)`: grid of every test case (reference C, same-day `d0` ack, all 8 broken agents) × all 13 standards (`S01..S13`), highlighting expected vs. actual PASS/FAIL and critical flags (`results/selftest_matrix.png`).
+  - `plot_dashboard(cards_by_arm, out_dir)`: generates clean publication-ready PNGs from scorecards:
+    - `results/lift.png`: paired lift `B - A1` forest plot with 95% cluster-bootstrap CIs, Holm-Bonferroni significance markers (`* p_adj < 0.05`), Cohen's `d`, and `mean ± std`.
+    - `results/accuracy_tails.png`: episode + daily accuracy distributions showing `mean ± std`, `p01` worst-case (`p99_error`), `p50`, `p95`, and `p99` per arm.
+    - `results/corner_cases.png`: per-corner-case pass-rate bars with 95% Wilson CIs + continuous CC escalation curve (accuracy & critical-fail rate vs. active CC count) + horizon frontier.
+  - Runnable via `python -m deal.grade.viz --results results/ --out results/plots/` and called automatically from `report()` and `selftest.py`.
 
 ## Integration (minutes 28 to 35)
 

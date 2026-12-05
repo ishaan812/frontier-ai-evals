@@ -20,6 +20,7 @@ deal/
     broken.py
     selftest.py
     ladder.py
+    viz.py            # visualizations for test cases, lifts, p99/std, CC escalation
   agents/           # Youhanna
     tools.py
     baseline.py     # A0, A1, C

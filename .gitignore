@@ -1,4 +1,6 @@
-__pycache__/
+*.py[cod]
 *.pyc
+.DS_Store
 .pytest_cache/
+__pycache__/
 results/**/*.json.tmp
