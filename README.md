@@ -41,8 +41,8 @@ range as a third argument, for example `./run.sh model NAME 0-19`.
 | Model name | Backend | Needs |
 |---|---|---|
 | `vendor/model` | OpenRouter | `OPENROUTER_API_KEY` |
-| `claude-...` | Anthropic API | `ANTHROPIC_API_KEY` |
-| `gpt-...` | OpenAI API | `OPENAI_API_KEY` (and no Anthropic key set) |
+| `gpt...`, `o1...`, `o3...`, `o4...` | OpenAI API | `OPENAI_API_KEY` |
+| any other name, e.g. `claude-...` | Anthropic API | `ANTHROPIC_API_KEY` (if only `OPENAI_API_KEY` is set, the OpenAI API is used instead) |
 | `devin:NAME` | Devin CLI, one session per simulated day | a logged-in `devin` CLI. Bills Devin credits, about 20 sessions per episode |
 | `mock` | none | nothing |
 
